@@ -20,10 +20,7 @@ function decision(label: string, weights: Decision['weights']): Decision {
 
 describe('ProfileGenerator', () => {
   it('assigns the archetype of the dominant dimension', () => {
-    const decisions = [
-      decision('Analizo los datos', { analyst: 3 }),
-      decision('Cruzo los reportes', { analyst: 2, builder: 1 })
-    ];
+    const decisions = [decision('Analizo los datos', { analyst: 3 }), decision('Cruzo los reportes', { analyst: 2, builder: 1 })];
 
     const profile = ProfileGenerator.generate(baseContext, decisions, catalog);
     expect(profile.archetype).toBe(ARCHETYPES.analyst);

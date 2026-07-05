@@ -107,8 +107,8 @@ export function EmailGate(props: EmailGateProps): JSX.Element {
 
           <SubmitButton disabled={form.isSubmitDisabled} loading={form.loading} />
           <p className="text-xs text-ink-400 text-center leading-relaxed">
-            Usamos tu nombre y correo solo para enviarte el reporte y orientación de la Universidad Galileo, y medimos
-            aperturas y clics para mejorarla. Tratamos tus datos según el Aviso de Privacidad.
+            Usamos tu nombre y correo solo para enviarte el reporte y orientación de la Universidad Galileo, y medimos aperturas y clics
+            para mejorarla. Tratamos tus datos según el Aviso de Privacidad.
           </p>
         </form>
       </article>
@@ -123,15 +123,30 @@ function EmailGateHeader(): JSX.Element {
       <h2 className="font-display text-xl font-bold text-ink-900">Tu reporte completo está listo</h2>
       <ul className="text-ink-600 mt-3.5 space-y-2 text-sm">
         <li className="flex items-start gap-2.5">
-          <span aria-hidden="true" className="mt-0.5 flex size-4 shrink-0 items-center justify-center rounded-full bg-success-50 text-[10px] font-bold text-success-600 ring-1 ring-success-200">✓</span>
+          <span
+            aria-hidden="true"
+            className="mt-0.5 flex size-4 shrink-0 items-center justify-center rounded-full bg-success-50 text-[10px] font-bold text-success-600 ring-1 ring-success-200"
+          >
+            ✓
+          </span>
           Comparativa de tus 2 carreras match
         </li>
         <li className="flex items-start gap-2.5">
-          <span aria-hidden="true" className="mt-0.5 flex size-4 shrink-0 items-center justify-center rounded-full bg-success-50 text-[10px] font-bold text-success-600 ring-1 ring-success-200">✓</span>
+          <span
+            aria-hidden="true"
+            className="mt-0.5 flex size-4 shrink-0 items-center justify-center rounded-full bg-success-50 text-[10px] font-bold text-success-600 ring-1 ring-success-200"
+          >
+            ✓
+          </span>
           Plan realista de tu primer año
         </li>
         <li className="flex items-start gap-2.5">
-          <span aria-hidden="true" className="mt-0.5 flex size-4 shrink-0 items-center justify-center rounded-full bg-success-50 text-[10px] font-bold text-success-600 ring-1 ring-success-200">✓</span>
+          <span
+            aria-hidden="true"
+            className="mt-0.5 flex size-4 shrink-0 items-center justify-center rounded-full bg-success-50 text-[10px] font-bold text-success-600 ring-1 ring-success-200"
+          >
+            ✓
+          </span>
           Costos y modalidades compatibles con tu horario
         </li>
       </ul>
@@ -215,8 +230,8 @@ function ConsentCheckbox({ checked, onChange, disabled }: ConsentCheckboxProps):
         className="mt-0.5 size-5 rounded accent-ink-900"
       />
       <span className="select-none">
-        Soy mayor de edad o cuento con autorización de mi madre, padre o tutor, y acepto recibir mi reporte y ser
-        contactado por la Universidad Galileo.
+        Soy mayor de edad o cuento con autorización de mi madre, padre o tutor, y acepto recibir mi reporte y ser contactado por la
+        Universidad Galileo.
       </span>
     </label>
   );

@@ -5,12 +5,17 @@
 
 ## Tabla de uso
 
-| Herramienta | Actividad | Qué se delegó | Cómo se validó |
-|---|---|---|---|
-| Claude Code | Scaffold inicial del proyecto (arquitectura por capas, componentes, endpoints) | Generación del esqueleto de código dirigida por SPECS.md | ⚠️ Insuficiente en la primera iteración: el scaffold tenía clases sin implementar, imports rotos y bugs lógicos. Ver "Lección 1" abajo. |
-| Claude Code | Reparación integral del scaffold | Implementación de servicios faltantes, corrección de bugs, guardrails LLM, suite de tests | `tsc --noEmit`, ESLint, unit + contract tests (vitest), E2E Playwright del flujo crítico, build de producción |
-| LLM en runtime (gpt-4o-mini / gemma vía Ollama Cloud) | Generación del perfil personalizado por sesión | Redacción del perfil citando decisiones literales del usuario | Schema zod cerrado (carreras y arquetipos enum), 1 retry con el error, fallback determinístico probado sin API key |
-| Claude Code | Diagnóstico del guardrail LLM (ver "Lección 2") | Reproducción de la llamada real al proveedor y análisis de la salida cruda | Llamada directa a la API con el prompt real, inspección del contenido devuelto, fix verificado end-to-end contra el endpoint (`source: llm`) |
+| Herramienta                                           | Actividad                                                                      | Qué se delegó                                                                             | Cómo se validó                                                                                                                               |
+| ----------------------------------------------------- | ------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| Claude Code                                           | Scaffold inicial del proyecto (arquitectura por capas, componentes, endpoints) | Generación del esqueleto de código dirigida por SPECS.md                                  | ⚠️ Insuficiente en la primera iteración: el scaffold tenía clases sin implementar, imports rotos y bugs lógicos. Ver "Lección 1" abajo.      |
+| Claude Code                                           | Reparación integral del scaffold                                               | Implementación de servicios faltantes, corrección de bugs, guardrails LLM, suite de tests | `tsc --noEmit`, ESLint, unit + contract tests (vitest), E2E Playwright del flujo crítico, build de producción                                |
+| LLM en runtime (gpt-4o-mini / gemma vía Ollama Cloud) | Generación del perfil personalizado por sesión                                 | Redacción del perfil citando decisiones literales del usuario                             | Schema zod cerrado (carreras y arquetipos enum), 1 retry con el error, fallback determinístico probado sin API key                           |
+| Claude Code                                           | Diagnóstico del guardrail LLM (ver "Lección 2")                                | Reproducción de la llamada real al proveedor y análisis de la salida cruda                | Llamada directa a la API con el prompt real, inspección del contenido devuelto, fix verificado end-to-end contra el endpoint (`source: llm`) |
+| Claude Code                                           | Revisión de production-readiness                                               | Auditoría del repo actuando como Senior: puertas de calidad, seguridad, privacidad        | `lint`/`typecheck`/`test`/`build` ejecutados; halló bloqueadores reales (lead no persistido, lint en rojo, sin CI, timeout > corte Netlify)  |
+| Claude Code                                           | Refactor + features de producción                                              | Extracción de `llm-providers`/`email-template`, presupuesto global de 9s, cadena Groq     | Puertas verdes; complejidad/tamaño bajo límites de ESLint; presupuesto acotado por `REQUEST_DEADLINE_MS`                                     |
+| Claude Code                                           | Persistencia de leads (PostHog) + consentimiento legal                         | Captura server-side del lead y copy de consentimiento (menores + medición de aperturas)   | Unit tests con mock de `posthog-node`; divulgación verificada en tests del template; revisión manual del texto legal                         |
+| Claude Code                                           | Tests de las features nuevas                                                   | Suites de `llm-providers` (mock fetch), `email-template` (anti-XSS), `posthog-server`     | 78/78 tests verdes, cobertura 96.59% (umbral 80%)                                                                                            |
+| Claude Code                                           | Configuración final del repo                                                   | LICENSE, Prettier/EditorConfig/nvmrc, workflow de CI, README, CONTRIBUTING                | `format:check` + pipeline de CI (format → lint → typecheck → test → build → e2e); `netlify.toml` validado arrancando el dev server           |
 
 ## Decisiones NO delegadas a la IA
 
@@ -30,7 +35,7 @@
 
 La primera generación de código por IA **compilaba en apariencia pero no funcionaba**:
 interfaces sin implementación, imports de módulos inexistentes, un `reduce` invertido
-que devolvía la dimensión *más débil* como arquetipo. Ninguno de los comandos de
+que devolvía la dimensión _más débil_ como arquetipo. Ninguno de los comandos de
 `package.json` corría. La conclusión operativa: el output de IA se valida con
 ejecución (typecheck + tests + build + E2E), nunca con lectura. Ese ciclo de
 validación quedó automatizado en los scripts del repo.
@@ -59,3 +64,17 @@ Conclusión operativa: la salida de un LLM se trata como entrada de usuario host
 — se extrae, se valida contra contrato y se degrada con gracia. Y la métrica
 `profile_fallback` existe exactamente para detectar esto en producción: un
 fallback que "funciona" en silencio es un bug invisible sin instrumentación.
+
+## Lección documentada 3 (config): la configuración generada por IA también se ejecuta
+
+Durante el cierre para producción, la IA generó un `netlify.toml` con una clave
+`functions.timeout = 10` para "alinear" el presupuesto al corte de 10s de Netlify.
+El archivo _parecía_ correcto, pero esa clave no existe en el esquema de Netlify
+(el timeout de funciones síncronas es fijo por plan, no se configura por toml): el
+`pnpm dev` falló al arrancar con un error de validación de `@netlify/config`.
+
+La corrección movió el alineamiento a donde de verdad vive —el presupuesto interno
+`REQUEST_DEADLINE_MS = 9s` en `src/pages/api/profile.ts`— y dejó el toml solo con
+config válida y la restricción documentada. Misma conclusión que la Lección 1,
+extendida a infra: el YAML/TOML/config generado por IA se valida ejecutándolo
+(arrancar el servidor, correr el pipeline), no leyéndolo.

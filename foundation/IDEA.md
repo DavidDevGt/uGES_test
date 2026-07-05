@@ -10,7 +10,7 @@
 
 Las universidades compiten por aspirantes que llegan a su primer contacto con **dos inquietudes dominantes que el marketing tradicional no resuelve**:
 
-1. **"¿Esta carrera es realmente para mí?"** — El aspirante no sabe qué *hace* un ingeniero en el día a día. Elige por percepción, no por experiencia.
+1. **"¿Esta carrera es realmente para mí?"** — El aspirante no sabe qué _hace_ un ingeniero en el día a día. Elige por percepción, no por experiencia.
 2. **"¿Es viable para mi realidad económica?"** — En Guatemala, una parte importante de los estudiantes trabaja mientras estudia; la decisión de carrera es también una decisión financiera y de horario.
 
 El costo del error es doble y medible:
@@ -18,7 +18,7 @@ El costo del error es doble y medible:
 - **Para el estudiante:** elegir mal implica perder tiempo, dinero y motivación.
 - **Para la universidad:** la deserción de primer año en América Latina ronda el **21–33%** (Colombia 31%, Chile 21%, Perú 33%; Behr, 2020 vía Rev. Hacedor 2023). Entre sus causas principales: problemas financieros, bajo rendimiento y **percepción equivocada sobre la carrera** (Universidad Técnica Nacional, Yulök 2024). Cada aspirante mal alineado es costo de adquisición perdido + deserción futura.
 
-**Oportunidad:** una herramienta que ataque la "percepción equivocada de la carrera" *antes* de la inscripción no solo capta leads — capta leads **mejor calificados** y con menor riesgo de deserción. Es una herramienta de marketing y de retención al mismo tiempo.
+**Oportunidad:** una herramienta que ataque la "percepción equivocada de la carrera" _antes_ de la inscripción no solo capta leads — capta leads **mejor calificados** y con menor riesgo de deserción. Es una herramienta de marketing y de retención al mismo tiempo.
 
 ---
 
@@ -26,19 +26,19 @@ El costo del error es doble y medible:
 
 **"El aspirante indeciso guatemalteco"** — 16 a 19 años, cursando 4to/5to bachillerato o diversificado (o recién graduado), primer acercamiento con la universidad.
 
-| Dimensión | Evidencia |
-|---|---|
-| **Decisión socioeconómica primero** | Estudio con 180 estudiantes de primer ingreso en universidad privada de Guatemala: factores socioeconómicos son los más influyentes (34%), seguidos de tecnológicos (33%) y académicos (23%) (Coronado Murga, Ciencia Latina 2025). |
-| **Probablemente trabajará mientras estudia** | En Guatemala, un estudiante que trabaja tarda de forma realista 6–8 años en graduarse; las universidades ofrecen modalidades nocturna, sabatina y virtual precisamente por esto. |
-| **Escéptico del marketing pulido** | Solo 35% de la Gen Z inicia su búsqueda con una institución en mente; 85% cruza información en múltiples fuentes; 90% usa más de una plataforma para decidir (State of College Search 2025). Detectan lo falso: la honestidad convierte más que la promesa. |
-| **Mobile-first, formato corto** | Descubre por TikTok/Instagram/Google desde el teléfono. Cualquier experiencia > 5 minutos o desktop-first pierde a la mayoría. |
-| **Responde a interactividad** | El contenido interactivo genera decisiones de compra/inscripción con mucho más peso que el estático; las historias y experiencias reales resuenan más que campañas institucionales (E-Expectations 2025, Eduventures 2024). |
+| Dimensión                                    | Evidencia                                                                                                                                                                                                                                                   |
+| -------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Decisión socioeconómica primero**          | Estudio con 180 estudiantes de primer ingreso en universidad privada de Guatemala: factores socioeconómicos son los más influyentes (34%), seguidos de tecnológicos (33%) y académicos (23%) (Coronado Murga, Ciencia Latina 2025).                         |
+| **Probablemente trabajará mientras estudia** | En Guatemala, un estudiante que trabaja tarda de forma realista 6–8 años en graduarse; las universidades ofrecen modalidades nocturna, sabatina y virtual precisamente por esto.                                                                            |
+| **Escéptico del marketing pulido**           | Solo 35% de la Gen Z inicia su búsqueda con una institución en mente; 85% cruza información en múltiples fuentes; 90% usa más de una plataforma para decidir (State of College Search 2025). Detectan lo falso: la honestidad convierte más que la promesa. |
+| **Mobile-first, formato corto**              | Descubre por TikTok/Instagram/Google desde el teléfono. Cualquier experiencia > 5 minutos o desktop-first pierde a la mayoría.                                                                                                                              |
+| **Responde a interactividad**                | El contenido interactivo genera decisiones de compra/inscripción con mucho más peso que el estático; las historias y experiencias reales resuenan más que campañas institucionales (E-Expectations 2025, Eduventures 2024).                                 |
 
 ---
 
 ## 3. Hipótesis de valor (verificable)
 
-> **Si** un aspirante indeciso *experimenta* problemas de ingeniería mediante micro-escenarios de decisión y recibe un **perfil personalizado generado por IA** que conecta *sus decisiones específicas* con una carrera y una modalidad concreta de la universidad,
+> **Si** un aspirante indeciso _experimenta_ problemas de ingeniería mediante micro-escenarios de decisión y recibe un **perfil personalizado generado por IA** que conecta _sus decisiones específicas_ con una carrera y una modalidad concreta de la universidad,
 > **entonces** ≥ 55% de quienes inicien completarán el flujo y ≥ 25% de quienes completen dejarán su contacto,
 > **porque** la personalización genuina resuelve sus dos inquietudes reales (percepción equivocada de la carrera + viabilidad económica) mejor que cualquier contenido estático.
 
@@ -48,26 +48,26 @@ Cada umbral tiene benchmark detrás (ver §5).
 
 ## 4. Alternativas consideradas y decisión
 
-| Alternativa | Análisis | Veredicto |
-|---|---|---|
-| **Test vocacional clásico** (10 preguntas → 4 resultados enlatados) | Es un formulario disfrazado — justo lo que el brief excluye. Resultados genéricos, cero diferenciación, es lo que propondrá la mayoría. | ❌ |
-| **Calculadora de ROI / salarios** | Ataca el factor socioeconómico (34%) pero ignora el vocacional. Fría, no compartible, no genera vínculo emocional. | ❌ |
-| **Chatbot de admisiones** | Requiere que el usuario sepa qué preguntar (carga cognitiva alta). Categoría saturada; difícil demostrar valor en el primer uso. | ❌ |
-| **Tour virtual / juego 3D** | Alto costo de producción para 6–10h. No personaliza ni captura datos de decisión. | ❌ |
-| **Simulador conversacional adaptativo de escenarios** ✅ | Combina lo vocacional (vivir la carrera) y lo socioeconómico (modalidad/horario). Formato quiz-interactivo: la clase con mejor conversión documentada. IA en *runtime* (adaptación + perfil generado), no solo en desarrollo. | ✅ **Elegida** |
+| Alternativa                                                         | Análisis                                                                                                                                                                                                                      | Veredicto      |
+| ------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------- |
+| **Test vocacional clásico** (10 preguntas → 4 resultados enlatados) | Es un formulario disfrazado — justo lo que el brief excluye. Resultados genéricos, cero diferenciación, es lo que propondrá la mayoría.                                                                                       | ❌             |
+| **Calculadora de ROI / salarios**                                   | Ataca el factor socioeconómico (34%) pero ignora el vocacional. Fría, no compartible, no genera vínculo emocional.                                                                                                            | ❌             |
+| **Chatbot de admisiones**                                           | Requiere que el usuario sepa qué preguntar (carga cognitiva alta). Categoría saturada; difícil demostrar valor en el primer uso.                                                                                              | ❌             |
+| **Tour virtual / juego 3D**                                         | Alto costo de producción para 6–10h. No personaliza ni captura datos de decisión.                                                                                                                                             | ❌             |
+| **Simulador conversacional adaptativo de escenarios** ✅            | Combina lo vocacional (vivir la carrera) y lo socioeconómico (modalidad/horario). Formato quiz-interactivo: la clase con mejor conversión documentada. IA en _runtime_ (adaptación + perfil generado), no solo en desarrollo. | ✅ **Elegida** |
 
 ### Por qué el formato gana — evidencia de conversión
 
-- Conversión promedio inicio→lead de quizzes interactivos: **40.1%**; inicio→finalización: **65%** (Interact, base de 80M+ leads). La landing page mediana convierte al **6.6%** (Unbounce, 41,000 páginas). *Nota metodológica: los denominadores difieren — se detalla en las métricas para comparar con rigor.*
+- Conversión promedio inicio→lead de quizzes interactivos: **40.1%**; inicio→finalización: **65%** (Interact, base de 80M+ leads). La landing page mediana convierte al **6.6%** (Unbounce, 41,000 páginas). _Nota metodológica: los denominadores difieren — se detalla en las métricas para comparar con rigor._
 - Lead magnets interactivos convierten **2.4×** más que PDFs estáticos (benchmarks 2026) — la razón por la que el brief los excluye.
 - Quizzes **adaptativos con IA** (preguntas que cambian según respuestas previas): conversión promedio **47.3%** (ScoreApp, 22,000 funnels). → Justifica que la IA opere en runtime.
-- Tácticas con efecto medido: barra de progreso (**+20%** finalización), una pregunta por pantalla, CTA personalizado según respuestas (**3×** vs. genérico), gate de email *después* de mostrar un resumen del valor.
+- Tácticas con efecto medido: barra de progreso (**+20%** finalización), una pregunta por pantalla, CTA personalizado según respuestas (**3×** vs. genérico), gate de email _después_ de mostrar un resumen del valor.
 
 ---
 
 ## 5. La solución: "Tu Primer Día de Ingeniería"
 
-Un **simulador narrativo adaptativo** (web, mobile-first, < 4 minutos) donde el aspirante es el **protagonista de una sola historia continua: su primer día de práctica** en un grupo corporativo guatemalteco ficticio, con una ingeniera mentora recurrente (Andrea), un reloj que avanza como barra de progreso y **una consecuencia visible después de cada decisión**. No son viñetas sueltas ni preguntas de quiz: cada decisión cierra con *qué pasó gracias a lo que elegiste* — la sensación de **"me sentí capaz"** es el producto emocional real de la herramienta. *(Racional: la propia investigación de §2 indica que para Gen Z las historias y experiencias reales resuenan más que los formatos institucionales.)*
+Un **simulador narrativo adaptativo** (web, mobile-first, < 4 minutos) donde el aspirante es el **protagonista de una sola historia continua: su primer día de práctica** en un grupo corporativo guatemalteco ficticio, con una ingeniera mentora recurrente (Andrea), un reloj que avanza como barra de progreso y **una consecuencia visible después de cada decisión**. No son viñetas sueltas ni preguntas de quiz: cada decisión cierra con _qué pasó gracias a lo que elegiste_ — la sensación de **"me sentí capaz"** es el producto emocional real de la herramienta. _(Racional: la propia investigación de §2 indica que para Gen Z las historias y experiencias reales resuenan más que los formatos institucionales.)_
 
 > **Universidad objetivo:** Universidad Galileo (Guatemala). El catálogo cerrado de
 > carreras (`content/careers.json`) y las señales de cada escenario mapean a su oferta
@@ -76,11 +76,11 @@ Un **simulador narrativo adaptativo** (web, mobile-first, < 4 minutos) donde el 
 
 Beats del día (5 mostrados de un pool de 8, extraídos de problemas de las ingenierías de Galileo):
 
-- **3:07 a.m. — cold open:** ayer te agregaron al chat del equipo; el sistema del banco está caído y nadie en el país puede pagar con tarjeta. ¿Hablás o te quedás callado? *(Sistemas)*
-- **9:00 a.m.:** la planta desperdicia el 12% del material y la auditoría llega hoy *(Industrial)*
-- **10:30 a.m.:** el equipo de robótica que patrocina la empresa te pide ayuda: el presupuesto alcanza para sensores precisos o para más actuadores, no ambos *(Mecatrónica / Electrónica)*
-- **1:30 p.m.:** un insumo del proceso puede ser más limpio o más barato, no ambos — y te preguntan a vos *(Química / Sostenibilidad)*
-- **3:00 p.m.:** la obra de la nueva sede perdió la mitad del presupuesto y el plazo sigue intacto *(Construcción)*
+- **3:07 a.m. — cold open:** ayer te agregaron al chat del equipo; el sistema del banco está caído y nadie en el país puede pagar con tarjeta. ¿Hablás o te quedás callado? _(Sistemas)_
+- **9:00 a.m.:** la planta desperdicia el 12% del material y la auditoría llega hoy _(Industrial)_
+- **10:30 a.m.:** el equipo de robótica que patrocina la empresa te pide ayuda: el presupuesto alcanza para sensores precisos o para más actuadores, no ambos _(Mecatrónica / Electrónica)_
+- **1:30 p.m.:** un insumo del proceso puede ser más limpio o más barato, no ambos — y te preguntan a vos _(Química / Sostenibilidad)_
+- **3:00 p.m.:** la obra de la nueva sede perdió la mitad del presupuesto y el plazo sigue intacto _(Construcción)_
 
 Ninguna opción es "correcta": cada una revela una inclinación, y su consecuencia (1–2 líneas pre-escritas) muestra un resultado interesante distinto — nunca un castigo. Inmersión con latencia cero y costo LLM cero.
 
@@ -109,11 +109,11 @@ Ninguna opción es "correcta": cada una revela una inclinación, y su consecuenc
 
 ## 7. Fuentes
 
-1. Coronado Murga, O. R. (2025). *Factores que influyen en la elección de la carrera universitaria*. Ciencia Latina Revista Científica Multidisciplinar. (n=180, universidad privada, Guatemala)
-2. Escalante, Medina & Vásquez (2023). *La deserción universitaria: un problema no resuelto en el Perú*. Rev. Hacedor 7(1). (datos regionales de deserción, Behr 2020)
-3. Universidad Técnica Nacional (2024). *Deserción universitaria en la carrera de TI*. Yulök Revista de Innovación Académica. (percepción equivocada de la carrera como factor)
-4. Interact (2026). *Quiz Conversion Rate Report*. (40.1% inicio→lead; 65% inicio→fin; 80M+ leads)
-5. Unbounce (2024–2025). *Conversion Benchmark Report*. (landing page mediana: 6.6%)
-6. ScoreApp (2026). *Global quiz funnel benchmark* (22,000 funnels; adaptativos IA: 47.3%)
-7. Manaferra (2025). *State of College Search — Gen Z*. (35% / 85% / 90%)
-8. Ruffalo Noel Levitz (2025). *E-Expectations Trend Report*; Eduventures (2024). *Student Sentiment Report*.
+1. Coronado Murga, O. R. (2025). _Factores que influyen en la elección de la carrera universitaria_. Ciencia Latina Revista Científica Multidisciplinar. (n=180, universidad privada, Guatemala)
+2. Escalante, Medina & Vásquez (2023). _La deserción universitaria: un problema no resuelto en el Perú_. Rev. Hacedor 7(1). (datos regionales de deserción, Behr 2020)
+3. Universidad Técnica Nacional (2024). _Deserción universitaria en la carrera de TI_. Yulök Revista de Innovación Académica. (percepción equivocada de la carrera como factor)
+4. Interact (2026). _Quiz Conversion Rate Report_. (40.1% inicio→lead; 65% inicio→fin; 80M+ leads)
+5. Unbounce (2024–2025). _Conversion Benchmark Report_. (landing page mediana: 6.6%)
+6. ScoreApp (2026). _Global quiz funnel benchmark_ (22,000 funnels; adaptativos IA: 47.3%)
+7. Manaferra (2025). _State of College Search — Gen Z_. (35% / 85% / 90%)
+8. Ruffalo Noel Levitz (2025). _E-Expectations Trend Report_; Eduventures (2024). _Student Sentiment Report_.

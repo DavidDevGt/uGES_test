@@ -22,11 +22,7 @@ export interface RecommendationContext {
 }
 
 const escapeHtml = (text: string): string =>
-  text
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;');
+  text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
 const MODALITY_ICONS: Record<string, string> = {
   presencial: '📍',
@@ -173,7 +169,9 @@ ${this.head()}
 
   private careerCard(career: CareerPresentation, position: number, trackingToken: string): string {
     const isPrimary = position === 1;
-    const bgGradient = isPrimary ? 'linear-gradient(135deg, #f5f3ff 0%, #faf8f3 100%)' : 'linear-gradient(135deg, #fafafa 0%, #f5f5f5 100%)';
+    const bgGradient = isPrimary
+      ? 'linear-gradient(135deg, #f5f3ff 0%, #faf8f3 100%)'
+      : 'linear-gradient(135deg, #fafafa 0%, #f5f5f5 100%)';
     const borderColor = isPrimary ? '#7c3aed' : '#d1d5db';
     const badgeBg = isPrimary ? '#7c3aed' : '#9ca3af';
     const label = isPrimary ? 'Principal' : 'Alternativa';

@@ -43,14 +43,13 @@ export function ContextScreen({ ready, onSubmit }: ContextScreenProps): JSX.Elem
 function ContextHeader(): JSX.Element {
   return (
     <header className="mb-8">
-      <h1 className="font-display text-[2rem] leading-tight font-bold tracking-tight text-balance text-ink-900">
-        Orientación Vocacional
-      </h1>
-      <p className="text-ink-600 mt-3 text-lg text-pretty">Simulador interactivo que te ayuda a descubrir qué carrera de ingeniería es para ti</p>
+      <h1 className="font-display text-[2rem] leading-tight font-bold tracking-tight text-balance text-ink-900">Orientación Vocacional</h1>
+      <p className="text-ink-600 mt-3 text-lg text-pretty">
+        Simulador interactivo que te ayuda a descubrir qué carrera de ingeniería es para ti
+      </p>
       <p className="text-sm mt-4">
         <span className="inline-flex items-center gap-1.5 bg-white ring-1 ring-brand-200 text-brand-800 rounded-full px-3.5 py-1.5 font-medium shadow-xs">
-          <span aria-hidden="true" className="size-1.5 rounded-full bg-brand-500" />
-          5 min
+          <span aria-hidden="true" className="size-1.5 rounded-full bg-brand-500" />5 min
         </span>
       </p>
     </header>

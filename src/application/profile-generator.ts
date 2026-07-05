@@ -71,9 +71,7 @@ export class ProfileGenerator {
     careerCatalog: Career[]
   ): { primary: CareerId; alt: CareerId } {
     const validIds = new Set(careerCatalog.map(c => c.id));
-    const candidates = [...this.extractSignals(decisions), ...DIMENSION_CAREERS[topDimension]].filter(id =>
-      validIds.has(id)
-    );
+    const candidates = [...this.extractSignals(decisions), ...DIMENSION_CAREERS[topDimension]].filter(id => validIds.has(id));
 
     const unique = [...new Set(candidates)];
     const primary = unique[0] ?? 'sistemas';

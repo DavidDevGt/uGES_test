@@ -37,10 +37,12 @@ export class ErrorBoundary extends Component<Props, State> {
 
   render(): ReactNode {
     if (this.state.hasError) {
-      return this.props.fallback || (
-        <div className="p-4 bg-red-50 border border-red-200 rounded-lg">
-          <p className="text-red-600">Ocurrió un error. Por favor recargá la página.</p>
-        </div>
+      return (
+        this.props.fallback || (
+          <div className="p-4 bg-red-50 border border-red-200 rounded-lg">
+            <p className="text-red-600">Ocurrió un error. Por favor recargá la página.</p>
+          </div>
+        )
       );
     }
 

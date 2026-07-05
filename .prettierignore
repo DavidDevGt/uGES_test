@@ -1,0 +1,15 @@
+# Build & deps
+node_modules/
+dist/
+.astro/
+.netlify/
+.vercel/
+coverage/
+playwright-report/
+test-results/
+
+# Lockfiles & generated
+pnpm-lock.yaml
+
+# Content data (formato editorial, no code style)
+content/**/*.json

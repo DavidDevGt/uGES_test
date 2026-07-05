@@ -43,9 +43,7 @@ function json(body: unknown, status = 200): Response {
 }
 
 function buildSystemPrompt(careers: Career[]): string {
-  const catalog = careers
-    .map(c => `- ${c.id}: ${c.name} (${c.duration}, modalidades: ${formatModalities(c.modalities, '/')})`)
-    .join('\n');
+  const catalog = careers.map(c => `- ${c.id}: ${c.name} (${c.duration}, modalidades: ${formatModalities(c.modalities, '/')})`).join('\n');
   const archetypes = Object.values(ARCHETYPES).join(' | ');
 
   return [

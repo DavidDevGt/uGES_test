@@ -43,7 +43,10 @@ export const ShareScreen: FC<ShareScreenProps> = ({ archetype = 'Constructor de 
   return (
     <section className="max-w-base mx-auto text-center animate-fade-in-up motion-reduce:animate-none">
       <header className="mb-6">
-        <span aria-hidden="true" className="mx-auto mb-3 flex size-12 items-center justify-center rounded-full bg-success-50 text-2xl text-success-600 ring-1 ring-success-200">
+        <span
+          aria-hidden="true"
+          className="mx-auto mb-3 flex size-12 items-center justify-center rounded-full bg-success-50 text-2xl text-success-600 ring-1 ring-success-200"
+        >
           ✓
         </span>
         <h2 className="font-display text-2xl font-bold tracking-tight text-balance text-ink-900">¡Listo! Tu reporte va en camino</h2>
@@ -92,9 +95,7 @@ function ShareCard({ archetype, ref }: ShareCardProps): JSX.Element {
       </p>
 
       <p className="mt-7 text-xs uppercase tracking-[0.18em] text-brand-400">Mi perfil de ingeniería</p>
-      <p className="font-display mt-1.5 text-[1.6rem] font-bold leading-tight tracking-tight text-balance text-white">
-        {archetype}
-      </p>
+      <p className="font-display mt-1.5 text-[1.6rem] font-bold leading-tight tracking-tight text-balance text-white">{archetype}</p>
 
       <p className="mt-6 text-[11px] text-ink-400">Descubre el tuyo · Universidad Galileo</p>
     </div>

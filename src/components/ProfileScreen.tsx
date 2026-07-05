@@ -26,11 +26,7 @@ interface ProfileScreenProps {
 const careerRepository = new JsonFileCareerRepository();
 
 /* Micro-copy rotativo durante la espera (SPECS §2 S7, umbral de Doherty) */
-const LOADING_MESSAGES = [
-  'Analizando tus decisiones…',
-  'Conectando tus elecciones con carreras…',
-  'Armando tu perfil…'
-];
+const LOADING_MESSAGES = ['Analizando tus decisiones…', 'Conectando tus elecciones con carreras…', 'Armando tu perfil…'];
 
 async function requestProfile(context: UserContext, decisions: Decision[]): Promise<ProfileResponse> {
   const catalog = await careerRepository.getAll();
@@ -183,7 +179,9 @@ function CareerItem({ id, careers, highlight = false }: CareerItemProps): JSX.El
         )}
         <span className="flex items-center justify-between gap-2">
           <span className="block font-semibold text-ink-900">{career.name}</span>
-          <span aria-hidden="true" className="text-ink-300 group-hover:text-brand-600 transition-colors motion-reduce:transition-none">→</span>
+          <span aria-hidden="true" className="text-ink-300 group-hover:text-brand-600 transition-colors motion-reduce:transition-none">
+            →
+          </span>
         </span>
         <span className="block text-sm text-ink-500 mt-0.5">
           {career.duration} · {formatModalities(career.modalities)}

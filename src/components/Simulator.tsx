@@ -52,6 +52,15 @@ function withStepTransition(update: () => void): void {
   document.startViewTransition(() => flushSync(update));
 }
 
+/* Cola inicial: selección adaptativa anclada al contexto declarado por el usuario */
+function buildInitialQueue(ctx: UserContext, scenarios: Scenario[]): string[] {
+  return selector.select(
+    ctx,
+    scenarios.map(s => s.id),
+    ANCHOR_SCENARIOS
+  );
+}
+
 /* Adaptatividad: el siguiente escenario se elige según las inclinaciones acumuladas */
 function extendQueue(queue: string[], scenarios: Scenario[], decisions: Decision[]): string[] {
   if (decisions.length < queue.length) return queue;
@@ -85,7 +94,7 @@ export function Simulator(): JSX.Element {
     FunnelTracker.getInstance().trackSimStart();
     withStepTransition(() => {
       setContext(ctx);
-      setQueue(selector.select(ctx, scenarios.map(s => s.id), ANCHOR_SCENARIOS));
+      setQueue(buildInitialQueue(ctx, scenarios));
       setStep('scenario');
     });
   };

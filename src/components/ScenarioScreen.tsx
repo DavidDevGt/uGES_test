@@ -64,15 +64,7 @@ export function ScenarioScreen({ scenario, stepNumber, totalSteps, onComplete }:
 
 /* El título del contenido viene como "3:07 a.m. — Titular": la hora se descarta
  * en favor de un badge "Situación #N" (identidad clara del paso, Ley de Miller) */
-function ScenarioHeader({
-  title,
-  situation,
-  stepNumber
-}: {
-  title: string;
-  situation: string;
-  stepNumber: number;
-}): JSX.Element {
+function ScenarioHeader({ title, situation, stepNumber }: { title: string; situation: string; stepNumber: number }): JSX.Element {
   const [, headline] = title.includes(' — ') ? title.split(' — ') : [null, title];
 
   return (
@@ -97,13 +89,7 @@ interface ProgressBarProps {
 function ProgressBar({ value, label }: ProgressBarProps): JSX.Element {
   return (
     <div className="mb-8">
-      <div
-        className="w-full bg-ink-100 rounded-full h-1.5"
-        role="progressbar"
-        aria-valuenow={value}
-        aria-valuemin={0}
-        aria-valuemax={100}
-      >
+      <div className="w-full bg-ink-100 rounded-full h-1.5" role="progressbar" aria-valuenow={value} aria-valuemin={0} aria-valuemax={100}>
         <div
           className="bg-linear-to-r from-brand-400 to-brand-600 h-1.5 rounded-full transition-all duration-500 motion-reduce:transition-none"
           style={{ width: `${value}%` }}
@@ -157,7 +143,9 @@ function ConsequencePanel({ consequence, onContinue }: ConsequencePanelProps): J
     <div className="max-w-lg mx-auto space-y-5 animate-fade-in-up motion-reduce:animate-none">
       <div className="p-5 bg-linear-to-br from-success-50 to-success-25 border-l-4 border-success-600 rounded-r-xl rounded-l-sm shadow-md">
         <p className="flex items-center gap-2 text-sm font-bold text-success-700 mb-3">
-          <span aria-hidden="true" className="text-base">✓</span>
+          <span aria-hidden="true" className="text-base">
+            ✓
+          </span>
           <span className="uppercase tracking-wider">Lo que pasó</span>
         </p>
         <p className="text-ink-800 leading-relaxed text-pretty text-base">{consequence}</p>
