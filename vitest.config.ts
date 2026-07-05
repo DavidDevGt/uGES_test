@@ -1,7 +1,14 @@
 /// <reference types="vitest" />
 import { defineConfig } from 'vitest/config';
+import { fileURLToPath } from 'node:url';
 
 export default defineConfig({
+  resolve: {
+    alias: {
+      // El módulo virtual de Astro no existe en el runner de vitest: lo aliaseamos a un stub
+      'astro:env/server': fileURLToPath(new URL('./tests/stubs/astro-env-server.ts', import.meta.url))
+    }
+  },
   test: {
     environment: 'node',
     include: ['tests/unit/**/*.test.ts'],

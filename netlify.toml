@@ -1,11 +1,14 @@
 # Netlify configuration
-# La función SSR (Astro adapter) corre bajo el corte de la plataforma:
-#   - Plan gratuito: 10s (hard limit, no configurable).
-#   - Planes pagos: hasta 26s vía functions.timeout.
-# El endpoint /api/profile usa un presupuesto interno (REQUEST_DEADLINE_MS = 9s)
-# por debajo de ese corte para garantizar que el fallback determinístico
-# responda ANTES de que Netlify mate la función. Si se sube functions.timeout,
-# subir también los timeouts en src/pages/api/profile.ts de forma coherente.
+# La función SSR (Astro adapter) corre bajo el corte de la plataforma. Ese
+# límite NO se configura aquí (no existe la clave functions.timeout): es fijo
+# por plan — 10s en el gratuito, hasta 26s en planes pagos (ajustable desde el
+# panel de Netlify o vía variable NETLIFY_FUNCTIONS_TIMEOUT en algunos planes).
+#
+# El alineamiento real vive en el código: el endpoint /api/profile usa un
+# presupuesto interno (REQUEST_DEADLINE_MS = 9s en src/pages/api/profile.ts) por
+# debajo del corte del plan gratuito, garantizando que el fallback determinístico
+# responda ANTES de que Netlify mate la función. Si el plan permite más tiempo,
+# subir REQUEST_DEADLINE_MS de forma coherente con el corte configurado.
 
 [build]
   command = "pnpm build"
@@ -16,6 +19,3 @@
 
 [functions]
   node_bundler = "esbuild"
-  # Presupuesto de la función alineado al corte del plan gratuito (10s).
-  # En planes pagos puede subirse hasta 26; mantener > REQUEST_DEADLINE_MS.
-  timeout = 10
