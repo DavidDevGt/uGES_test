@@ -48,7 +48,7 @@ export function ScenarioScreen({ scenario, stepNumber, totalSteps, onComplete }:
       <ProgressBar value={progress} label={`Paso ${stepNumber} de ${totalSteps}`} />
 
       <article className={`${CARD} animate-fade-in-up motion-reduce:animate-none`}>
-        <ScenarioHeader title={scenario.title} situation={scenario.situation} />
+        <ScenarioHeader title={scenario.title} situation={scenario.situation} stepNumber={stepNumber} />
 
         <div className="border-t border-ink-100 pt-8 mt-8">
           {pending ? (
@@ -62,22 +62,28 @@ export function ScenarioScreen({ scenario, stepNumber, totalSteps, onComplete }:
   );
 }
 
-/* El título del contenido viene como "3:07 a.m. — Titular": la hora se separa
- * como badge para reforzar la narrativa de un solo día (chunking, Ley de Miller) */
-function ScenarioHeader({ title, situation }: { title: string; situation: string }): JSX.Element {
-  const [time, headline] = title.includes(' — ') ? title.split(' — ') : [null, title];
+/* El título del contenido viene como "3:07 a.m. — Titular": la hora se descarta
+ * en favor de un badge "Situación #N" (identidad clara del paso, Ley de Miller) */
+function ScenarioHeader({
+  title,
+  situation,
+  stepNumber
+}: {
+  title: string;
+  situation: string;
+  stepNumber: number;
+}): JSX.Element {
+  const [, headline] = title.includes(' — ') ? title.split(' — ') : [null, title];
 
   return (
     <header className="text-center">
-      {time && (
-        <div className="flex justify-center mb-5">
-          <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-brand-800 bg-brand-100 ring-1 ring-brand-200 rounded-full px-3.5 py-2">
-            <span aria-hidden="true" className="size-1.5 rounded-full bg-brand-500" />
-            {time}
-          </span>
-        </div>
-      )}
-      <h2 className="font-display text-3xl font-bold text-ink-900 leading-tight mb-5">{headline}</h2>
+      <div className="flex justify-center mb-5">
+        <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-brand-900 bg-linear-to-r from-brand-100 to-brand-50 ring-1 ring-brand-200 rounded-full px-3.5 py-2 shadow-sm">
+          <span aria-hidden="true" className="size-1.5 rounded-full bg-brand-600" />
+          Situación #{stepNumber}
+        </span>
+      </div>
+      <h2 className="font-display text-3xl font-bold text-ink-900 leading-snug mb-5">{headline}</h2>
       <p className="text-ink-600 text-base leading-relaxed text-pretty max-w-prose mx-auto">{situation}</p>
     </header>
   );
@@ -113,22 +119,26 @@ interface ChoiceListProps {
   onSelect: (choice: Choice) => void;
 }
 
+const CHOICE_LETTERS = ['A', 'B', 'C'] as const;
+
 function ChoiceList({ choices, onSelect }: ChoiceListProps): JSX.Element {
   return (
-    <div className="space-y-3 max-w-lg mx-auto" role="group" aria-label="¿Qué haces?">
-      {choices.map(choice => (
+    <div className="space-y-3.5 max-w-lg mx-auto" role="group" aria-label="¿Qué haces?">
+      {choices.map((choice, i) => (
         <button
           key={choice.id}
           type="button"
           data-testid="choice"
           onClick={() => onSelect(choice)}
-          className={`${CHOICE_BUTTON} group/choice relative overflow-hidden w-full before:absolute before:inset-0 before:bg-brand-50 before:opacity-0 hover:before:opacity-100 before:transition-opacity before:duration-200 motion-reduce:before:transition-none`}
+          className={`${CHOICE_BUTTON} group/choice relative overflow-hidden w-full before:absolute before:inset-0 before:bg-brand-50 before:opacity-0 hover:before:opacity-100 before:transition-opacity before:duration-200 motion-reduce:before:transition-none hover:shadow-md hover:-translate-y-0.5 transition-[box-shadow,transform] motion-reduce:transition-none motion-reduce:hover:translate-y-0`}
         >
-          <span className="flex items-start gap-3.5 relative z-10 p-1">
+          <span className="flex items-center gap-3.5 relative z-10 p-3.5">
             <span
               aria-hidden="true"
-              className="mt-1.5 size-2.5 shrink-0 rounded-full bg-brand-400 ring-2 ring-brand-100 group-hover/choice:ring-brand-300 transition-all motion-reduce:transition-none"
-            />
+              className="flex size-8 shrink-0 items-center justify-center rounded-full bg-brand-50 text-sm font-bold text-brand-700 ring-1 ring-brand-200 group-hover/choice:bg-brand-600 group-hover/choice:text-white group-hover/choice:ring-brand-600 transition-colors motion-reduce:transition-none"
+            >
+              {CHOICE_LETTERS[i] ?? i + 1}
+            </span>
             <span className="text-ink-800 leading-snug font-medium text-left">{choice.label}</span>
           </span>
         </button>
@@ -145,7 +155,7 @@ interface ConsequencePanelProps {
 function ConsequencePanel({ consequence, onContinue }: ConsequencePanelProps): JSX.Element {
   return (
     <div className="max-w-lg mx-auto space-y-5 animate-fade-in-up motion-reduce:animate-none">
-      <div className="p-5 bg-linear-to-br from-success-50 to-success-25 border-l-4 border-success-600 rounded-r-xl rounded-l-sm shadow-sm">
+      <div className="p-5 bg-linear-to-br from-success-50 to-success-25 border-l-4 border-success-600 rounded-r-xl rounded-l-sm shadow-md">
         <p className="flex items-center gap-2 text-sm font-bold text-success-700 mb-3">
           <span aria-hidden="true" className="text-base">✓</span>
           <span className="uppercase tracking-wider">Lo que pasó</span>

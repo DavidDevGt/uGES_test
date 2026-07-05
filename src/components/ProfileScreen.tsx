@@ -13,6 +13,7 @@ import { JsonFileCareerRepository } from '../infrastructure/repositories';
 import { ProfileGenerator } from '../application/profile-generator';
 import { FunnelTracker } from '../application/funnel-tracker';
 import { ProfileEnvelopeSchema } from '../lib/schemas';
+import { formatModalities } from '../lib/modalities';
 import { logger } from '../infrastructure/logger';
 import { BTN_PRIMARY, CARD } from './ui';
 
@@ -185,7 +186,7 @@ function CareerItem({ id, careers, highlight = false }: CareerItemProps): JSX.El
           <span aria-hidden="true" className="text-ink-300 group-hover:text-brand-600 transition-colors motion-reduce:transition-none">→</span>
         </span>
         <span className="block text-sm text-ink-500 mt-0.5">
-          {career.duration} · {career.modalities.join(' / ')}
+          {career.duration} · {formatModalities(career.modalities)}
         </span>
       </a>
     </li>

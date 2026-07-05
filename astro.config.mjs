@@ -18,6 +18,8 @@ export default defineConfig({
       OLLAMA_API_KEY: envField.string({ context: 'server', access: 'secret', optional: true }),
       OLLAMA_MODEL: envField.string({ context: 'server', access: 'public', optional: true }),
       OLLAMA_BASE_URL: envField.string({ context: 'server', access: 'public', optional: true }),
+      GROQ_API_KEY: envField.string({ context: 'server', access: 'secret', optional: true }),
+      GROQ_MODEL: envField.string({ context: 'server', access: 'public', optional: true }),
       RESEND_API_KEY: envField.string({ context: 'server', access: 'secret', optional: true }),
       EMAIL_FROM: envField.string({ context: 'server', access: 'public', optional: true }),
       PUBLIC_POSTHOG_KEY: envField.string({ context: 'client', access: 'public', optional: true }),

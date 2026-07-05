@@ -14,6 +14,11 @@ export default defineConfig({
     command: 'pnpm dev',
     url: 'http://localhost:4321',
     reuseExistingServer: !process.env.CI,
-    timeout: 120_000
+    timeout: 120_000,
+    // Astro 7 detecta entornos de agentes de IA (via `am-i-vibing`) y arranca
+    // el dev server en background, saliendo del proceso padre de inmediato —
+    // Playwright interpreta eso como "exited early". Este env var fuerza el
+    // modo foreground normal sin importar quién invoque el comando.
+    env: { ASTRO_DEV_BACKGROUND: '1' }
   }
 });
