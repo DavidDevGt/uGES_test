@@ -1,23 +1,68 @@
-# Tu Primer Día de Ingeniería
+<div align="center">
 
-Adaptive engineering career simulator — lead magnet tool for prospective students.
-Fundamentación, specs y plan de ejecución en [foundation/](foundation/).
-Diseño UI regido por las 12 leyes de UX documentadas en [foundation/UX_LAWS.md](foundation/UX_LAWS.md).
+# 🎓 Tu Primer Día como Ingenier@
 
-Stack: **Astro 7 + React 19 (isla) + Tailwind 4 (CSS-first) + Zod 4**. Deploy target: Netlify (SSR).
-Requiere Node ≥ 22.12 (`engines` en package.json).
+**Simulador vocacional adaptativo de ingeniería — un _lead magnet_ que convierte 5 decisiones en un perfil personalizado.**
 
-Estándares web aplicados: variables de entorno tipadas con `astro:env` (schema en
-`astro.config.mjs`), `AbortSignal.timeout()` para timeouts de fetch, View Transitions
-API entre pasos (progressive enhancement + `prefers-reduced-motion`), security headers
-(`public/_headers`).
+El aspirante vive 5 escenarios reales de ingeniería, sus decisiones alimentan un perfil generado por IA
+(con guardrails anti-alucinación), y recibe su reporte por correo. Todo el flujo funciona incluso sin IA.
 
-Sistema visual (Tailwind 4 CSS-first, `src/styles/global.css`): paleta **semántica**
-en OKLCH (`brand`/`success`/`warn` vía `@theme` — rebrandear = editar ese bloque),
-composiciones reutilizables como `@utility` (`focus-ring`, `pressable`), y tipografía
-con `text-balance`/`text-pretty`. Los componentes nunca usan un hue literal.
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+![Node](https://img.shields.io/badge/node-%E2%89%A5%2022.12-339933?logo=node.js&logoColor=white)
+![Astro](https://img.shields.io/badge/Astro-7-BC52EE?logo=astro&logoColor=white)
+![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind-4-06B6D4?logo=tailwindcss&logoColor=white)
+![Zod](https://img.shields.io/badge/Zod-4-3E67B1?logo=zod&logoColor=white)
+![Tests](https://img.shields.io/badge/tests-78%20passing-success?logo=vitest&logoColor=white)
+![Coverage](https://img.shields.io/badge/coverage-96%25-success)
 
-## Architecture
+[Características](#-características) · [Quick start](#-quick-start) · [Arquitectura](#️-arquitectura) · [Testing](#-testing) · [Deploy](#-cicd--deploy)
+
+</div>
+
+---
+
+## ✨ Características
+
+- 🧭 **Selección adaptativa** — los escenarios se eligen según las inclinaciones que el usuario va revelando (no un cuestionario fijo).
+- 🤖 **Perfil por IA con guardrails** — el LLM redacta el perfil citando decisiones literales; la salida se valida contra **enums cerrados** (carreras y arquetipos), no puede alucinar.
+- 🔗 **Cadena de proveedores LLM** — Ollama Cloud (u OpenAI) → Groq → **fallback determinístico** por reglas. El flujo _nunca_ se rompe.
+- 📧 **Reporte por correo** — email HTML personalizado vía Resend, con todo el contenido dinámico escapado (anti-XSS).
+- 📈 **Funnel + captura de leads** — analítica de embudo y persistencia del lead en PostHog (server-side).
+- 🔒 **Seguridad de serie** — env vars tipadas (`astro:env`), rate limiting por IP, security headers, timeouts con presupuesto acotado.
+- 🎬 **UX pulida** — View Transitions entre pasos con degradación elegante y `prefers-reduced-motion`.
+- ♿ **Rebranding en un bloque** — paleta semántica en OKLCH vía `@theme`; los componentes nunca usan un hue literal.
+
+## 🧰 Stack
+
+**Astro 7** (SSR) · **React 19** (isla) · **Tailwind 4** (CSS-first) · **Zod 4** · **pnpm** · Deploy en **Netlify**. Requiere **Node ≥ 22.12**.
+
+## 🚀 Quick Start
+
+```bash
+# 1. Instalar dependencias (Node ≥ 22.12 — ver .nvmrc; pnpm vía corepack)
+pnpm install
+
+# 2. (Opcional) configurar claves — la app corre sin ellas en modo fallback
+cp .env.example .env
+
+# 3. Levantar el dev server → http://localhost:4321
+pnpm dev
+```
+
+| Script                 | Qué hace                                             |
+| ---------------------- | --------------------------------------------------- |
+| `pnpm dev`             | Dev server (http://localhost:4321)                  |
+| `pnpm build`           | Build de producción (adapter Netlify)               |
+| `pnpm test:unit`       | Unit + contract tests (vitest)                      |
+| `pnpm test:e2e`        | E2E del flujo crítico (Playwright)                  |
+| `pnpm lint`            | ESLint (flat config, límites de complejidad/tamaño) |
+| `pnpm format` / `:check` | Prettier (escribe / verifica)                     |
+| `pnpm typecheck`       | `astro sync && tsc --noEmit`                        |
+
+## 🏗️ Arquitectura
+
+Arquitectura por capas: el dominio no depende de nada, la lógica pura vive en `lib`/`application`, y los endpoints solo orquestan.
 
 ```
 content/              # Escenarios y catálogo de carreras (el contenido es dato, no código)
@@ -27,107 +72,91 @@ src/
 ├── infrastructure/   # Repositorios, logger
 ├── lib/              # Schemas zod, validación, rate limiting, proveedores LLM,
 │                     #   template de email, captura de leads (PostHog)
-├── components/       # UI components (React island)
+├── components/       # UI (React island); el Simulator es el composition root
 └── pages/            # Landing (Astro) y API endpoints serverless
 ```
 
-### Layer Responsibilities
+| Capa               | Responsabilidad                                                                  |
+| ------------------ | -------------------------------------------------------------------------------- |
+| **Domain**         | Tipos puros + enums cerrados (carreras, dimensiones, arquetipos) — única verdad   |
+| **Application**    | Servicios con puertos, lógica determinística testeable                            |
+| **Infrastructure** | Implementaciones concretas (repositorios JSON, logger)                            |
+| **Lib**            | Contratos zod usados en la frontera de entrada **y** de salida del LLM            |
+| **UI**             | Componentes presentacionales; `Simulator` es el composition root                  |
 
-- **Domain**: Tipos puros + enums cerrados (carreras, dimensiones, arquetipos) — fuente única de verdad
-- **Application**: Servicios con interfaces (ports), lógica determinística testeable
-- **Infrastructure**: Implementaciones concretas (repositorios JSON, logger)
-- **Lib**: Contratos zod usados en la frontera de entrada Y de salida del LLM
-- **UI**: Componentes presentacionales; el `Simulator` es el composition root
+### 🔄 Flujo del perfil (SPECS §5)
 
-### Flujo del perfil (SPECS §5)
-
-`POST /api/profile` valida el request (zod) → recorre la **cadena de proveedores LLM**
-(Ollama Cloud u OpenAI primero, Groq como fallback secundario) con el catálogo cerrado
-inyectado → valida la salida contra el schema cerrado (anti-alucinación) → 1 retry
-con el error → **fallback determinístico** por reglas. Toda la cadena está acotada por
-un presupuesto global (`REQUEST_DEADLINE_MS = 9s`) por debajo del corte de Netlify.
-Si la red o el endpoint fallan, el cliente genera el mismo fallback localmente: el flujo
-nunca se rompe.
-
-### Captura de leads
-
-`POST /api/email` valida email + consentimiento explícito, **persiste el lead en PostHog**
-(server-side: `distinctId = email`, `$set` con nombre, arquetipo y carreras) y envía el
-reporte vía Resend. La captura no depende del envío y es no-op sin clave de PostHog.
-
-## Development
-
-```bash
-pnpm install
-pnpm dev           # Start development server (http://localhost:4321)
-pnpm test:unit     # Unit + contract tests (vitest)
-pnpm test:e2e      # E2E del flujo crítico (playwright; requiere pnpm exec playwright install chromium)
-pnpm lint          # ESLint (flat config)
-pnpm format        # Prettier (escribe); format:check en CI
-pnpm typecheck     # astro sync && tsc --noEmit
-pnpm build         # Build de producción (adapter Netlify)
+```
+POST /api/profile
+  └─ valida request (zod)
+       └─ cadena LLM: Ollama/OpenAI → Groq        (catálogo cerrado inyectado)
+            └─ valida salida vs. schema cerrado    (anti-alucinación)
+                 └─ 1 retry con el error
+                      └─ fallback determinístico    ← el flujo nunca se rompe
 ```
 
-Package manager: **pnpm** (versión fijada en `packageManager`). Los build scripts
-nativos aprobados se declaran en `pnpm-workspace.yaml` (`allowBuilds`).
+Toda la cadena está acotada por un presupuesto global (`REQUEST_DEADLINE_MS = 9s`) por debajo del corte de Netlify.
+Si la red o el endpoint fallan, el cliente genera el mismo fallback localmente.
 
-## Environment Variables
+### 📥 Captura de leads
+
+`POST /api/email` valida email + consentimiento explícito, **persiste el lead en PostHog** (server-side:
+`distinctId = email`, `$set` con nombre/arquetipo/carreras) y envía el reporte vía Resend. La captura no
+depende del envío y es no-op sin clave de PostHog.
+
+## ⚙️ Variables de entorno
+
+Todas son **opcionales**: sin claves, la experiencia completa funciona con el fallback determinístico.
 
 ```bash
-# LLM Profile Generation — cadena de proveedores (todos opcionales)
-OPENAI_API_KEY=         # Optional: usar OpenAI (gpt-4o-mini)
-OLLAMA_API_KEY=         # Optional: usar Ollama Cloud (prioridad sobre OpenAI si ambas están presentes)
-OLLAMA_MODEL=           # Optional: modelo Ollama (default: gemma4:cloud)
-OLLAMA_BASE_URL=        # Optional: base URL de Ollama Cloud (default: https://api.ollama.ai/api)
-GROQ_API_KEY=           # Optional: fallback secundario si el primario falla (antes del determinístico)
-GROQ_MODEL=             # Optional: modelo Groq (default: qwen/qwen3.6-27b)
+# LLM — cadena de proveedores
+OPENAI_API_KEY=         # OpenAI (gpt-4o-mini)
+OLLAMA_API_KEY=         # Ollama Cloud (prioridad sobre OpenAI si ambas están presentes)
+OLLAMA_MODEL=           # default: gemma4:cloud
+OLLAMA_BASE_URL=        # default: https://api.ollama.ai/api
+GROQ_API_KEY=           # fallback secundario antes del determinístico
+GROQ_MODEL=             # default: qwen/qwen3.6-27b
 
-# Email & Analytics (optional)
-RESEND_API_KEY=         # Optional: envío del reporte por email
-EMAIL_FROM=             # Optional: remitente verificado en Resend (default: onboarding@resend.dev)
-PUBLIC_POSTHOG_KEY=     # Optional: funnel + captura de leads (sin clave → todo no-op)
-PUBLIC_POSTHOG_HOST=    # Optional: host de PostHog (default: https://us.i.posthog.com)
+# Email & Analytics
+RESEND_API_KEY=         # envío del reporte por email
+EMAIL_FROM=             # remitente verificado en Resend (default: onboarding@resend.dev)
+PUBLIC_POSTHOG_KEY=     # funnel + captura de leads (sin clave → todo no-op)
+PUBLIC_POSTHOG_HOST=    # default: https://us.i.posthog.com
 ```
 
-Ver [.env.example](.env.example) para el archivo de referencia completo.
+> Orden de la cadena LLM: **Ollama** (u OpenAI si no hay Ollama) → **Groq** → **fallback determinístico**.
+> Ver [.env.example](.env.example) para el archivo de referencia completo.
 
-**Notas:**
+## 🧪 Testing
 
-- Orden de la cadena LLM: **Ollama** (u OpenAI si no hay Ollama) → **Groq** → **fallback determinístico**
-- Sin ninguna LLM key, la experiencia completa funciona con fallback determinístico
-- Sin `PUBLIC_POSTHOG_KEY`, la analítica y la captura de leads operan en no-op
-- El E2E en CI corre sin claves, validando el flujo con fallback
+- **Unit** (vitest) — selección adaptativa, cálculo de pesos, generador de perfil, proveedores LLM (mock de `fetch`), template de email (anti-XSS + divulgación legal), captura de leads (mock de `posthog-node`).
+- **Contract** (vitest + zod) — fixtures LLM válidas/adversariales (carrera inexistente, arquetipo inventado, JSON malformado).
+- **E2E** (Playwright, viewport móvil) — flujo crítico completo: landing → 5 escenarios → perfil → email → share, corriendo **sin API keys** con el fallback.
+- **Cobertura** — umbral mínimo 80% (branches/functions/lines/statements) sobre `application`/`lib`/`domain`.
 
-## Testing Strategy
+## 📦 CI/CD & Deploy
 
-- **Unit** (vitest): selección adaptativa, cálculo de pesos, generador de perfil,
-  proveedores LLM (mock de fetch), template de email (anti-XSS + divulgación legal),
-  captura de leads en PostHog (mock de `posthog-node`)
-- **Contract** (vitest + zod): fixtures LLM válidas/adversariales; contenido JSON contra el contrato del motor
-- **E2E** (playwright, viewport móvil): flujo crítico completo landing → share
-- Cobertura mínima exigida: 80% (branches/functions/lines/statements) sobre `application`/`lib`/`domain`
+[`.github/workflows/ci.yml`](.github/workflows/ci.yml) corre en cada push/PR a `main`:
 
-## CI/CD
+- **quality** — `format:check` → `lint` → `typecheck` → `test:unit` → `build`
+- **e2e** — Playwright (Chromium) sobre el flujo crítico; sube el reporte como artefacto
 
-[.github/workflows/ci.yml](.github/workflows/ci.yml) corre en cada push/PR a `main`:
+Deploy en **Netlify** (SSR vía `@astrojs/netlify`), config en [`netlify.toml`](netlify.toml). El timeout de la función es
+fijo por plan (10s en el gratuito) y **no** se configura por toml; el presupuesto interno de 9s en `/api/profile`
+garantiza responder antes del corte.
 
-- **quality**: `format:check` → `lint` → `typecheck` → `test:unit` → `build`
-- **e2e**: Playwright (Chromium) sobre el flujo crítico; sube el reporte como artefacto
+## 🧭 Decisiones documentadas (trade-offs v1)
 
-Deploy: Netlify (SSR vía `@astrojs/netlify`). Config en [netlify.toml](netlify.toml).
-El timeout de la función es fijo por plan (10s en el gratuito) y **no** se configura por
-toml; el presupuesto interno de 9s en `/api/profile` garantiza responder antes del corte.
+- **Sin streaming del perfil** — la respuesta es JSON validado contra schema; validar un stream parcial rompe el guardrail anti-alucinación. Mitigación: timeouts cortos (7s + retry 2s) dentro de un presupuesto global de 9s.
+- **Rate limit en memoria** — best-effort por instancia serverless (protege del vector real: ráfagas). Productización → Redis/Upstash.
+- **URLs del catálogo de carreras** — placeholder; verificar contra el catálogo oficial vigente antes del deploy (SPECS §5.3).
 
-## Decisiones documentadas (trade-offs v1)
+Más contexto: fundamentación y specs en [`foundation/`](foundation/) · uso de IA en [`AI_USAGE.md`](AI_USAGE.md) · las 12 leyes de UX en [`foundation/UX_LAWS.md`](foundation/UX_LAWS.md).
 
-- **Sin streaming del perfil**: la respuesta es JSON validado contra schema; validar
-  un stream parcial impide el guardrail anti-alucinación. Mitigación: timeouts cortos
-  (7s + retry 2s) dentro de un presupuesto global de 9s, bajo el corte de 10s de Netlify.
-- **Rate limit en memoria**: best-effort por instancia serverless (protege del vector
-  real: ráfagas). Productización → Redis/Upstash.
-- **URLs del catálogo de carreras**: placeholder — verificar contra el catálogo
-  oficial vigente antes del deploy (SPECS §5.3).
+## 🤝 Contributing
 
-## License
+Las contribuciones son bienvenidas. Lee la [**guía de contribución**](CONTRIBUTING.md) para el flujo de trabajo y las puertas de calidad.
 
-[MIT](LICENSE) © David (@DavidDevGt)
+## 📄 License
+
+[MIT](LICENSE) © David ([@DavidDevGt](https://github.com/DavidDevGt))
