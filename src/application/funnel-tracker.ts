@@ -40,12 +40,12 @@ export class FunnelTracker {
     return FunnelTracker.instance;
   }
 
-  static init(key?: string): void {
+  static init(key?: string, host?: string): void {
     const tracker = FunnelTracker.getInstance();
     if (typeof window === 'undefined' || !key || tracker.enabled) return;
 
     posthog.init(key, {
-      api_host: 'https://app.posthog.com',
+      api_host: host ?? 'https://us.i.posthog.com',
       persistence: 'memory'
     });
     tracker.enabled = true;

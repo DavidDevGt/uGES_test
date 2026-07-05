@@ -20,7 +20,8 @@ export default defineConfig({
       OLLAMA_BASE_URL: envField.string({ context: 'server', access: 'public', optional: true }),
       RESEND_API_KEY: envField.string({ context: 'server', access: 'secret', optional: true }),
       EMAIL_FROM: envField.string({ context: 'server', access: 'public', optional: true }),
-      PUBLIC_POSTHOG_KEY: envField.string({ context: 'client', access: 'public', optional: true })
+      PUBLIC_POSTHOG_KEY: envField.string({ context: 'client', access: 'public', optional: true }),
+      PUBLIC_POSTHOG_HOST: envField.string({ context: 'client', access: 'public', optional: true })
     }
   }
 });

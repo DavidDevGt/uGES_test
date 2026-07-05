@@ -45,9 +45,12 @@ export const ProfileEnvelopeSchema = z.object({
 });
 
 export const EmailRequestSchema = z.object({
+  name: z.string().min(2).max(100),
   email: z.email().max(254),
   consent: z.literal(true),
-  profile: ProfileResponseSchema.optional()
+  profile: ProfileResponseSchema.optional(),
+  context: UserContextSchema.optional(),
+  decisions: z.array(DecisionSchema).optional()
 });
 
 export type ProfileRequest = z.infer<typeof ProfileRequestSchema>;

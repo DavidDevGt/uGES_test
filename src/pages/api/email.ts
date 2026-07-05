@@ -7,11 +7,12 @@
 
 import type { APIRoute } from 'astro';
 import { RESEND_API_KEY, EMAIL_FROM } from 'astro:env/server';
-import type { ProfileResponse } from '../../domain/types';
+import { randomUUID } from 'crypto';
+import type { ProfileResponse, UserContext, Decision } from '../../domain/types';
 import { EmailRequestSchema } from '../../lib/schemas';
 import { createRateLimiter } from '../../lib/rate-limit';
 import { maskEmail } from '../../lib/validation';
-import { JsonFileCareerRepository } from '../../infrastructure/repositories';
+import { JsonFileCareerRepository, JsonFileScenarioRepository } from '../../infrastructure/repositories';
 import { logger } from '../../infrastructure/logger';
 
 const rateLimiter = createRateLimiter(5, 60 * 60 * 1000); // 5 envíos/h por IP
@@ -33,15 +34,33 @@ function escapeHtml(text: string): string {
     .replace(/"/g, '&quot;');
 }
 
-async function renderReportHtml(profile?: ProfileResponse): Promise<string> {
+async function renderReportHtml(
+  name: string,
+  profile?: ProfileResponse,
+  context?: UserContext,
+  decisions?: Decision[]
+): Promise<string> {
   if (!profile) {
-    return emailTemplate('', '', [], '', null);
+    return emailTemplate(name, '', '', [], '', null, undefined, undefined, undefined);
   }
 
   const careers = await careerRepository.getAll();
+  const scenarios = await new JsonFileScenarioRepository().getAll();
+  const trackingToken = randomUUID();
   const getCareerData = (id: string) => careers.find(c => c.id === id);
+  const getScenario = (id: string) => scenarios.find(s => s.id === id);
+
+  // Resumen de decisiones con nombres de escenarios
+  const decisionsSummary = decisions?.map(d => {
+    const scenario = getScenario(d.scenarioId);
+    return {
+      scenarioTitle: scenario?.title ?? 'Escenario desconocido',
+      choice: d.choiceLabel
+    };
+  }) ?? [];
 
   return emailTemplate(
+    name,
     profile.archetype,
     profile.why,
     [
@@ -50,6 +69,7 @@ async function renderReportHtml(profile?: ProfileResponse): Promise<string> {
         name: getCareerData(profile.primaryCareer)?.name ?? profile.primaryCareer,
         url: getCareerData(profile.primaryCareer)?.url ?? '',
         faculty: getCareerData(profile.primaryCareer)?.faculty ?? '',
+        modalities: getCareerData(profile.primaryCareer)?.modalities ?? [],
         isPrimary: true
       },
       {
@@ -57,23 +77,82 @@ async function renderReportHtml(profile?: ProfileResponse): Promise<string> {
         name: getCareerData(profile.altCareer)?.name ?? profile.altCareer,
         url: getCareerData(profile.altCareer)?.url ?? '',
         faculty: getCareerData(profile.altCareer)?.faculty ?? '',
+        modalities: getCareerData(profile.altCareer)?.modalities ?? [],
         isPrimary: false
       }
     ],
     profile.realityCheck,
-    profile.yourReality ?? null
+    profile.yourReality ?? null,
+    context,
+    decisionsSummary,
+    trackingToken
   );
 }
 
 function emailTemplate(
+  name: string,
   archetype: string,
   why: string,
-  careers: { id: string; name: string; url: string; faculty: string; isPrimary: boolean }[],
+  careers: { id: string; name: string; url: string; faculty: string; modalities: string[]; isPrimary: boolean }[],
   realityCheck: string,
-  yourReality: string | null
+  yourReality: string | null,
+  context?: { year: string; works: string; vibe: string },
+  decisionsSummary?: { scenarioTitle: string; choice: string }[],
+  trackingToken?: string
 ): string {
   const primaryCareer = careers[0];
   const altCareer = careers[1];
+  const trackingPixel = trackingToken ? `<img src="https://tracker.orientacionvocacional.edu.gt/p?t=${trackingToken}" width="1" height="1" alt="" style="display:none;" />` : '';
+
+  const modalitiesHtml = (modalities: string[]) => {
+    const labels: Record<string, string> = {
+      presencial: '📍 Presencial',
+      presencial_matutina: '📍 Presencial matutina',
+      presencial_vespertina: '📍 Presencial vespertina',
+      presencial_matutina_primeros_anios: '📍 Presencial matutina (primeros años)',
+      presencial_vespertina_ciclos_avanzados: '📍 Presencial vespertina (ciclos avanzados)',
+      hibrida_vespertina: '🔄 Híbrida vespertina',
+      virtual_vespertina: '💻 Virtual vespertina',
+      virtual: '💻 Virtual',
+      remoto: '🏠 Remoto',
+      flexible: '⏱️ Flexible'
+    };
+    return modalities.map(m => labels[m] ?? m).join(' · ');
+  };
+
+  const contextualRecommendation = (() => {
+    if (!context) return '';
+    const recommendations: Record<string, string> = {};
+
+    // Recomendación por modalidad y situación laboral
+    if (context.works === 'si') {
+      const primaryWorkFriendly = primaryCareer.modalities?.[0]?.includes('virtual') || primaryCareer.modalities?.[0]?.includes('remoto') || primaryCareer.modalities?.[0]?.includes('hibrida');
+      const recommendation = primaryWorkFriendly
+        ? `Tu carrera principal tiene opciones vespertinas/virtuales/remotas: ${modalitiesHtml(primaryCareer.modalities)}`
+        : `Trabajarás mientras estudias: ${modalitiesHtml(primaryCareer.modalities)} son tus opciones disponibles`;
+      recommendations.work = recommendation;
+    } else if (context.works === 'nose') {
+      recommendations.work = 'Tienes opciones tanto si decides trabajar como si no: pregunta por todas las modalidades disponibles en admisiones';
+    }
+
+    // Recomendación por año académico
+    if (context.year === 'graduado') {
+      recommendations.year = 'Como ya graduado, puedes especializar o cambiar de ingeniería en tiempo parcial';
+    }
+
+    // Recomendación por vibe
+    if (context.vibe === 'construir') {
+      recommendations.vibe = 'Tu perfil constructor sugiere que disfrutes proyectos de implementación y prototipado desde el primer año';
+    } else if (context.vibe === 'misterios') {
+      recommendations.vibe = 'Tu enfoque investigador te alinea con laboratorios y proyectos de investigación aplicada';
+    } else if (context.vibe === 'caos') {
+      recommendations.vibe = 'Tu capacidad para organizar sistemas complejos es un activo clave en cualquier empresa de ingeniería';
+    } else if (context.vibe === 'tecnologia') {
+      recommendations.vibe = 'Tu interés en tecnología te posiciona bien en startups, empresas de innovación y equipos de R&D';
+    }
+
+    return Object.values(recommendations).filter(r => r).join('. ');
+  })();
 
   return `<!DOCTYPE html>
 <html lang="es">
@@ -97,6 +176,16 @@ function emailTemplate(
       </div>
     </div>
 
+    <!-- Saludo personalizado -->
+    <div style="padding: 32px 32px 0; background: #ffffff;">
+      <div style="font-size: 18px; font-weight: 600; color: #1a1a1a; margin-bottom: 8px;">
+        Hola ${escapeHtml(name.split(' ')[0])},
+      </div>
+      <p style="color: #666; font-size: 14px; line-height: 1.6; margin: 0;">
+        Tu análisis está listo. Basado en cómo abordaste los 5 escenarios de ingeniería, aquí está tu perfil:
+      </p>
+    </div>
+
     <!-- Hero con Archetype -->
     <div style="background: linear-gradient(135deg, #7c3aed 0%, #6d28d9 100%); padding: 48px 32px; text-align: center; color: #ffffff;">
       <div style="font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.9; margin-bottom: 12px;">
@@ -114,6 +203,7 @@ function emailTemplate(
         ${escapeHtml(why)}
       </div>
     </div>
+
 
     <!-- Carreras recomendadas -->
     <div style="padding: 40px 32px;">
@@ -134,14 +224,17 @@ function emailTemplate(
         <div style="font-size: 20px; font-weight: 700; color: #1a1a1a; margin-bottom: 4px;">
           ${escapeHtml(primaryCareer.name)}
         </div>
-        <div style="font-size: 12px; color: #888; margin-bottom: 12px;">
+        <div style="font-size: 12px; color: #888; margin-bottom: 8px;">
           ${escapeHtml(primaryCareer.faculty)}
+        </div>
+        <div style="font-size: 11px; color: #aaa; margin-bottom: 12px;">
+          ${modalitiesHtml(primaryCareer.modalities)}
         </div>
         <div style="font-size: 13px; color: #666; margin-bottom: 16px;">
           Mejor alineada con tus decisiones y aptitudes
         </div>
         ${primaryCareer.url ? `
-        <a href="${primaryCareer.url}" style="display: inline-block; background: #7c3aed; color: white; padding: 8px 20px; border-radius: 5px; font-size: 12px; font-weight: 600; text-decoration: none;">
+        <a href="${primaryCareer.url}?utm_source=email&utm_medium=profile&utm_campaign=${trackingToken}" style="display: inline-block; background: #7c3aed; color: white; padding: 8px 20px; border-radius: 5px; font-size: 12px; font-weight: 600; text-decoration: none;">
           Conocer carrera →
         </a>
         ` : ''}
@@ -160,14 +253,17 @@ function emailTemplate(
         <div style="font-size: 20px; font-weight: 700; color: #1a1a1a; margin-bottom: 4px;">
           ${escapeHtml(altCareer.name)}
         </div>
-        <div style="font-size: 12px; color: #888; margin-bottom: 12px;">
+        <div style="font-size: 12px; color: #888; margin-bottom: 8px;">
           ${escapeHtml(altCareer.faculty)}
+        </div>
+        <div style="font-size: 11px; color: #aaa; margin-bottom: 12px;">
+          ${modalitiesHtml(altCareer.modalities)}
         </div>
         <div style="font-size: 13px; color: #666; margin-bottom: 16px;">
           Complementaria a tu perfil, también viable
         </div>
         ${altCareer.url ? `
-        <a href="${altCareer.url}" style="display: inline-block; background: #9ca3af; color: white; padding: 8px 20px; border-radius: 5px; font-size: 12px; font-weight: 600; text-decoration: none;">
+        <a href="${altCareer.url}?utm_source=email&utm_medium=profile&utm_campaign=${trackingToken}" style="display: inline-block; background: #9ca3af; color: white; padding: 8px 20px; border-radius: 5px; font-size: 12px; font-weight: 600; text-decoration: none;">
           Conocer carrera →
         </a>
         ` : ''}
@@ -196,16 +292,26 @@ function emailTemplate(
     </div>
     ` : ''}
 
+    ${
+      contextualRecommendation
+        ? `
+    <!-- Recomendaciones Contextuales -->
+    <div style="padding: 32px; background: linear-gradient(135deg, #f0f9ff 0%, #f0fdf4 100%); border-left: 5px solid #0ea5e9; margin: 32px; border-radius: 8px;">
+      <div style="font-size: 13px; font-weight: 700; color: #0369a1; letter-spacing: 0.05em; text-transform: uppercase; margin-bottom: 12px;">
+        ✨ Pensado para tu situación
+      </div>
+      <div style="font-size: 14px; color: #1a1a1a; line-height: 1.7;">
+        ${escapeHtml(contextualRecommendation)}
+      </div>
+    </div>
+    `
+        : ''
+    }
+
     <!-- Disclaimer -->
     <div style="padding: 32px; text-align: center; border-top: 1px solid #f0f0f0; background: #fafafa;">
-      <div style="font-size: 12px; color: #999; line-height: 1.6; margin-bottom: 20px;">
+      <div style="font-size: 12px; color: #999; line-height: 1.6;">
         <em>⚠️ Esto es orientación para explorar, no un examen ni un diagnóstico.</em>
-      </div>
-      <a href="https://orientacionvocacional.galileo.edu.gt" style="display: inline-block; background: #7c3aed; color: white; padding: 12px 32px; border-radius: 6px; font-size: 14px; font-weight: 600; text-decoration: none; margin-bottom: 16px; transition: background 0.2s;">
-        Ver mi perfil completo
-      </a>
-      <div style="font-size: 11px; color: #999;">
-        Accede a tu simulador completo, histórico de perfiles y recomendaciones de preparación
       </div>
     </div>
 
@@ -221,6 +327,8 @@ function emailTemplate(
     </div>
 
   </div>
+
+  ${trackingPixel}
 
 </body>
 </html>`;
@@ -285,7 +393,7 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
   }
 
   try {
-    const html = await renderReportHtml(parsed.data.profile);
+    const html = await renderReportHtml(parsed.data.name, parsed.data.profile, parsed.data.context, parsed.data.decisions);
     const sent = await sendViaResend(RESEND_API_KEY, sanitizedEmail, html);
     if (!sent) {
       return json({ error: 'Failed to send email' }, 502);

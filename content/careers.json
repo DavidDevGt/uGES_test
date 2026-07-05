@@ -2,73 +2,89 @@
   {
     "id": "sistemas",
     "name": "Ingeniería de Sistemas, Informática y Ciencias de la Computación",
-    "faculty": "Facultad de Ingeniería de Sistemas, Informática y Ciencias de la Computación (FISICC)",
+    "faculty": "FISICC — Facultad de Ingeniería de Sistemas, Informática y Ciencias de la Computación",
     "duration": "4 años",
-    "modalities": ["matutina", "nocturna"],
-    "url": "https://www.galileo.edu/fisicc/carrera/ingenieria-sistemas/"
+    "modalities": ["presencial"],
+    "modalities_verified": false,
+    "work_friendly": null,
+    "url": "https://www.galileo.edu/fisicc/carrera/ingenieria-sistemas/",
+    "url_verified": true
   },
   {
     "id": "electronica",
     "name": "Ingeniería en Electrónica",
-    "faculty": "Facultad de Ingeniería de Sistemas, Informática y Ciencias de la Computación (FISICC)",
+    "faculty": "FISICC",
     "duration": "4 años",
-    "modalities": ["matutina", "nocturna"],
-    "url": "https://www.galileo.edu/fisicc/carrera/ingenieria-electronica/"
+    "modalities": ["presencial"],
+    "modalities_verified": false,
+    "work_friendly": null,
+    "url": "https://www.galileo.edu/fisicc/carrera/ie/",
+    "url_verified": true
   },
   {
     "id": "mecatronica",
     "name": "Ingeniería en Mecatrónica",
-    "faculty": "Facultad de Ingeniería de Sistemas, Informática y Ciencias de la Computación (FISICC)",
+    "faculty": "FISICC",
     "duration": "4 años",
-    "modalities": ["matutina", "nocturna"],
-    "url": "https://www.galileo.edu/fisicc/carrera/ingenieria-mecatronica/"
+    "modalities": ["presencial_matutina", "hibrida_vespertina"],
+    "modalities_verified": true,
+    "work_friendly": "parcial",
+    "url": "https://www.galileo.edu/fisicc/carrera/ingenieria-mecatronica/",
+    "url_verified": true
   },
   {
     "id": "telecom",
     "name": "Ingeniería en Telecomunicaciones y Redes Teleinformáticas",
-    "faculty": "Facultad de Ingeniería de Sistemas, Informática y Ciencias de la Computación (FISICC)",
+    "faculty": "FISICC",
     "duration": "4 años",
-    "modalities": ["matutina", "nocturna"],
-    "url": "https://www.galileo.edu/fisicc/carrera/ingenieria-telecomunicaciones-redes/"
+    "modalities": ["presencial_matutina", "virtual_vespertina"],
+    "modalities_verified": true,
+    "work_friendly": "si",
+    "url": "https://www.galileo.edu/fisicc/carrera/ingenieria-telecomunicaciones-redes/",
+    "url_verified": true
   },
   {
     "id": "industrial",
     "name": "Ingeniería Industrial",
-    "faculty": "Facultad de Ciencia, Tecnología e Industria (FACTI)",
+    "faculty": "FACTI — Facultad de Ciencia, Tecnología e Industria",
     "duration": "4 años",
-    "modalities": ["matutina", "nocturna", "sabatina"],
-    "url": "https://www.galileo.edu/facti/carrera/ingenieria-industrial/"
+    "modalities": ["presencial", "remoto"],
+    "modalities_verified": true,
+    "work_friendly": "si",
+    "url": "https://www.galileo.edu/facti/carrera/ingenieria-industrial/",
+    "url_verified": true
   },
   {
     "id": "administrativa",
     "name": "Ingeniería Administrativa",
-    "faculty": "Facultad de Ciencia, Tecnología e Industria (FACTI)",
+    "faculty": "FACTI",
     "duration": "4 años",
-    "modalities": ["matutina", "nocturna", "sabatina", "virtual"],
-    "url": "https://www.galileo.edu/facti/carrera/ingenieria-administrativa/"
-  },
-  {
-    "id": "sistemas_energeticos",
-    "name": "Ingeniería en Sistemas Energéticos",
-    "faculty": "Instituto de Recursos Energéticos (IRE)",
-    "duration": "4 años",
-    "modalities": ["matutina", "nocturna"],
-    "url": "https://www.galileo.edu/ire/carrera/ingenieria-en-sistemas-energeticos/"
+    "modalities": ["presencial", "flexible"],
+    "modalities_verified": false,
+    "work_friendly": "probable",
+    "url": "https://www.galileo.edu/facti/carrera/ingenieria-administrativa/",
+    "url_verified": true
   },
   {
     "id": "quimica",
     "name": "Ingeniería Química",
-    "faculty": "Facultad de Biología, Química y Farmacia (FABIQ)",
+    "faculty": "FABIQ — Facultad de Biología, Química y Farmacia",
     "duration": "5 años",
-    "modalities": ["matutina"],
-    "url": "https://www.galileo.edu/fabiq/carrera/ingenieria-quimica/"
+    "modalities": ["presencial"],
+    "modalities_verified": true,
+    "work_friendly": "no",
+    "url": "https://www.galileo.edu/fabiq/carrera/ingenieria-quimica/",
+    "url_verified": true
   },
   {
     "id": "construccion",
     "name": "Ingeniería de la Construcción",
-    "faculty": "Facultad de Ingeniería de la Construcción (FICON)",
-    "duration": "4 años y medio",
-    "modalities": ["matutina", "nocturna"],
-    "url": "https://www.galileo.edu/ficon/carrera/ingenieria-construccion/"
+    "faculty": "FICON — Facultad de Ingeniería de la Construcción",
+    "duration": "5 años",
+    "modalities": ["presencial"],
+    "modalities_verified": false,
+    "work_friendly": "parcial",
+    "url": "https://www.galileo.edu/ficon/carrera/ingenieria-construccion/",
+    "url_verified": true
   }
 ]

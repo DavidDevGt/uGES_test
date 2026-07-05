@@ -80,11 +80,16 @@ describe('ProfileRequestSchema (frontera de entrada)', () => {
 
 describe('EmailRequestSchema', () => {
   it('requires explicit consent', () => {
-    expect(EmailRequestSchema.safeParse({ email: 'a@b.com', consent: false }).success).toBe(false);
-    expect(EmailRequestSchema.safeParse({ email: 'a@b.com', consent: true }).success).toBe(true);
+    expect(EmailRequestSchema.safeParse({ name: 'José', email: 'a@b.com', consent: false }).success).toBe(false);
+    expect(EmailRequestSchema.safeParse({ name: 'José', email: 'a@b.com', consent: true }).success).toBe(true);
   });
 
   it('rejects invalid emails', () => {
-    expect(EmailRequestSchema.safeParse({ email: 'not-an-email', consent: true }).success).toBe(false);
+    expect(EmailRequestSchema.safeParse({ name: 'José', email: 'not-an-email', consent: true }).success).toBe(false);
+  });
+
+  it('requires a name', () => {
+    expect(EmailRequestSchema.safeParse({ email: 'a@b.com', consent: true }).success).toBe(false);
+    expect(EmailRequestSchema.safeParse({ name: 'José', email: 'a@b.com', consent: true }).success).toBe(true);
   });
 });

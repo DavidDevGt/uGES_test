@@ -29,8 +29,12 @@ test('flujo crítico: landing → escenarios → perfil → email → share', as
   await page.getByRole('button', { name: 'Recibe tu reporte completo' }).click();
 
   // S9 - Gate de email después del valor
+  await expect(page.getByPlaceholder('Tu nombre')).toBeVisible();
+  await page.getByPlaceholder('Tu nombre').fill('Test User');
   await page.getByPlaceholder('tu@email.com').fill('e2e-test@example.com');
+  await expect(page.getByRole('checkbox')).toBeVisible();
   await page.getByRole('checkbox').check();
+  await expect(page.getByRole('button', { name: 'Enviar reporte' })).toBeEnabled();
   await page.getByRole('button', { name: 'Enviar reporte' }).click();
 
   // S10 - Share card
@@ -50,6 +54,8 @@ test('el gate de email exige consentimiento explícito', async ({ page }) => {
   await expect(page.getByText('Carreras recomendadas')).toBeVisible({ timeout: 20_000 });
   await page.getByRole('button', { name: 'Recibe tu reporte completo' }).click();
 
+  await expect(page.getByPlaceholder('Tu nombre')).toBeVisible();
+  await page.getByPlaceholder('Tu nombre').fill('Test User');
   await page.getByPlaceholder('tu@email.com').fill('e2e-test@example.com');
   // Sin marcar el checkbox: el botón debe seguir deshabilitado
   await expect(page.getByRole('button', { name: 'Enviar reporte' })).toBeDisabled();

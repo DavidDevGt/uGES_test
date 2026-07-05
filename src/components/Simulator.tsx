@@ -7,7 +7,7 @@
 
 import { useState, useEffect, type JSX } from 'react';
 import { flushSync } from 'react-dom';
-import { PUBLIC_POSTHOG_KEY } from 'astro:env/client';
+import { PUBLIC_POSTHOG_KEY, PUBLIC_POSTHOG_HOST } from 'astro:env/client';
 import { ContextScreen } from './ContextScreen';
 import { ScenarioScreen } from './ScenarioScreen';
 import { ProfileScreen } from './ProfileScreen';
@@ -31,7 +31,7 @@ const selector = new ScenarioSelector();
 const weightCalculator = new WeightCalculator();
 
 function initializeSession(onScenarios: (s: Scenario[]) => void): void {
-  FunnelTracker.init(PUBLIC_POSTHOG_KEY);
+  FunnelTracker.init(PUBLIC_POSTHOG_KEY, PUBLIC_POSTHOG_HOST);
   const ref = new URLSearchParams(window.location.search).get('ref') ?? undefined;
   FunnelTracker.getInstance().trackLandingView(ref);
 
@@ -155,7 +155,7 @@ function StepRenderer(props: StepRendererProps): JSX.Element | null {
     return <ContextScreen ready={props.scenariosReady} onSubmit={props.onContextSubmit} />;
   }
   if (step === 'email') {
-    return <EmailGate profile={profile} onSubmit={props.onEmailSubmit} />;
+    return <EmailGate profile={profile} context={context} decisions={decisions} onSubmit={props.onEmailSubmit} />;
   }
   if (step === 'share') {
     return <ShareScreen archetype={profile?.archetype} />;

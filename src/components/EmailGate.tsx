@@ -8,15 +8,18 @@
 
 import { useState, type FormEvent, type JSX } from 'react';
 import { validateEmailFormat, sanitizeEmail } from '../lib/validation';
-import type { ProfileResponse } from '../domain/types';
+import type { ProfileResponse, UserContext, Decision } from '../domain/types';
 import { BTN_PRIMARY, CARD, INPUT } from './ui';
 
 interface EmailGateProps {
   profile: ProfileResponse | null;
+  context: UserContext | null;
+  decisions: Decision[];
   onSubmit: (success: boolean) => void;
 }
 
-export function EmailGate({ profile, onSubmit }: EmailGateProps): JSX.Element {
+export function EmailGate({ profile, context, decisions, onSubmit }: EmailGateProps): JSX.Element {
+  const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [consent, setConsent] = useState(false);
   const [loading, setLoading] = useState(false);
@@ -27,9 +30,20 @@ export function EmailGate({ profile, onSubmit }: EmailGateProps): JSX.Element {
     if (error) setError(null);
   };
 
+  const handleNameChange = (value: string): void => {
+    setName(value);
+    if (error) setError(null);
+  };
+
   const handleSubmit = async (e: FormEvent<HTMLFormElement>): Promise<void> => {
     e.preventDefault();
     setError(null);
+
+    const trimmedName = name.trim();
+    if (!trimmedName) {
+      setError('Por favor ingresa tu nombre');
+      return;
+    }
 
     // Ley de Postel: el usuario puede escribir "  Ana@Mail.COM " y es válido
     const sanitized = sanitizeEmail(email);
@@ -49,7 +63,14 @@ export function EmailGate({ profile, onSubmit }: EmailGateProps): JSX.Element {
       const response = await fetch('/api/email', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email: sanitized, consent: true, profile: profile ?? undefined })
+        body: JSON.stringify({
+          name: trimmedName,
+          email: sanitized,
+          consent: true,
+          profile: profile ?? undefined,
+          context: context ?? undefined,
+          decisions: decisions.length > 0 ? decisions : undefined
+        })
       });
 
       if (!response.ok) {
@@ -65,7 +86,7 @@ export function EmailGate({ profile, onSubmit }: EmailGateProps): JSX.Element {
     }
   };
 
-  const isSubmitDisabled = loading || !email || !consent;
+  const isSubmitDisabled = loading || !name.trim() || !email || !consent;
 
   return (
     <section className="max-w-base mx-auto">
@@ -73,6 +94,7 @@ export function EmailGate({ profile, onSubmit }: EmailGateProps): JSX.Element {
         <EmailGateHeader />
 
         <form onSubmit={handleSubmit} className="space-y-4" noValidate>
+          <NameInput value={name} onChange={handleNameChange} disabled={loading} />
           <EmailInput value={email} onChange={handleEmailChange} disabled={loading} />
           <ConsentCheckbox checked={consent} onChange={setConsent} disabled={loading} />
 
@@ -106,6 +128,34 @@ function EmailGateHeader(): JSX.Element {
         </li>
       </ul>
     </header>
+  );
+}
+
+interface NameInputProps {
+  value: string;
+  onChange: (value: string) => void;
+  disabled: boolean;
+}
+
+function NameInput({ value, onChange, disabled }: NameInputProps): JSX.Element {
+  return (
+    <div>
+      <label htmlFor="name-input" className="sr-only">
+        Tu nombre
+      </label>
+      <input
+        id="name-input"
+        type="text"
+        value={value}
+        onChange={e => onChange(e.target.value)}
+        placeholder="Tu nombre"
+        required
+        disabled={disabled}
+        autoComplete="name"
+        spellCheck={false}
+        className={INPUT}
+      />
+    </div>
   );
 }
 
