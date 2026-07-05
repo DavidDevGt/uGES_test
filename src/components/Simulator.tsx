@@ -1,7 +1,7 @@
 /*
  * Simulator Component - UI Container (Composition Root)
  * Orquesta el flujo S0→S10 (SPECS §2). La selección de escenarios es
- * adaptativa: 2 anclas por vibe + siguientes según pesos acumulados.
+ * adaptativa: 1 ancla por vibe + siguientes según el vector de pesos acumulado.
  * Los cambios de paso usan la View Transitions API (progressive enhancement).
  */
 
@@ -24,7 +24,7 @@ import { logger } from '../infrastructure/logger';
 type Step = 'context' | 'scenario' | 'profile' | 'email' | 'share';
 
 const TOTAL_SCENARIOS = 5;
-const ANCHOR_SCENARIOS = 2;
+const ANCHOR_SCENARIOS = 1;
 
 /* Servicios sin estado: instancias únicas a nivel de módulo */
 const selector = new ScenarioSelector();

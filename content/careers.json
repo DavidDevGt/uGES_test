@@ -5,7 +5,7 @@
     "faculty": "Facultad de Ingeniería de Sistemas, Informática y Ciencias de la Computación (FISICC)",
     "duration": "4 años",
     "modalities": ["matutina", "nocturna"],
-    "url": "https://www.galileo.edu/fisicc/carrera/ingenieria-de-sistemas-informatica-y-ciencias-de-la-computacion/"
+    "url": "https://www.galileo.edu/fisicc/carrera/ingenieria-sistemas/"
   },
   {
     "id": "electronica",
@@ -13,7 +13,7 @@
     "faculty": "Facultad de Ingeniería de Sistemas, Informática y Ciencias de la Computación (FISICC)",
     "duration": "4 años",
     "modalities": ["matutina", "nocturna"],
-    "url": "https://www.galileo.edu/fisicc/carrera/ingenieria-en-electronica/"
+    "url": "https://www.galileo.edu/fisicc/carrera/ingenieria-electronica/"
   },
   {
     "id": "mecatronica",
@@ -29,7 +29,7 @@
     "faculty": "Facultad de Ingeniería de Sistemas, Informática y Ciencias de la Computación (FISICC)",
     "duration": "4 años",
     "modalities": ["matutina", "nocturna"],
-    "url": "https://www.galileo.edu/fisicc/carrera/ingenieria-en-telecomunicaciones-y-redes-teleinformaticas/"
+    "url": "https://www.galileo.edu/fisicc/carrera/ingenieria-telecomunicaciones-redes/"
   },
   {
     "id": "industrial",
@@ -67,8 +67,8 @@
     "id": "construccion",
     "name": "Ingeniería de la Construcción",
     "faculty": "Facultad de Ingeniería de la Construcción (FICON)",
-    "duration": "4 años",
+    "duration": "4 años y medio",
     "modalities": ["matutina", "nocturna"],
-    "url": "https://www.galileo.edu/ficon/carrera/ingenieria-de-la-construccion/"
+    "url": "https://www.galileo.edu/ficon/carrera/ingenieria-construccion/"
   }
 ]

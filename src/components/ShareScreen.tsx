@@ -43,17 +43,20 @@ export const ShareScreen: FC<ShareScreenProps> = ({ archetype = 'Constructor de 
   return (
     <section className="max-w-base mx-auto text-center animate-fade-in-up motion-reduce:animate-none">
       <header className="mb-6">
-        <h2 className="text-2xl font-extrabold tracking-tight text-balance text-gray-900">¡Listo! Tu reporte va en camino</h2>
-        <p className="text-gray-600 mt-2">Revisá tu correo en un minuto.</p>
+        <span aria-hidden="true" className="mx-auto mb-3 flex size-12 items-center justify-center rounded-full bg-success-50 text-2xl text-success-600 ring-1 ring-success-200">
+          ✓
+        </span>
+        <h2 className="font-display text-2xl font-bold tracking-tight text-balance text-ink-900">¡Listo! Tu reporte va en camino</h2>
+        <p className="text-ink-600 mt-2">Revisá tu correo en un minuto.</p>
       </header>
 
       <ShareCard ref={cardRef} archetype={archetype} />
 
       <div className="mt-6 space-y-3">
-        <button onClick={handleShare} className={BTN_SECONDARY}>
-          Compartir
+        <button onClick={handleShare} className={`${BTN_SECONDARY} w-full`}>
+          Compartir mi perfil
         </button>
-        <p className="text-sm text-gray-500">Mandáselo a alguien que tampoco sabe qué estudiar.</p>
+        <p className="text-sm text-ink-500">Mandáselo a alguien que tampoco sabe qué estudiar.</p>
       </div>
     </section>
   );
@@ -78,11 +81,22 @@ function ShareCard({ archetype, ref }: ShareCardProps): JSX.Element {
   return (
     <div
       ref={ref}
-      className="inline-block bg-linear-to-br from-brand-600 to-brand-deep text-white rounded-2xl px-10 py-8 shadow-lg"
+      className="relative mx-auto max-w-sm overflow-hidden rounded-2xl bg-linear-to-br from-ink-800 to-ink-950 px-9 py-9 text-left shadow-lg"
     >
-      <p className="text-sm text-brand-200 mb-2">Mi perfil es:</p>
-      <p className="text-2xl font-extrabold tracking-tight text-balance">{archetype}</p>
-      <p className="text-xs text-brand-200 mt-3">tu-primer-dia-ingenieria.netlify.app</p>
+      {/* Filete dorado superior: sello de identidad Galileo */}
+      <span aria-hidden="true" className="gold-rule absolute inset-x-0 top-0 h-1" />
+
+      <p className="flex items-baseline gap-2">
+        <span className="font-display text-xl italic text-white">Galileo</span>
+        <span className="text-[9px] font-semibold uppercase tracking-[0.25em] text-brand-400">Universidad</span>
+      </p>
+
+      <p className="mt-7 text-xs uppercase tracking-[0.18em] text-brand-400">Mi perfil de ingeniería</p>
+      <p className="font-display mt-1.5 text-[1.6rem] font-bold leading-tight tracking-tight text-balance text-white">
+        {archetype}
+      </p>
+
+      <p className="mt-6 text-[11px] text-ink-400">Descubrí el tuyo · Universidad Galileo</p>
     </div>
   );
 }

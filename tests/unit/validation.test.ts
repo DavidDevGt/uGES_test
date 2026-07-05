@@ -4,7 +4,7 @@
  */
 
 import { describe, it, expect } from 'vitest';
-import { validateEmailFormat, sanitizeEmail, validateAndSanitizeEmail, validateUserContext } from '../../src/lib/validation';
+import { validateEmailFormat, sanitizeEmail, validateAndSanitizeEmail, validateUserContext, extractJson } from '../../src/lib/validation';
 
 describe('validateEmailFormat', () => {
   it('returns true for valid emails', () => {
@@ -63,9 +63,29 @@ describe('validateAndSanitizeEmail', () => {
   });
 });
 
+describe('extractJson', () => {
+  it('parses raw JSON directly', () => {
+    expect(extractJson('{"a":1}')).toEqual({ a: 1 });
+  });
+
+  it('extracts JSON wrapped in markdown fences (gemma vía Ollama)', () => {
+    const fenced = '```json\n{"archetype":"Analista de Datos","why":"..."}\n```';
+    expect(extractJson(fenced)).toEqual({ archetype: 'Analista de Datos', why: '...' });
+  });
+
+  it('extracts JSON surrounded by extra prose', () => {
+    expect(extractJson('Claro, aquí está:\n{"a":1}\nEspero que sirva.')).toEqual({ a: 1 });
+  });
+
+  it('returns null for content without a JSON object', () => {
+    expect(extractJson('no hay json aquí')).toBeNull();
+    expect(extractJson('```json\n{rotísimo\n```')).toBeNull();
+  });
+});
+
 describe('validateUserContext', () => {
   it('returns valid for correct context', () => {
-    const result = validateUserContext({ year: '4to', works: 'si', vibe: 'construir' });
+    const result = validateUserContext({ year: 'estudiando', works: 'si', vibe: 'construir' });
     expect(result.valid).toBe(true);
     expect(result.errors).toHaveLength(0);
   });

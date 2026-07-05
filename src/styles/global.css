@@ -1,27 +1,48 @@
 /*
  * Design system - Tailwind 4 (CSS-first)
  * Única fuente de verdad visual del proyecto:
- *  - Paleta SEMÁNTICA en @theme: los componentes usan brand/success/warn,
+ *  - Paleta SEMÁNTICA en @theme: los componentes usan brand/ink/success/warn,
  *    nunca un hue literal. Rebrandear la herramienta = editar este bloque.
  *  - Composiciones reutilizables como @utility (focus-ring, pressable).
- * Valores OKLCH tomados de la paleta oficial de Tailwind 4.
+ * Identidad: Universidad Galileo — negro carbón (ink) + dorado (brand).
+ * Valores en OKLCH.
  */
 
 @import 'tailwindcss';
 
 @theme {
   /* Ancho de columna del simulador: mobile-first (360px base por SPECS §2) */
-  --container-base: 28rem;
+  --container-base: 30rem;
 
-  /* Marca (hoy: azul institucional) */
-  --color-brand-50: oklch(97% 0.014 254.604);
-  --color-brand-200: oklch(88.2% 0.059 254.128);
-  --color-brand-400: oklch(70.7% 0.165 254.624);
-  --color-brand-500: oklch(62.3% 0.214 259.815);
-  --color-brand-600: oklch(54.6% 0.245 262.881);
-  --color-brand-700: oklch(48.8% 0.243 264.376);
-  /* Extremo profundo del gradiente de la share card */
-  --color-brand-deep: oklch(45.7% 0.24 277.023);
+  /* Tipografía de despliegue: wordmark institucional y titulares de pico */
+  --font-display: Georgia, 'Times New Roman', 'Noto Serif', serif;
+
+  /* ── Marca: DORADO Galileo ──────────────────────────────────────────────
+   * Acento de la identidad: barra de progreso, match principal, badges, links.
+   * Los tonos 600/700 son bronce (oscuros) → legibles como texto sobre claro. */
+  --color-brand-50: oklch(97.5% 0.018 85);
+  --color-brand-100: oklch(94.5% 0.032 84);
+  --color-brand-200: oklch(89% 0.055 83);
+  --color-brand-300: oklch(83% 0.078 81);
+  --color-brand-400: oklch(76% 0.092 79);
+  --color-brand-500: oklch(68% 0.098 76);
+  --color-brand-600: oklch(56% 0.098 72);
+  --color-brand-700: oklch(46% 0.086 68);
+  --color-brand-800: oklch(39% 0.07 66);
+
+  /* ── Estructura: NEGRO CARBÓN Galileo ───────────────────────────────────
+   * Chrome (header/footer), CTA primario y estados sólidos de selección. */
+  --color-ink-50: oklch(96.5% 0.003 260);
+  --color-ink-100: oklch(93% 0.004 260);
+  --color-ink-200: oklch(87% 0.005 260);
+  --color-ink-300: oklch(78% 0.006 260);
+  --color-ink-400: oklch(64% 0.007 260);
+  --color-ink-500: oklch(52% 0.007 260);
+  --color-ink-600: oklch(43% 0.007 262);
+  --color-ink-700: oklch(34% 0.006 264);
+  --color-ink-800: oklch(26% 0.006 266);
+  --color-ink-900: oklch(20% 0.005 268);
+  --color-ink-950: oklch(15% 0.005 270);
 
   /* Refuerzo positivo (consecuencias, checkmarks) */
   --color-success-50: oklch(97.9% 0.021 166.113);
@@ -29,9 +50,10 @@
   --color-success-600: oklch(59.6% 0.145 163.225);
   --color-success-700: oklch(50.8% 0.118 165.612);
 
-  /* Notas de advertencia suave (capa socioeconómica) */
-  --color-warn-50: oklch(98.7% 0.022 95.277);
-  --color-warn-200: oklch(92.4% 0.12 95.746);
+  /* Notas de la capa socioeconómica (armoniza con el dorado) */
+  --color-warn-50: oklch(97.5% 0.03 92);
+  --color-warn-200: oklch(90% 0.09 90);
+  --color-warn-800: oklch(45% 0.09 74);
 
   --animate-fade-in-up: fade-in-up 0.35s ease-out both;
   --animate-pop-in: pop-in 0.45s ease-out both;
@@ -70,6 +92,18 @@
 /* Feedback táctil inmediato (Ley de Doherty), respetando reduced-motion */
 @utility pressable {
   @apply transition active:scale-[0.98] motion-reduce:transition-none motion-reduce:active:scale-100;
+}
+
+/* Filete dorado: el detalle de identidad Galileo bajo el header */
+@utility gold-rule {
+  background-image: linear-gradient(
+    90deg,
+    transparent,
+    var(--color-brand-500) 20%,
+    var(--color-brand-400) 50%,
+    var(--color-brand-500) 80%,
+    transparent
+  );
 }
 
 /* View Transitions API: crossfade suave entre pasos del simulador,

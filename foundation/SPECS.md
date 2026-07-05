@@ -8,7 +8,7 @@
 
 ## 1. Objetivo del sistema
 
-Entregar a un aspirante de 16–19 años, en **menos de 4 minutos y desde su teléfono**, una experiencia de decisión sobre problemas reales de ingeniería que culmina en un **perfil personalizado generado por LLM**, capturando el lead **después** de entregar valor.
+Entregar a un aspirante de 16–19 años, en **menos de 4 minutos y desde su teléfono**, una experiencia de decisión sobre problemas de ingeniería que culmina en un **perfil personalizado generado por LLM**, capturando el lead **después** de entregar valor.
 
 **No-objetivos (v1):** cuentas de usuario, panel de administración, multi-idioma, test psicométrico validado, CMS de escenarios.
 
@@ -22,7 +22,7 @@ Entregar a un aspirante de 16–19 años, en **menos de 4 minutos y desde su tel
 ```
 
 ### S0 · Landing
-- **Hook en una línea:** "Viví 5 problemas reales de ingeniería y descubrí cuál es para vos." Subtítulo: "4 minutos · gratis · sin registro".
+- **Hook en una línea:** "Analiza 5 problemas de ingeniería y descubre cuál se adapta mejor a ti." Subtítulo: "4 minutos · gratis · sin registro".
 - Un solo CTA: `Empezar`. Sin menú, sin distracciones. Emite `landing_view`; CTA emite `sim_start`.
 - **RNF:** LCP < 2.5s en 4G; diseño mobile-first (360px base).
 

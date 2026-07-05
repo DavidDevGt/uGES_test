@@ -38,7 +38,7 @@ El costo del error es doble y medible:
 
 ## 3. Hipótesis de valor (verificable)
 
-> **Si** un aspirante indeciso *experimenta* problemas reales de ingeniería mediante micro-escenarios de decisión y recibe un **perfil personalizado generado por IA** que conecta *sus decisiones específicas* con una carrera y una modalidad concreta de la universidad,
+> **Si** un aspirante indeciso *experimenta* problemas de ingeniería mediante micro-escenarios de decisión y recibe un **perfil personalizado generado por IA** que conecta *sus decisiones específicas* con una carrera y una modalidad concreta de la universidad,
 > **entonces** ≥ 55% de quienes inicien completarán el flujo y ≥ 25% de quienes completen dejarán su contacto,
 > **porque** la personalización genuina resuelve sus dos inquietudes reales (percepción equivocada de la carrera + viabilidad económica) mejor que cualquier contenido estático.
 
@@ -69,7 +69,12 @@ Cada umbral tiene benchmark detrás (ver §5).
 
 Un **simulador narrativo adaptativo** (web, mobile-first, < 4 minutos) donde el aspirante es el **protagonista de una sola historia continua: su primer día de práctica** en un grupo corporativo guatemalteco ficticio, con una ingeniera mentora recurrente (Andrea), un reloj que avanza como barra de progreso y **una consecuencia visible después de cada decisión**. No son viñetas sueltas ni preguntas de quiz: cada decisión cierra con *qué pasó gracias a lo que elegiste* — la sensación de **"me sentí capaz"** es el producto emocional real de la herramienta. *(Racional: la propia investigación de §2 indica que para Gen Z las historias y experiencias reales resuenan más que los formatos institucionales.)*
 
-Beats del día (5 mostrados de un pool de 8, extraídos de problemas reales de las ingenierías de la universidad):
+> **Universidad objetivo:** Universidad Galileo (Guatemala). El catálogo cerrado de
+> carreras (`content/careers.json`) y las señales de cada escenario mapean a su oferta
+> real de ingenierías (FISICC, FACTI, IRE, FABIQ, FICON). La identidad visual de la
+> herramienta (negro carbón + dorado) replica la de la universidad.
+
+Beats del día (5 mostrados de un pool de 8, extraídos de problemas de las ingenierías de Galileo):
 
 - **3:07 a.m. — cold open:** ayer te agregaron al chat del equipo; el sistema del banco está caído y nadie en el país puede pagar con tarjeta. ¿Hablás o te quedás callado? *(Sistemas)*
 - **9:00 a.m.:** la planta desperdicia el 12% del material y la auditoría llega hoy *(Industrial)*

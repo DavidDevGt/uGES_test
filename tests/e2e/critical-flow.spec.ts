@@ -12,7 +12,7 @@ test('flujo crítico: landing → escenarios → perfil → email → share', as
   await page.goto('/');
 
   // S0/S1 - Landing + contexto
-  await expect(page.getByRole('heading', { name: 'Tu Primer Día de Ingeniería' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Tu Primer Día como Ingenier@' })).toBeVisible();
   const startButton = page.getByRole('button', { name: 'Empezar' });
   await expect(startButton).toBeEnabled();
   await startButton.click();
@@ -25,7 +25,7 @@ test('flujo crítico: landing → escenarios → perfil → email → share', as
   }
 
   // S7/S8 - Perfil generado (fallback determinístico sin OPENAI_API_KEY)
-  await expect(page.getByText('Carreras recomendadas:')).toBeVisible({ timeout: 20_000 });
+  await expect(page.getByText('Carreras recomendadas')).toBeVisible({ timeout: 20_000 });
   await page.getByRole('button', { name: 'Recibí tu reporte completo' }).click();
 
   // S9 - Gate de email después del valor
@@ -34,7 +34,7 @@ test('flujo crítico: landing → escenarios → perfil → email → share', as
   await page.getByRole('button', { name: 'Enviar reporte' }).click();
 
   // S10 - Share card
-  await expect(page.getByText('Mi perfil es:')).toBeVisible();
+  await expect(page.getByText('Mi perfil de ingeniería')).toBeVisible();
   await expect(page.getByRole('button', { name: 'Compartir' })).toBeVisible();
 });
 
@@ -47,7 +47,7 @@ test('el gate de email exige consentimiento explícito', async ({ page }) => {
     await page.getByRole('button', { name: 'Continuar' }).click();
   }
 
-  await expect(page.getByText('Carreras recomendadas:')).toBeVisible({ timeout: 20_000 });
+  await expect(page.getByText('Carreras recomendadas')).toBeVisible({ timeout: 20_000 });
   await page.getByRole('button', { name: 'Recibí tu reporte completo' }).click();
 
   await page.getByPlaceholder('tu@email.com').fill('e2e-test@example.com');

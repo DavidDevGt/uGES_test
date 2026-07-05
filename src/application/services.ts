@@ -47,17 +47,17 @@ export class ScenarioSelector implements ScenarioSelectorPort {
     return result;
   }
 
-  /* Siguiente escenario: el de mayor afinidad con la dimensión dominante acumulada */
+  /* Siguiente escenario: el de mayor afinidad con el vector COMPLETO de
+   * inclinaciones (producto punto), no solo la dimensión dominante — las
+   * dimensiones secundarias diferencian rutas que antes convergían */
   selectNext(weights: Record<Dimension, number>, remaining: Scenario[]): Scenario | null {
     if (remaining.length === 0) return null;
 
-    const topDimension = DIMENSIONS.reduce((best, dim) => (weights[dim] > weights[best] ? dim : best), DIMENSIONS[0]);
-
     let best = remaining[0];
-    let bestScore = -1;
+    let bestScore = -Infinity;
 
     for (const scenario of remaining) {
-      const score = this.affinity(scenario, topDimension);
+      const score = DIMENSIONS.reduce((sum, dim) => sum + weights[dim] * this.affinity(scenario, dim), 0);
       if (score > bestScore) {
         best = scenario;
         bestScore = score;

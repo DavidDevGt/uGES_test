@@ -17,7 +17,7 @@ interface ContextScreenProps {
 }
 
 export function ContextScreen({ ready, onSubmit }: ContextScreenProps): JSX.Element {
-  const [year, setYear] = useState<AcademicYear>('4to');
+  const [year, setYear] = useState<AcademicYear>('estudiando');
   const [works, setWorks] = useState<WorkingStatus>('no');
   const [vibe, setVibe] = useState<Vibe>('construir');
 
@@ -34,9 +34,8 @@ export function ContextScreen({ ready, onSubmit }: ContextScreenProps): JSX.Elem
       </div>
 
       <button type="button" onClick={handleSubmit} disabled={!ready} className={`${BTN_PRIMARY} mt-8`}>
-        Empezar
+        {ready ? 'Empezar mi primer día' : 'Cargando…'}
       </button>
-      <p className="text-xs text-gray-400 mt-3">Sin registro. Tus respuestas solo arman tu simulación.</p>
     </section>
   );
 }
@@ -44,10 +43,13 @@ export function ContextScreen({ ready, onSubmit }: ContextScreenProps): JSX.Elem
 function ContextHeader(): JSX.Element {
   return (
     <header className="mb-8">
-      <h1 className="text-3xl font-extrabold tracking-tight text-balance text-gray-900">Tu Primer Día de Ingeniería</h1>
-      <p className="text-gray-600 mt-3 text-lg text-pretty">Viví 5 problemas reales y descubrí cuál es para vos</p>
-      <p className="text-sm text-gray-500 mt-2">
-        <span className="inline-block bg-brand-50 text-brand-700 rounded-full px-3 py-1 font-medium">
+      <h1 className="font-display text-[2rem] leading-tight font-bold tracking-tight text-balance text-ink-900">
+        Tu Primer Día como Ingenier@
+      </h1>
+      <p className="text-ink-600 mt-3 text-lg text-pretty">Analiza 5 problemas de ingeniería y descubre cuál se adapta mejor a ti</p>
+      <p className="text-sm mt-4">
+        <span className="inline-flex items-center gap-1.5 bg-white ring-1 ring-brand-200 text-brand-800 rounded-full px-3.5 py-1.5 font-medium shadow-xs">
+          <span aria-hidden="true" className="size-1.5 rounded-full bg-brand-500" />
           4 minutos · gratis · sin registro
         </span>
       </p>
@@ -57,12 +59,10 @@ function ContextHeader(): JSX.Element {
 
 function YearSelector({ value, onChange }: { value: AcademicYear; onChange: (v: AcademicYear) => void }): JSX.Element {
   const options: { id: AcademicYear; label: string }[] = [
-    { id: '4to', label: '4to' },
-    { id: '5to', label: '5to' },
-    { id: 'grad', label: 'Graduado' },
-    { id: 'otro', label: 'Otro' }
+    { id: 'estudiando', label: 'Sigo en diversificado' },
+    { id: 'graduado', label: 'Ya me gradué' }
   ];
-  return <SelectorGroup title="¿En qué año vas?" options={options} value={value} onChange={onChange} />;
+  return <SelectorGroup title="¿Ya te graduaste o sigues estudiando?" options={options} value={value} onChange={onChange} />;
 }
 
 function WorkSelector({ value, onChange }: { value: WorkingStatus; onChange: (v: WorkingStatus) => void }): JSX.Element {
@@ -71,7 +71,7 @@ function WorkSelector({ value, onChange }: { value: WorkingStatus; onChange: (v:
     { id: 'no', label: 'No' },
     { id: 'nose', label: 'No sé' }
   ];
-  return <SelectorGroup title="¿Trabajás mientras estudiás?" options={options} value={value} onChange={onChange} />;
+  return <SelectorGroup title="¿Trabajas mientras estudias?" options={options} value={value} onChange={onChange} />;
 }
 
 function InterestSelector({ value, onChange }: { value: Vibe; onChange: (v: Vibe) => void }): JSX.Element {
@@ -81,7 +81,7 @@ function InterestSelector({ value, onChange }: { value: Vibe; onChange: (v: Vibe
     { id: 'caos', label: 'Organizar el caos' },
     { id: 'tecnologia', label: 'Crear tecnología' }
   ];
-  return <SelectorGroup title="¿Qué te llama más?" options={options} value={value} onChange={onChange} />;
+  return <SelectorGroup title="¿Qué te llama más la atención?" options={options} value={value} onChange={onChange} />;
 }
 
 interface SelectorGroupProps<T extends string> {
@@ -93,8 +93,8 @@ interface SelectorGroupProps<T extends string> {
 
 function SelectorGroup<T extends string>({ title, options, value, onChange }: SelectorGroupProps<T>): JSX.Element {
   return (
-    <div className="bg-white rounded-2xl p-4 border border-gray-100 shadow-sm">
-      <h2 className="text-base font-semibold text-gray-800 mb-3">{title}</h2>
+    <div className="bg-white rounded-2xl p-4 ring-1 ring-ink-100 shadow-xs">
+      <h2 className="text-base font-semibold text-ink-800 mb-3">{title}</h2>
       <div className="flex flex-wrap justify-center gap-2" role="group" aria-label={title}>
         {options.map(o => (
           <Chip key={o.id} label={o.label} selected={value === o.id} onClick={() => onChange(o.id)} />

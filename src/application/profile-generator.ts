@@ -95,7 +95,7 @@ export class ProfileGenerator {
       .slice(0, 2)
       .map(d => `"${d.choiceLabel}"`)
       .join(' y ');
-    return `Cuando decidiste ${quoted}, demostraste inclinaciones que apuntan a este arquetipo. Cada elección revela cómo abordás los problemas reales de ingeniería.`;
+    return `Cuando decidiste ${quoted}, demostraste inclinaciones que apuntan a este arquetipo. Cada elección revela cómo abordás los problemas de ingeniería.`;
   }
 
   private static buildRealityCheck(): string {

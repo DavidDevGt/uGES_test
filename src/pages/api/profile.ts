@@ -7,11 +7,12 @@
 
 import type { APIRoute } from 'astro';
 import { OPENAI_API_KEY, OLLAMA_API_KEY, OLLAMA_MODEL, OLLAMA_BASE_URL } from 'astro:env/server';
-import type { z } from 'zod';
+import { z } from 'zod';
 import type { Career, Decision, UserContext, ProfileResponse } from '../../domain/types';
 import { ARCHETYPES, DIMENSIONS } from '../../domain/types';
 import { ProfileRequestSchema, ProfileResponseSchema } from '../../lib/schemas';
 import { createRateLimiter } from '../../lib/rate-limit';
+import { extractJson } from '../../lib/validation';
 import { ProfileGenerator } from '../../application/profile-generator';
 import { WeightCalculator } from '../../application/services';
 import { JsonFileCareerRepository } from '../../infrastructure/repositories';
@@ -119,7 +120,9 @@ async function callOllamaLlm(apiKey: string, messages: ChatMessage[], timeoutMs:
       model,
       messages,
       stream: false,
-      format: 'json'
+      // Structured outputs: el schema zod convertido restringe la forma Y los
+      // enums (arquetipos/carreras) en el decoder — no solo "algún JSON"
+      format: z.toJSONSchema(ProfileResponseSchema)
     }),
     signal: AbortSignal.timeout(timeoutMs)
   });
@@ -136,14 +139,6 @@ async function callOllamaLlm(apiKey: string, messages: ChatMessage[], timeoutMs:
   return content;
 }
 
-function safeParseJson(raw: string): unknown {
-  try {
-    return JSON.parse(raw);
-  } catch {
-    return null;
-  }
-}
-
 /* Salida del LLM → zod contra el schema cerrado; falla → 1 retry con el error en el prompt (SPECS §5.2.2) */
 async function generateWithLlm(
   apiKey: string,
@@ -158,7 +153,7 @@ async function generateWithLlm(
   ];
 
   const raw = await callLlm(apiKey, messages, FIRST_ATTEMPT_TIMEOUT_MS, provider);
-  let result = ProfileResponseSchema.safeParse(safeParseJson(raw));
+  let result = ProfileResponseSchema.safeParse(extractJson(raw));
   if (result.success) return result.data;
 
   logger.warn('LLM output failed schema, retrying', { issues: result.error.issues.length });
@@ -172,7 +167,7 @@ async function generateWithLlm(
   ];
 
   const rawRetry = await callLlm(apiKey, retryMessages, RETRY_TIMEOUT_MS, provider);
-  result = ProfileResponseSchema.safeParse(safeParseJson(rawRetry));
+  result = ProfileResponseSchema.safeParse(extractJson(rawRetry));
   if (result.success) return result.data;
 
   throw new Error('LLM output failed schema validation after retry');

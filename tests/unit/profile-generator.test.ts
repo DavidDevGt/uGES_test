@@ -12,7 +12,7 @@ import careersRaw from '../../content/careers.json';
 
 const catalog = careersRaw as Career[];
 
-const baseContext: UserContext = { year: '4to', works: 'no', vibe: 'construir' };
+const baseContext: UserContext = { year: 'estudiando', works: 'no', vibe: 'construir' };
 
 function decision(label: string, weights: Decision['weights']): Decision {
   return { scenarioId: 's', choiceId: 'c', choiceLabel: label, weights, elapsedMs: 1000 };

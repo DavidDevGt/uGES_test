@@ -4,7 +4,7 @@
  * Sin dependencias: esta capa no importa nada.
  */
 
-export const ACADEMIC_YEARS = ['4to', '5to', 'grad', 'otro'] as const;
+export const ACADEMIC_YEARS = ['estudiando', 'graduado'] as const;
 export type AcademicYear = (typeof ACADEMIC_YEARS)[number];
 
 export const WORKING_STATUSES = ['si', 'no', 'nose'] as const;

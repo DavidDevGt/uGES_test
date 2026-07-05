@@ -6,7 +6,7 @@ import { describe, it, expect } from 'vitest';
 import { ScenarioSelector, WeightCalculator } from '../../src/application/services';
 import type { UserContext, Decision, Scenario } from '../../src/domain/types';
 
-const context: UserContext = { year: '4to', works: 'no', vibe: 'construir' };
+const context: UserContext = { year: 'estudiando', works: 'no', vibe: 'construir' };
 
 describe('ScenarioSelector', () => {
   const selector = new ScenarioSelector();
@@ -52,6 +52,29 @@ describe('ScenarioSelector', () => {
 
     const next = selector.selectNext(weights, [analystScenario, builderScenario]);
     expect(next?.id).toBe('heavy-builder');
+  });
+
+  it('uses secondary dimensions to differentiate scenarios tied on the dominant one', () => {
+    // Ambos escenarios puntúan igual en builder (dominante); el vector completo decide
+    const builderLeader: Scenario = {
+      id: 'builder-leader',
+      title: '',
+      situation: '',
+      choices: [{ id: 'x', label: 'x', weights: { builder: 2, leader: 2 }, consequence: '' }]
+    };
+    const builderAnalyst: Scenario = {
+      id: 'builder-analyst',
+      title: '',
+      situation: '',
+      choices: [{ id: 'y', label: 'y', weights: { builder: 2, analyst: 2 }, consequence: '' }]
+    };
+
+    const weights = new WeightCalculator().calculate([
+      { scenarioId: 'a', choiceId: 'x', choiceLabel: 'A', weights: { builder: 3, analyst: 1 }, elapsedMs: 100 }
+    ]);
+
+    const next = selector.selectNext(weights, [builderLeader, builderAnalyst]);
+    expect(next?.id).toBe('builder-analyst');
   });
 
   it('returns null when no scenarios remain', () => {

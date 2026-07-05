@@ -79,17 +79,20 @@ export function ProfileScreen({ context, decisions, onContinue }: ProfileScreenP
   return (
     <section className="max-w-base mx-auto">
       <article className={`${CARD} animate-pop-in motion-reduce:animate-none`}>
-        <header className="mb-4 text-center">
-          <p className="text-xs font-bold uppercase tracking-wide text-gray-400 mb-1">Tu perfil</p>
-          <h2 className="text-2xl font-extrabold tracking-tight text-balance text-brand-600">{profile.archetype}</h2>
+        <header className="mb-5 text-center">
+          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-brand-700 mb-2">Tu perfil de ingeniería</p>
+          <span aria-hidden="true" className="gold-rule mx-auto mb-3 block h-px w-16" />
+          <h2 className="font-display text-[1.75rem] leading-tight font-bold tracking-tight text-balance text-ink-900">
+            {profile.archetype}
+          </h2>
         </header>
 
         <div className="space-y-3">
-          <p className="text-gray-700 leading-relaxed text-pretty">{profile.why}</p>
-          <p className="text-gray-700 leading-relaxed text-pretty">{profile.realityCheck}</p>
+          <p className="text-ink-700 leading-relaxed text-pretty">{profile.why}</p>
+          <p className="text-ink-700 leading-relaxed text-pretty">{profile.realityCheck}</p>
 
           {profile.yourReality && (
-            <p className="text-sm text-gray-600 italic text-pretty bg-warn-50 border border-warn-200 rounded-xl p-3">
+            <p className="text-sm text-warn-800 text-pretty bg-warn-50 border-l-4 border-brand-400 rounded-r-xl rounded-l-sm p-3.5">
               {profile.yourReality}
             </p>
           )}
@@ -103,7 +106,7 @@ export function ProfileScreen({ context, decisions, onContinue }: ProfileScreenP
           Recibí tu reporte completo
         </button>
 
-        <p className="text-xs text-gray-500">Esto es orientación para explorar, no un examen ni un diagnóstico.</p>
+        <p className="text-xs text-ink-500">Esto es orientación para explorar, no un examen ni un diagnóstico.</p>
       </div>
     </section>
   );
@@ -123,7 +126,7 @@ function LoadingState(): JSX.Element {
         className="size-10 mx-auto mb-4 rounded-full border-4 border-brand-200 border-t-brand-600 animate-spin motion-reduce:animate-none"
         aria-hidden="true"
       />
-      <p className="text-lg text-gray-600" aria-live="polite">
+      <p className="text-lg text-ink-600" aria-live="polite">
         {LOADING_MESSAGES[messageIndex]}
       </p>
     </section>
@@ -138,9 +141,9 @@ interface CareerRecommendationsProps {
 
 function CareerRecommendations({ primary, alt, careers }: CareerRecommendationsProps): JSX.Element {
   return (
-    <div className="border-t border-gray-200 pt-4 mt-4">
-      <p className="text-sm text-gray-500 mb-3">Carreras recomendadas:</p>
-      <ul className="space-y-2">
+    <div className="border-t border-ink-100 pt-4 mt-4">
+      <p className="text-xs font-semibold uppercase tracking-wide text-ink-400 mb-3">Carreras recomendadas en Galileo</p>
+      <ul className="space-y-2.5">
         <CareerItem id={primary} careers={careers} highlight />
         <CareerItem id={alt} careers={careers} />
       </ul>
@@ -156,11 +159,11 @@ interface CareerItemProps {
 
 function CareerItem({ id, careers, highlight = false }: CareerItemProps): JSX.Element {
   const career = careers.find(c => c.id === id);
-  if (!career) return <li className="text-gray-600">{id}</li>;
+  if (!career) return <li className="text-ink-600">{id}</li>;
 
   const container = highlight
-    ? 'block p-4 rounded-xl border-2 border-brand-600 bg-brand-50'
-    : 'block p-4 rounded-xl border border-gray-200 bg-white';
+    ? 'block p-4 rounded-xl border-2 border-brand-400 bg-brand-50 ring-1 ring-brand-200'
+    : 'block p-4 rounded-xl border border-ink-200 bg-white';
 
   return (
     <li>
@@ -169,15 +172,19 @@ function CareerItem({ id, careers, highlight = false }: CareerItemProps): JSX.El
         target="_blank"
         rel="noopener noreferrer"
         onClick={() => FunnelTracker.getInstance().trackCarreraClicked(career.id)}
-        className={`${container} hover:shadow-md transition motion-reduce:transition-none`}
+        className={`group ${container} hover:shadow-md transition motion-reduce:transition-none`}
       >
         {highlight && (
-          <span className="inline-block text-[11px] font-bold uppercase tracking-wide text-brand-700 mb-1">
+          <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wide text-brand-800 mb-1.5">
+            <span aria-hidden="true" className="size-1.5 rounded-full bg-brand-500" />
             Tu match principal
           </span>
         )}
-        <span className="block font-semibold text-gray-900">{career.name}</span>
-        <span className="block text-sm text-gray-500 mt-0.5">
+        <span className="flex items-center justify-between gap-2">
+          <span className="block font-semibold text-ink-900">{career.name}</span>
+          <span aria-hidden="true" className="text-ink-300 group-hover:text-brand-600 transition-colors motion-reduce:transition-none">→</span>
+        </span>
+        <span className="block text-sm text-ink-500 mt-0.5">
           {career.duration} · {career.modalities.join(' / ')}
         </span>
       </a>

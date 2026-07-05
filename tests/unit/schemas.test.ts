@@ -9,7 +9,7 @@ import { ProfileResponseSchema, ProfileRequestSchema, EmailRequestSchema } from 
 
 const validProfile = {
   archetype: 'Analista de Datos',
-  why: 'Cuando decidiste "Reviso los logs en silencio", mostraste pensamiento analítico aplicado a problemas reales.',
+  why: 'Cuando decidiste "Reviso los logs en silencio", mostraste pensamiento analítico aplicado a problemas.',
   primaryCareer: 'sistemas',
   altCareer: 'industrial',
   realityCheck: 'El primer año es intensivo pero factible. Cálculo y Física son el pilar del inicio.',
@@ -44,7 +44,7 @@ describe('ProfileResponseSchema (guardrail de salida del LLM)', () => {
 
 describe('ProfileRequestSchema (frontera de entrada)', () => {
   const validRequest = {
-    context: { year: '4to', works: 'si', vibe: 'construir' },
+    context: { year: 'estudiando', works: 'si', vibe: 'construir' },
     decisions: [
       {
         scenarioId: 'sys-outage',

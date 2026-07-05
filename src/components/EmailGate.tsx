@@ -79,7 +79,7 @@ export function EmailGate({ profile, onSubmit }: EmailGateProps): JSX.Element {
           {error && <ErrorMessage message={error} />}
 
           <SubmitButton disabled={isSubmitDisabled} loading={loading} />
-          <p className="text-xs text-gray-400 text-center">Solo tu correo. Ningún otro dato.</p>
+          <p className="text-xs text-ink-400 text-center">Solo tu correo. Ningún otro dato.</p>
         </form>
       </article>
     </section>
@@ -89,18 +89,19 @@ export function EmailGate({ profile, onSubmit }: EmailGateProps): JSX.Element {
 function EmailGateHeader(): JSX.Element {
   return (
     <header className="mb-5">
-      <h2 className="text-xl font-bold text-gray-900">Tu reporte completo está listo</h2>
-      <ul className="text-gray-600 mt-3 space-y-1.5 text-sm">
-        <li className="flex gap-2">
-          <span aria-hidden="true" className="text-success-600 font-bold">✓</span>
+      <p className="text-xs font-semibold uppercase tracking-[0.18em] text-brand-700 mb-1.5">Universidad Galileo</p>
+      <h2 className="font-display text-xl font-bold text-ink-900">Tu reporte completo está listo</h2>
+      <ul className="text-ink-600 mt-3.5 space-y-2 text-sm">
+        <li className="flex items-start gap-2.5">
+          <span aria-hidden="true" className="mt-0.5 flex size-4 shrink-0 items-center justify-center rounded-full bg-success-50 text-[10px] font-bold text-success-600 ring-1 ring-success-200">✓</span>
           Comparativa de tus 2 carreras match
         </li>
-        <li className="flex gap-2">
-          <span aria-hidden="true" className="text-success-600 font-bold">✓</span>
+        <li className="flex items-start gap-2.5">
+          <span aria-hidden="true" className="mt-0.5 flex size-4 shrink-0 items-center justify-center rounded-full bg-success-50 text-[10px] font-bold text-success-600 ring-1 ring-success-200">✓</span>
           Plan realista de tu primer año
         </li>
-        <li className="flex gap-2">
-          <span aria-hidden="true" className="text-success-600 font-bold">✓</span>
+        <li className="flex items-start gap-2.5">
+          <span aria-hidden="true" className="mt-0.5 flex size-4 shrink-0 items-center justify-center rounded-full bg-success-50 text-[10px] font-bold text-success-600 ring-1 ring-success-200">✓</span>
           Costos y modalidades compatibles con tu horario
         </li>
       </ul>
@@ -146,14 +147,14 @@ interface ConsentCheckboxProps {
 
 function ConsentCheckbox({ checked, onChange, disabled }: ConsentCheckboxProps): JSX.Element {
   return (
-    <label className="flex items-start gap-2.5 text-sm cursor-pointer text-gray-700">
+    <label className="flex items-start gap-2.5 text-sm cursor-pointer text-ink-700">
       <input
         type="checkbox"
         checked={checked}
         onChange={e => onChange(e.target.checked)}
         disabled={disabled}
         required
-        className="mt-0.5 size-5 rounded accent-brand-600"
+        className="mt-0.5 size-5 rounded accent-ink-900"
       />
       <span className="select-none">Acepto recibir el reporte y ser contactado por la universidad</span>
     </label>
