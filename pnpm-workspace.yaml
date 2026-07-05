@@ -1,0 +1,7 @@
+# Configuración de pnpm: build scripts nativos aprobados explícitamente.
+# core-js queda fuera: su postinstall es solo un banner, no compila nada.
+allowBuilds:
+  '@parcel/watcher': true
+  core-js: false
+  esbuild: true
+  sharp: true

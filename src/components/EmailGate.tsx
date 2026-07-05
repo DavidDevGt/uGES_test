@@ -1,0 +1,182 @@
+/*
+ * EmailGate Component - UI Presentational
+ * Gate después del valor (SPECS §2 S9). Leyes aplicadas: Postel (acepta
+ * mayúsculas/espacios y valida la versión saneada), Jakob (formulario 100%
+ * convencional), Miller (la promesa del reporte en 3 chunks), Hick (un solo
+ * campo), Fitts (input y botón ≥48px).
+ */
+
+import { useState, type FormEvent, type JSX } from 'react';
+import { validateEmailFormat, sanitizeEmail } from '../lib/validation';
+import type { ProfileResponse } from '../domain/types';
+import { BTN_PRIMARY, CARD, INPUT } from './ui';
+
+interface EmailGateProps {
+  profile: ProfileResponse | null;
+  onSubmit: (success: boolean) => void;
+}
+
+export function EmailGate({ profile, onSubmit }: EmailGateProps): JSX.Element {
+  const [email, setEmail] = useState('');
+  const [consent, setConsent] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  const handleEmailChange = (value: string): void => {
+    setEmail(value);
+    if (error) setError(null);
+  };
+
+  const handleSubmit = async (e: FormEvent<HTMLFormElement>): Promise<void> => {
+    e.preventDefault();
+    setError(null);
+
+    // Ley de Postel: el usuario puede escribir "  Ana@Mail.COM " y es válido
+    const sanitized = sanitizeEmail(email);
+
+    if (!validateEmailFormat(sanitized)) {
+      setError('Formato de email inválido');
+      return;
+    }
+
+    if (!consent) {
+      setError('Debes aceptar los términos');
+      return;
+    }
+
+    setLoading(true);
+    try {
+      const response = await fetch('/api/email', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email: sanitized, consent: true, profile: profile ?? undefined })
+      });
+
+      if (!response.ok) {
+        throw new Error('Error al enviar el email');
+      }
+
+      onSubmit(true);
+    } catch {
+      setError('No se pudo enviar el reporte. Intentá nuevamente.');
+      onSubmit(false);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const isSubmitDisabled = loading || !email || !consent;
+
+  return (
+    <section className="max-w-base mx-auto">
+      <article className={`${CARD} animate-fade-in-up motion-reduce:animate-none`}>
+        <EmailGateHeader />
+
+        <form onSubmit={handleSubmit} className="space-y-4" noValidate>
+          <EmailInput value={email} onChange={handleEmailChange} disabled={loading} />
+          <ConsentCheckbox checked={consent} onChange={setConsent} disabled={loading} />
+
+          {error && <ErrorMessage message={error} />}
+
+          <SubmitButton disabled={isSubmitDisabled} loading={loading} />
+          <p className="text-xs text-gray-400 text-center">Solo tu correo. Ningún otro dato.</p>
+        </form>
+      </article>
+    </section>
+  );
+}
+
+function EmailGateHeader(): JSX.Element {
+  return (
+    <header className="mb-5">
+      <h2 className="text-xl font-bold text-gray-900">Tu reporte completo está listo</h2>
+      <ul className="text-gray-600 mt-3 space-y-1.5 text-sm">
+        <li className="flex gap-2">
+          <span aria-hidden="true" className="text-success-600 font-bold">✓</span>
+          Comparativa de tus 2 carreras match
+        </li>
+        <li className="flex gap-2">
+          <span aria-hidden="true" className="text-success-600 font-bold">✓</span>
+          Plan realista de tu primer año
+        </li>
+        <li className="flex gap-2">
+          <span aria-hidden="true" className="text-success-600 font-bold">✓</span>
+          Costos y modalidades compatibles con tu horario
+        </li>
+      </ul>
+    </header>
+  );
+}
+
+interface EmailInputProps {
+  value: string;
+  onChange: (value: string) => void;
+  disabled: boolean;
+}
+
+function EmailInput({ value, onChange, disabled }: EmailInputProps): JSX.Element {
+  return (
+    <div>
+      <label htmlFor="email-input" className="sr-only">
+        Tu correo electrónico
+      </label>
+      <input
+        id="email-input"
+        type="email"
+        value={value}
+        onChange={e => onChange(e.target.value)}
+        placeholder="tu@email.com"
+        required
+        disabled={disabled}
+        autoComplete="email"
+        autoCapitalize="off"
+        spellCheck={false}
+        inputMode="email"
+        className={INPUT}
+      />
+    </div>
+  );
+}
+
+interface ConsentCheckboxProps {
+  checked: boolean;
+  onChange: (checked: boolean) => void;
+  disabled: boolean;
+}
+
+function ConsentCheckbox({ checked, onChange, disabled }: ConsentCheckboxProps): JSX.Element {
+  return (
+    <label className="flex items-start gap-2.5 text-sm cursor-pointer text-gray-700">
+      <input
+        type="checkbox"
+        checked={checked}
+        onChange={e => onChange(e.target.checked)}
+        disabled={disabled}
+        required
+        className="mt-0.5 size-5 rounded accent-brand-600"
+      />
+      <span className="select-none">Acepto recibir el reporte y ser contactado por la universidad</span>
+    </label>
+  );
+}
+
+function ErrorMessage({ message }: { message: string }): JSX.Element {
+  return (
+    <div role="alert" className="p-3 bg-red-50 border border-red-200 rounded-xl">
+      <p className="text-sm text-red-600">{message}</p>
+    </div>
+  );
+}
+
+interface SubmitButtonProps {
+  disabled: boolean;
+  loading: boolean;
+}
+
+function SubmitButton({ disabled, loading }: SubmitButtonProps): JSX.Element {
+  return (
+    <button type="submit" disabled={disabled} className={BTN_PRIMARY}>
+      {loading ? 'Enviando…' : 'Enviar reporte'}
+    </button>
+  );
+}

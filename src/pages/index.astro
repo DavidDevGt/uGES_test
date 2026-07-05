@@ -1,0 +1,31 @@
+---
+import Simulator from '../components/Simulator';
+import '../styles/global.css';
+
+const title = 'Tu Primer Día de Ingeniería';
+const description =
+  'Viví 5 problemas reales de ingeniería y descubrí cuál es para vos. 4 minutos · gratis · sin registro.';
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light" />
+    <meta name="theme-color" content="#2563eb" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:locale" content="es_GT" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body class="bg-linear-to-b from-gray-50 to-brand-50 min-h-screen font-sans antialiased text-gray-900">
+    <Simulator client:load />
+  </body>
+</html>

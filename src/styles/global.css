@@ -1,0 +1,82 @@
+/*
+ * Design system - Tailwind 4 (CSS-first)
+ * Única fuente de verdad visual del proyecto:
+ *  - Paleta SEMÁNTICA en @theme: los componentes usan brand/success/warn,
+ *    nunca un hue literal. Rebrandear la herramienta = editar este bloque.
+ *  - Composiciones reutilizables como @utility (focus-ring, pressable).
+ * Valores OKLCH tomados de la paleta oficial de Tailwind 4.
+ */
+
+@import 'tailwindcss';
+
+@theme {
+  /* Ancho de columna del simulador: mobile-first (360px base por SPECS §2) */
+  --container-base: 28rem;
+
+  /* Marca (hoy: azul institucional) */
+  --color-brand-50: oklch(97% 0.014 254.604);
+  --color-brand-200: oklch(88.2% 0.059 254.128);
+  --color-brand-400: oklch(70.7% 0.165 254.624);
+  --color-brand-500: oklch(62.3% 0.214 259.815);
+  --color-brand-600: oklch(54.6% 0.245 262.881);
+  --color-brand-700: oklch(48.8% 0.243 264.376);
+  /* Extremo profundo del gradiente de la share card */
+  --color-brand-deep: oklch(45.7% 0.24 277.023);
+
+  /* Refuerzo positivo (consecuencias, checkmarks) */
+  --color-success-50: oklch(97.9% 0.021 166.113);
+  --color-success-200: oklch(90.5% 0.093 164.15);
+  --color-success-600: oklch(59.6% 0.145 163.225);
+  --color-success-700: oklch(50.8% 0.118 165.612);
+
+  /* Notas de advertencia suave (capa socioeconómica) */
+  --color-warn-50: oklch(98.7% 0.022 95.277);
+  --color-warn-200: oklch(92.4% 0.12 95.746);
+
+  --animate-fade-in-up: fade-in-up 0.35s ease-out both;
+  --animate-pop-in: pop-in 0.45s ease-out both;
+
+  @keyframes fade-in-up {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes pop-in {
+    0% {
+      opacity: 0;
+      transform: scale(0.94);
+    }
+    70% {
+      transform: scale(1.02);
+    }
+    100% {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+}
+
+/* Anillo de foco accesible: visible solo con navegación por teclado */
+@utility focus-ring {
+  @apply focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2;
+}
+
+/* Feedback táctil inmediato (Ley de Doherty), respetando reduced-motion */
+@utility pressable {
+  @apply transition active:scale-[0.98] motion-reduce:transition-none motion-reduce:active:scale-100;
+}
+
+/* View Transitions API: crossfade suave entre pasos del simulador,
+ * desactivado si el usuario prefiere movimiento reducido */
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none;
+  }
+}
