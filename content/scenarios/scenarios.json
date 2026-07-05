@@ -92,7 +92,7 @@
         "id": "true-cost",
         "label": "Calculo el costo real a 5 años, incluyendo multas y reputación",
         "weights": { "analyst": 2, "optimizer": 2 },
-        "careers": { "administrativa": 3, "industrial": 2, "sistemas_energeticos": 1 },
+        "careers": { "administrativa": 3, "industrial": 2, "quimica": 1 },
         "consequence": "Con multas y tratamiento de desechos, el insumo «barato» sale 30% más caro. El comité aprueba el limpio sin discusión: los números hablaron."
       },
       {
@@ -106,7 +106,7 @@
         "id": "advocate",
         "label": "Defiendo el insumo limpio ante el comité con argumentos de largo plazo",
         "weights": { "leader": 3 },
-        "careers": { "sistemas_energeticos": 3, "quimica": 2, "administrativa": 1 },
+        "careers": { "quimica": 3, "administrativa": 1 },
         "consequence": "Tu cierre — «el costo de limpiar después siempre es mayor» — queda en el acta. Dos gerentes te buscan al salir para seguir la conversación."
       }
     ]
@@ -220,6 +220,230 @@
         "weights": { "designer": 2, "optimizer": 2 },
         "careers": { "industrial": 3, "sistemas": 2 },
         "consequence": "Tu pregunta — «¿y si los sistemas hablaran directo?» — cambia la conversación. No automatizar el problema: eliminarlo."
+      }
+    ]
+  },
+  {
+    "id": "electronica-signal",
+    "title": "7:45 a.m. — El sensor no calibra",
+    "situation": "El prototipo de wearable de salud tiene lecturas que se disparan cada mañana. La demo para inversionistas es al mediodía y el equipo de electrónica te mira: «Tú lo armaste, ¿qué hacemos?»",
+    "choices": [
+      {
+        "id": "datasheet",
+        "label": "Reviso el datasheet del sensor y ajusto el circuito de referencia",
+        "weights": { "debugger": 2, "analyst": 1 },
+        "careers": { "electronica": 3, "mecatronica": 1 },
+        "consequence": "El voltaje de referencia estaba mal calculado desde el diseño original. Ajustado, el sensor lee estable toda la mañana."
+      },
+      {
+        "id": "hw-filter",
+        "label": "Diseño un filtro de hardware simple para estabilizar la señal",
+        "weights": { "builder": 2, "designer": 1 },
+        "careers": { "electronica": 3, "telecom": 1 },
+        "consequence": "El filtro cuesta 2 dólares en componentes y elimina el 90% del ruido. La demo sale sin un solo dato extraño."
+      },
+      {
+        "id": "calibration-protocol",
+        "label": "Documento el patrón de error y propongo un protocolo de calibración diario",
+        "weights": { "optimizer": 2, "analyst": 1 },
+        "careers": { "electronica": 2, "administrativa": 1 },
+        "consequence": "El protocolo tarda 90 segundos por dispositivo. El equipo lo adopta antes de cada demo, no solo la de hoy."
+      }
+    ]
+  },
+  {
+    "id": "mecatronica-jam",
+    "title": "11:45 a.m. — El brazo robótico se atasca",
+    "situation": "El brazo robótico de empaque se traba con un producto específico y detiene toda la línea cada 20 minutos. La cuota de la tarde está en riesgo y el supervisor espera tu diagnóstico.",
+    "choices": [
+      {
+        "id": "adjust-sequence",
+        "label": "Ajusto la secuencia de movimientos para evitar el punto de colisión",
+        "weights": { "builder": 2, "debugger": 1 },
+        "careers": { "mecatronica": 3, "electronica": 1 },
+        "consequence": "El nuevo recorrido esquiva el punto exacto donde el producto se atoraba. La línea corre sin interrupciones el resto del turno."
+      },
+      {
+        "id": "check-sensors",
+        "label": "Reviso los sensores de posición para encontrar la causa exacta",
+        "weights": { "debugger": 2, "analyst": 1 },
+        "careers": { "mecatronica": 2, "electronica": 2 },
+        "consequence": "Un sensor desalineado 3 milímetros era la causa real. El brazo vuelve a leer la posición correcta en cada ciclo."
+      },
+      {
+        "id": "preventive-pause",
+        "label": "Propongo pausar la línea 10 minutos para un ajuste preventivo, no un parche",
+        "weights": { "leader": 2, "optimizer": 1 },
+        "careers": { "mecatronica": 2, "industrial": 1 },
+        "consequence": "Los 10 minutos ahorran las paradas de 20 minutos cada hora. El supervisor recalcula la cuota — y sí se alcanza."
+      }
+    ]
+  },
+  {
+    "id": "telecom-tower",
+    "title": "12:15 p.m. — La torre rural pierde señal",
+    "situation": "Una tormenta dejó sin señal a una comunidad rural. El equipo completo llega en dos horas, pero la gente necesita comunicación ya. Tienes acceso remoto a la torre — ¿qué haces primero?",
+    "choices": [
+      {
+        "id": "remote-angle",
+        "label": "Reviso el enlace y ajusto el ángulo de la antena remotamente",
+        "weights": { "debugger": 2, "analyst": 1 },
+        "careers": { "telecom": 3, "electronica": 1 },
+        "consequence": "El viento desalineó la antena 4 grados. El ajuste remoto recupera el 80% de la cobertura en minutos."
+      },
+      {
+        "id": "emergency-freq",
+        "label": "Priorizo restaurar la frecuencia de emergencia antes que la señal completa",
+        "weights": { "leader": 2, "optimizer": 1 },
+        "careers": { "telecom": 2, "administrativa": 1 },
+        "consequence": "La comunidad recupera contacto con servicios de emergencia primero. La señal completa espera al equipo, pero lo urgente ya está resuelto."
+      },
+      {
+        "id": "backup-link",
+        "label": "Diseño un enlace de respaldo satelital temporal mientras llega el equipo",
+        "weights": { "designer": 2, "builder": 1 },
+        "careers": { "telecom": 3, "mecatronica": 1 },
+        "consequence": "El respaldo satelital cubre las dos horas críticas. Cuando el equipo llega, la comunidad nunca notó la caída completa."
+      }
+    ]
+  },
+  {
+    "id": "quimica-leak",
+    "title": "2:00 p.m. — Olor extraño en el laboratorio",
+    "situation": "Un olor extraño aparece en el laboratorio. El protocolo dice evacuar, pero un lote crítico está a mitad de reacción y detenerlo ahora significa perder una semana de trabajo.",
+    "choices": [
+      {
+        "id": "evacuate-first",
+        "label": "Sigo el protocolo: evacúo y detengo la reacción, sin excepciones",
+        "weights": { "leader": 2, "optimizer": 1 },
+        "careers": { "quimica": 3, "administrativa": 1 },
+        "consequence": "Una válvula tenía una fuga menor de vapor. Seguir el protocolo sin dudar evita que un riesgo pequeño se vuelva uno grande."
+      },
+      {
+        "id": "check-sensors-lab",
+        "label": "Reviso los sensores de gas antes de decidir si es necesario evacuar",
+        "weights": { "debugger": 2, "analyst": 1 },
+        "careers": { "quimica": 3 },
+        "consequence": "Los sensores confirman niveles seguros: era un reactivo con olor fuerte pero inofensivo. El lote se salva sin arriesgar a nadie."
+      },
+      {
+        "id": "containment",
+        "label": "Propongo un protocolo de contención de emergencia para salvar el lote sin riesgo",
+        "weights": { "designer": 2, "builder": 1 },
+        "careers": { "quimica": 2, "industrial": 1 },
+        "consequence": "La contención improvisada aísla el riesgo en minutos. El lote termina su reacción bajo supervisión, sin exponer al resto del equipo."
+      }
+    ]
+  },
+  {
+    "id": "construccion-crack",
+    "title": "2:45 p.m. — Grieta en la columna",
+    "situation": "A mitad de obra aparece una grieta fina en una columna de soporte. Detener la colada cuesta una semana; ignorarla arriesga toda la estructura. El ingeniero residente espera tu lectura.",
+    "choices": [
+      {
+        "id": "stop-and-call",
+        "label": "Detengo la colada y llamo al ingeniero estructural de inmediato",
+        "weights": { "leader": 2, "optimizer": 1 },
+        "careers": { "construccion": 3, "administrativa": 1 },
+        "consequence": "El ingeniero estructural confirma que fue movimiento de cimbra, no falla del concreto. La semana de espera evita cualquier duda sobre la columna."
+      },
+      {
+        "id": "measure-tolerance",
+        "label": "Mido la grieta y la comparo contra los límites de tolerancia del diseño",
+        "weights": { "analyst": 2, "debugger": 1 },
+        "careers": { "construccion": 3 },
+        "consequence": "La grieta está dentro del margen permitido por el diseño estructural. Los datos, no el miedo, deciden si la obra continúa."
+      },
+      {
+        "id": "temp-reinforcement",
+        "label": "Propongo un refuerzo temporal mientras se confirma el diagnóstico",
+        "weights": { "builder": 2, "designer": 1 },
+        "careers": { "construccion": 2, "industrial": 1 },
+        "consequence": "El refuerzo temporal permite seguir trabajando en otras zonas sin detener toda la obra. Nadie pierde la semana completa."
+      }
+    ]
+  },
+  {
+    "id": "administrativa-overtime",
+    "title": "4:45 p.m. — El presupuesto de horas extra se disparó",
+    "situation": "El reporte trimestral muestra que las horas extra se triplicaron sin causa clara. El director financiero quiere una explicación antes de la junta de mañana.",
+    "choices": [
+      {
+        "id": "cross-shifts",
+        "label": "Cruzo las horas extra con los turnos y encuentro el patrón",
+        "weights": { "analyst": 3 },
+        "careers": { "administrativa": 3, "industrial": 1 },
+        "consequence": "El turno nocturno absorbe el doble de carga desde que se fue un operador. El patrón explica el 90% del aumento — con datos, no excusas."
+      },
+      {
+        "id": "redesign-shifts",
+        "label": "Propongo un nuevo esquema de turnos para repartir la carga",
+        "weights": { "optimizer": 2, "leader": 1 },
+        "careers": { "administrativa": 3, "industrial": 1 },
+        "consequence": "El nuevo esquema reduce las horas extra a la mitad desde la primera semana. El director lo presenta como logro propio del área — pero fue tu propuesta."
+      },
+      {
+        "id": "talk-supervisors",
+        "label": "Hablo con los supervisores antes de tocar los números",
+        "weights": { "leader": 2, "analyst": 1 },
+        "careers": { "administrativa": 2 },
+        "consequence": "Los supervisores confirman lo que los números aún no mostraban: faltan dos posiciones desde marzo. La causa real estaba en la conversación, no en la hoja de cálculo."
+      }
+    ]
+  },
+  {
+    "id": "sistemas-security",
+    "title": "5:30 p.m. — Alguien intentó entrar al sistema de notas",
+    "situation": "La universidad detecta un intento de acceso sospechoso al sistema de calificaciones justo antes de los finales. TI necesita una respuesta rápida y correcta, sin generar pánico entre los estudiantes.",
+    "choices": [
+      {
+        "id": "block-and-review",
+        "label": "Bloqueo el acceso sospechoso y reviso los logs de autenticación",
+        "weights": { "debugger": 2, "analyst": 1 },
+        "careers": { "sistemas": 3, "telecom": 1 },
+        "consequence": "El intento venía de una IP ya marcada en otros incidentes. Bloquear primero y preguntar después evita cualquier riesgo real a las notas."
+      },
+      {
+        "id": "silent-logs",
+        "label": "Reviso los logs en silencio antes de tomar cualquier acción",
+        "weights": { "analyst": 2, "debugger": 1 },
+        "careers": { "sistemas": 3 },
+        "consequence": "Los logs muestran un intento automatizado, no dirigido — un bot genérico, no un ataque a la universidad. La calma evita una alarma innecesaria."
+      },
+      {
+        "id": "coordinate-response",
+        "label": "Organizo la respuesta: quién avisa a quién y en qué orden",
+        "weights": { "leader": 2, "optimizer": 1 },
+        "careers": { "administrativa": 2, "sistemas": 1 },
+        "consequence": "El protocolo de aviso evita que la noticia llegue distorsionada a los estudiantes. TI resuelve el incidente antes de que se vuelva rumor."
+      }
+    ]
+  },
+  {
+    "id": "industrial-supplier",
+    "title": "7:15 p.m. — Un proveedor clave se atrasó",
+    "situation": "Un proveedor crítico lleva una semana de retraso y amenaza con detener toda la línea de producción. Necesitas una decisión antes de que empiece el turno de mañana.",
+    "choices": [
+      {
+        "id": "alt-supplier",
+        "label": "Busco un proveedor alterno aunque cueste más por esta vez",
+        "weights": { "leader": 2, "optimizer": 1 },
+        "careers": { "industrial": 3, "administrativa": 1 },
+        "consequence": "El proveedor alterno cuesta 15% más, pero la línea no se detiene ni un turno. El costo de parar habría sido mayor."
+      },
+      {
+        "id": "redesign-dependency",
+        "label": "Rediseño el proceso para reducir la dependencia de ese insumo",
+        "weights": { "designer": 2, "optimizer": 1 },
+        "careers": { "industrial": 3, "mecatronica": 1 },
+        "consequence": "El ajuste reduce el uso del insumo crítico en 30%. La próxima vez que un proveedor falle, el impacto será mucho menor."
+      },
+      {
+        "id": "calculate-impact",
+        "label": "Calculo el impacto exacto en costos y planeo el mejor escenario",
+        "weights": { "analyst": 2, "optimizer": 1 },
+        "careers": { "industrial": 2, "administrativa": 1 },
+        "consequence": "El número exacto — $4,200 por día de retraso — convierte una discusión de opiniones en una decisión clara para gerencia."
       }
     ]
   }

@@ -7,34 +7,42 @@
 import type { UserContext, Decision, Career, ProfileResponse, CareerId, Dimension } from '../domain/types';
 import { ARCHETYPES } from '../domain/types';
 import { WeightCalculator } from './services';
+import { formatModalities } from '../lib/modalities';
 
 const CAREER_SIGNALS: Record<string, CareerId> = {
   sistema: 'sistemas',
   script: 'sistemas',
+  login: 'sistemas',
   electrónica: 'electronica',
   sensor: 'electronica',
+  circuito: 'electronica',
   mecatrónica: 'mecatronica',
   robot: 'mecatronica',
   actuador: 'mecatronica',
   producción: 'industrial',
   proceso: 'industrial',
+  proveedor: 'industrial',
   química: 'quimica',
   limpio: 'quimica',
   insumo: 'quimica',
+  laboratorio: 'quimica',
   obra: 'construccion',
   construcción: 'construccion',
   cronograma: 'construccion',
+  grieta: 'construccion',
+  columna: 'construccion',
   red: 'telecom',
   topología: 'telecom',
-  energético: 'sistemas_energeticos',
-  energía: 'sistemas_energeticos',
-  energia: 'sistemas_energeticos'
+  torre: 'telecom',
+  señal: 'telecom',
+  presupuesto: 'administrativa',
+  turnos: 'administrativa'
 };
 
 const DIMENSION_CAREERS: Record<Dimension, CareerId[]> = {
   builder: ['mecatronica', 'sistemas'],
   debugger: ['sistemas', 'telecom'],
-  optimizer: ['industrial', 'administrativa', 'sistemas_energeticos'],
+  optimizer: ['industrial', 'administrativa'],
   designer: ['construccion', 'mecatronica'],
   leader: ['administrativa', 'industrial'],
   analyst: ['sistemas', 'industrial']
@@ -107,7 +115,7 @@ export class ProfileGenerator {
     if (context.works !== 'si') return null;
 
     const career = careerCatalog.find(c => c.id === primary);
-    const modalities = career?.modalities.join(' / ') ?? 'nocturna / sabatina / virtual';
+    const modalities = career ? formatModalities(career.modalities) : 'nocturna / sabatina / virtual';
     return `Trabajas mientras estudias: busca modalidades compatibles con tu horario. Esta carrera ofrece: ${modalities}.`;
   }
 }

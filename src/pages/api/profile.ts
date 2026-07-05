@@ -13,6 +13,7 @@ import { ARCHETYPES, DIMENSIONS } from '../../domain/types';
 import { ProfileRequestSchema, ProfileResponseSchema } from '../../lib/schemas';
 import { createRateLimiter } from '../../lib/rate-limit';
 import { extractJson } from '../../lib/validation';
+import { formatModalities } from '../../lib/modalities';
 import { ProfileGenerator } from '../../application/profile-generator';
 import { WeightCalculator } from '../../application/services';
 import { JsonFileCareerRepository } from '../../infrastructure/repositories';
@@ -39,7 +40,7 @@ function json(body: unknown, status = 200): Response {
 
 function buildSystemPrompt(careers: Career[]): string {
   const catalog = careers
-    .map(c => `- ${c.id}: ${c.name} (${c.duration}, modalidades: ${c.modalities.join('/')})`)
+    .map(c => `- ${c.id}: ${c.name} (${c.duration}, modalidades: ${formatModalities(c.modalities, '/')})`)
     .join('\n');
   const archetypes = Object.values(ARCHETYPES).join(' | ');
 
@@ -134,7 +135,8 @@ async function callGroqLlm(apiKey: string, messages: ChatMessage[], timeoutMs: n
         messages,
         response_format: { type: 'json_object' },
         max_tokens: 500,
-        temperature: 0.7
+        temperature: 0.7,
+        reasoning_effort: 'none'
       }),
       signal: AbortSignal.timeout(timeoutMs)
     });

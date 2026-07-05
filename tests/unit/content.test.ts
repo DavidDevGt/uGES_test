@@ -11,12 +11,12 @@ import { DIMENSIONS, CAREER_IDS } from '../../src/domain/types';
 describe('scenarios.json', () => {
   const repo = new JsonFileScenarioRepository();
 
-  it('contains the 8 scenarios of the pool (SPECS §2)', async () => {
+  it('contains the 16 scenarios of the pool (SPECS §2)', async () => {
     const scenarios = await repo.getAll();
-    expect(scenarios.length).toBe(8);
+    expect(scenarios.length).toBe(16);
 
     const ids = scenarios.map(s => s.id);
-    expect(new Set(ids).size).toBe(8);
+    expect(new Set(ids).size).toBe(16);
     expect(ids).toEqual(
       expect.arrayContaining([
         'sys-outage',
@@ -26,7 +26,15 @@ describe('scenarios.json', () => {
         'site-budget',
         'net-down',
         'data-mystery',
-        'automation-call'
+        'automation-call',
+        'electronica-signal',
+        'mecatronica-jam',
+        'telecom-tower',
+        'quimica-leak',
+        'construccion-crack',
+        'administrativa-overtime',
+        'sistemas-security',
+        'industrial-supplier'
       ])
     );
   });

@@ -21,18 +21,22 @@ export interface WeightCalculatorPort {
  * latencia cero y costo cero entre pantallas. El LLM se reserva para el perfil.
  */
 const VIBE_ANCHORS: Record<Vibe, string[]> = {
-  construir: ['robot-parts', 'automation-call'],
-  misterios: ['data-mystery', 'sys-outage'],
-  caos: ['factory-waste', 'site-budget'],
-  tecnologia: ['net-down', 'data-mystery']
+  construir: ['robot-parts', 'automation-call', 'mecatronica-jam', 'construccion-crack'],
+  misterios: ['data-mystery', 'sys-outage', 'sistemas-security', 'quimica-leak'],
+  caos: ['factory-waste', 'site-budget', 'administrativa-overtime', 'industrial-supplier'],
+  tecnologia: ['net-down', 'data-mystery', 'telecom-tower', 'electronica-signal']
 };
 
 export class ScenarioSelector implements ScenarioSelectorPort {
-  /* Selección inicial: ancla los escenarios afines al vibe declarado, completa en orden estable */
+  /* Selección inicial: ancla un escenario afín al vibe declarado (elegido al azar
+   * entre los candidatos del vibe para variar la apertura entre sesiones), completa
+   * el resto en orden estable. Solo el ancla rota; la adaptatividad de selectNext
+   * sigue siendo 100% determinística (SPECS §2). */
   select(context: UserContext, pool: string[], count = 5): string[] {
     const result: string[] = [];
+    const anchors = this.shuffle(VIBE_ANCHORS[context.vibe] ?? []);
 
-    for (const id of VIBE_ANCHORS[context.vibe] ?? []) {
+    for (const id of anchors) {
       if (pool.includes(id) && !result.includes(id) && result.length < count) {
         result.push(id);
       }
@@ -45,6 +49,15 @@ export class ScenarioSelector implements ScenarioSelectorPort {
     }
 
     return result;
+  }
+
+  private shuffle<T>(items: T[]): T[] {
+    const copy = [...items];
+    for (let i = copy.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [copy[i], copy[j]] = [copy[j], copy[i]];
+    }
+    return copy;
   }
 
   /* Siguiente escenario: el de mayor afinidad con el vector COMPLETO de
