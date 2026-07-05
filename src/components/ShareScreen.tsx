@@ -96,7 +96,7 @@ function ShareCard({ archetype, ref }: ShareCardProps): JSX.Element {
         {archetype}
       </p>
 
-      <p className="mt-6 text-[11px] text-ink-400">Descubrí el tuyo · Universidad Galileo</p>
+      <p className="mt-6 text-[11px] text-ink-400">Descubre el tuyo · Universidad Galileo</p>
     </div>
   );
 }

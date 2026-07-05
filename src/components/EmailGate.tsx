@@ -58,7 +58,7 @@ export function EmailGate({ profile, onSubmit }: EmailGateProps): JSX.Element {
 
       onSubmit(true);
     } catch {
-      setError('No se pudo enviar el reporte. Intentá nuevamente.');
+      setError('No se pudo enviar el reporte. Intenta nuevamente.');
       onSubmit(false);
     } finally {
       setLoading(false);

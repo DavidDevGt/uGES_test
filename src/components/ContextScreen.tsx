@@ -44,13 +44,13 @@ function ContextHeader(): JSX.Element {
   return (
     <header className="mb-8">
       <h1 className="font-display text-[2rem] leading-tight font-bold tracking-tight text-balance text-ink-900">
-        Tu Primer Día como Ingenier@
+        Orientación Vocacional
       </h1>
-      <p className="text-ink-600 mt-3 text-lg text-pretty">Analiza 5 problemas de ingeniería y descubre cuál se adapta mejor a ti</p>
+      <p className="text-ink-600 mt-3 text-lg text-pretty">Simulador interactivo que te ayuda a descubrir qué carrera de ingeniería es para ti</p>
       <p className="text-sm mt-4">
         <span className="inline-flex items-center gap-1.5 bg-white ring-1 ring-brand-200 text-brand-800 rounded-full px-3.5 py-1.5 font-medium shadow-xs">
           <span aria-hidden="true" className="size-1.5 rounded-full bg-brand-500" />
-          4 minutos · gratis · sin registro
+          5 min
         </span>
       </p>
     </header>
@@ -59,7 +59,7 @@ function ContextHeader(): JSX.Element {
 
 function YearSelector({ value, onChange }: { value: AcademicYear; onChange: (v: AcademicYear) => void }): JSX.Element {
   const options: { id: AcademicYear; label: string }[] = [
-    { id: 'estudiando', label: 'Sigo en diversificado' },
+    { id: 'estudiando', label: 'Sigo estudiando' },
     { id: 'graduado', label: 'Ya me gradué' }
   ];
   return <SelectorGroup title="¿Ya te graduaste o sigues estudiando?" options={options} value={value} onChange={onChange} />;
@@ -69,9 +69,9 @@ function WorkSelector({ value, onChange }: { value: WorkingStatus; onChange: (v:
   const options: { id: WorkingStatus; label: string }[] = [
     { id: 'si', label: 'Sí' },
     { id: 'no', label: 'No' },
-    { id: 'nose', label: 'No sé' }
+    { id: 'nose', label: 'No lo sé' }
   ];
-  return <SelectorGroup title="¿Trabajas mientras estudias?" options={options} value={value} onChange={onChange} />;
+  return <SelectorGroup title="¿Trabajarás mientras estudias?" options={options} value={value} onChange={onChange} />;
 }
 
 function InterestSelector({ value, onChange }: { value: Vibe; onChange: (v: Vibe) => void }): JSX.Element {
@@ -81,7 +81,7 @@ function InterestSelector({ value, onChange }: { value: Vibe; onChange: (v: Vibe
     { id: 'caos', label: 'Organizar el caos' },
     { id: 'tecnologia', label: 'Crear tecnología' }
   ];
-  return <SelectorGroup title="¿Qué te llama más la atención?" options={options} value={value} onChange={onChange} />;
+  return <SelectorGroup title="¿Qué idea te llama más la atención?" options={options} value={value} onChange={onChange} />;
 }
 
 interface SelectorGroupProps<T extends string> {

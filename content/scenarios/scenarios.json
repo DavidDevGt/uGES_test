@@ -30,14 +30,14 @@
   {
     "id": "factory-waste",
     "title": "9:00 a.m. — La planta desperdicia el 12%",
-    "situation": "La línea de producción pierde el 12% del material y la auditoría llega hoy en la tarde. Andrea te pasa el diagrama del proceso: «Vos venís con ojos frescos. Decime qué ves.»",
+    "situation": "La línea de producción pierde el 12% del material y la auditoría llega hoy en la tarde. Andrea te pasa el diagrama del proceso: «Tienes una mirada fresca. Dime qué ves.»",
     "choices": [
       {
         "id": "map-process",
         "label": "Mapeo el proceso paso a paso para encontrar dónde se pierde material",
         "weights": { "optimizer": 3, "analyst": 1 },
         "careers": { "industrial": 3, "quimica": 2, "administrativa": 1 },
-        "consequence": "Descubrís que el 8% se pierde en un solo punto de corte. La auditoría lo anota como hallazgo del equipo — tu hallazgo."
+        "consequence": "Descubres que el 8% se pierde en un solo punto de corte. La auditoría lo anota como hallazgo del equipo — tu hallazgo."
       },
       {
         "id": "redesign-station",
@@ -86,7 +86,7 @@
   {
     "id": "green-chem",
     "title": "1:30 p.m. — Más limpio o más barato",
-    "situation": "Un insumo del proceso puede ser más limpio o más barato, no ambos. La decisión sube a comité en una hora y Andrea te sorprende: «Te toca abrir la discusión. ¿Qué proponés?»",
+    "situation": "Un insumo del proceso puede ser más limpio o más barato, no ambos. La decisión sube a comité en una hora y Andrea te sorprende: «Te toca abrir la discusión. ¿Qué propones?»",
     "choices": [
       {
         "id": "true-cost",
@@ -135,14 +135,14 @@
         "label": "Negocio con proveedores y priorizo lo estructural",
         "weights": { "leader": 2, "optimizer": 2 },
         "careers": { "administrativa": 3, "construccion": 2, "industrial": 1 },
-        "consequence": "Conseguís 90 días de crédito con dos proveedores clave. La obra no se detiene ni un día — y el residente ya te trata de colega."
+        "consequence": "Consigues 90 días de crédito con dos proveedores clave. La obra no se detiene ni un día — y el residente ya te trata de colega."
       }
     ]
   },
   {
     "id": "net-down",
     "title": "4:15 p.m. — Tres sedes, una red que se cae",
-    "situation": "Las tres sedes del grupo pierden conexión de forma intermitente y nadie encuentra el patrón. Te dan acceso a los diagramas de red: «A ver si vos ves lo que nosotros no.»",
+    "situation": "Las tres sedes del grupo pierden conexión de forma intermitente y nadie encuentra el patrón. Te dan acceso a los diagramas de red: «Veamos si encuentras lo que nosotros no vimos.»",
     "choices": [
       {
         "id": "reproduce",
@@ -170,7 +170,7 @@
   {
     "id": "data-mystery",
     "title": "5:00 p.m. — Las ventas caen y nadie sabe por qué",
-    "situation": "Gerencia está nerviosa: las ventas llevan tres meses cayendo. Hay una base de datos cruda que nadie ha mirado en serio. Andrea te la comparte: «Última misión del día. ¿Cómo lo atacás?»",
+    "situation": "Gerencia está nerviosa: las ventas llevan tres meses cayendo. Hay una base de datos cruda que nadie ha mirado en serio. Andrea te la comparte: «Última misión del día. ¿Cómo lo abordarías?»",
     "choices": [
       {
         "id": "hypotheses",
@@ -198,14 +198,14 @@
   {
     "id": "automation-call",
     "title": "6:00 p.m. — Seis horas de trabajo manual",
-    "situation": "Antes de irte descubrís que un equipo pierde seis horas semanales copiando datos entre dos sistemas. Nadie lo cuestiona «porque siempre se hizo así». Tenés la noche por delante.",
+    "situation": "Antes de irte descubres que un equipo pierde seis horas semanales copiando datos entre dos sistemas. Nadie lo cuestiona «porque siempre se hizo así». Tienes la noche por delante.",
     "choices": [
       {
         "id": "script",
         "label": "Escribo un script esa misma noche y lo muestro funcionando",
         "weights": { "builder": 3, "debugger": 1 },
         "careers": { "sistemas": 3, "telecom": 1 },
-        "consequence": "A las 8:00 a.m. el script corre frente al equipo: seis horas semanales convertidas en 40 segundos. Alguien pregunta si sos nuevo. Sí, de ayer."
+        "consequence": "A las 8:00 a.m. el script corre frente al equipo: seis horas semanales convertidas en 40 segundos. Alguien pregunta si eres nuevo. Sí, de ayer."
       },
       {
         "id": "measure-first",

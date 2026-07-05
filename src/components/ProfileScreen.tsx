@@ -103,7 +103,7 @@ export function ProfileScreen({ context, decisions, onContinue }: ProfileScreenP
 
       <div className="text-center mt-6 space-y-3">
         <button onClick={() => onContinue(profile)} className={BTN_PRIMARY}>
-          Recibí tu reporte completo
+          Recibe tu reporte completo
         </button>
 
         <p className="text-xs text-ink-500">Esto es orientación para explorar, no un examen ni un diagnóstico.</p>

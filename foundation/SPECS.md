@@ -148,7 +148,7 @@ type ProfileResponse = {
 ## 5. Subsistema LLM (el corazón técnico)
 
 ### 5.1 Prompt (arquitectura)
-- **System prompt:** rol ("orientador vocacional honesto y cercano, español guatemalteco neutro, tuteo/voseo suave"), formato de salida **JSON estricto** según schema, prohibiciones (no inventar carreras, no prometer salarios exactos, no tono de horóscopo, no diagnóstico).
+- **System prompt:** rol ("orientador vocacional honesto, cercano y profesional, español latinoamericano neutro, tuteo — sin voseo"), formato de salida **JSON estricto** según schema, prohibiciones (no inventar carreras, no prometer salarios exactos, no tono de horóscopo, no diagnóstico).
 - **Contexto inyectado:** catálogo cerrado de carreras (§5.3) con 2 líneas por carrera + modalidades; vector de dimensiones calculado; **decisiones literales** del usuario (`choiceLabel`) — la materia prima de la personalización.
 - **Instrucción clave de calidad:** "El campo `why` debe citar al menos 2 decisiones textuales del usuario y conectarlas con la carrera. Si no puedes conectar, elige la conexión más plausible desde los pesos — nunca inventes una decisión que no tomó."
 
@@ -170,7 +170,7 @@ type ProfileResponse = {
 
 ## 6. Contenido y tono
 
-- **Voz:** cercana, honesta, cero institucional. Prohibido: "¡Descubre tu futuro!" Permitido: "Nadie nace sabiendo qué estudiar. Probá esto."
+- **Voz:** cercana, honesta y profesional; tuteo, sin voseo. Prohibido: "¡Descubre tu futuro!" Permitido: "Nadie nace sabiendo qué estudiar. Prueba esto."
 - Los 8 escenarios y sus 24 opciones se redactan a mano (decisión NO delegada a IA — es el diseño pedagógico del producto). La IA puede proponer borradores; la selección y el ajuste de pesos son criterio propio.
 - Disclaimer visible en S8: "Esto es orientación para explorar, no un examen ni un diagnóstico."
 

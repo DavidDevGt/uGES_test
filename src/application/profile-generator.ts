@@ -95,11 +95,11 @@ export class ProfileGenerator {
       .slice(0, 2)
       .map(d => `"${d.choiceLabel}"`)
       .join(' y ');
-    return `Cuando decidiste ${quoted}, demostraste inclinaciones que apuntan a este arquetipo. Cada elección revela cómo abordás los problemas de ingeniería.`;
+    return `Cuando decidiste ${quoted}, demostraste inclinaciones que apuntan a este arquetipo. Cada elección revela cómo abordas los problemas de ingeniería.`;
   }
 
   private static buildRealityCheck(): string {
-    return 'El primer año de ingeniería es intensivo pero factible. Cursos como Cálculo, Física y Programación son el pilar; si mantenés constancia, mejorás rápido.';
+    return 'El primer año de ingeniería es intensivo pero factible. Cursos como Cálculo, Física y Programación son el pilar; si mantienes constancia, mejoras rápido.';
   }
 
   /* Capa socioeconómica (SPECS §2 S8.5): solo si el usuario indicó que trabaja */
@@ -108,6 +108,6 @@ export class ProfileGenerator {
 
     const career = careerCatalog.find(c => c.id === primary);
     const modalities = career?.modalities.join(' / ') ?? 'nocturna / sabatina / virtual';
-    return `Trabajás mientras estudiás: buscá modalidades compatibles con tu horario. Esta carrera ofrece: ${modalities}.`;
+    return `Trabajas mientras estudias: busca modalidades compatibles con tu horario. Esta carrera ofrece: ${modalities}.`;
   }
 }

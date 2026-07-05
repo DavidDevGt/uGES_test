@@ -12,7 +12,7 @@ test('flujo crítico: landing → escenarios → perfil → email → share', as
   await page.goto('/');
 
   // S0/S1 - Landing + contexto
-  await expect(page.getByRole('heading', { name: 'Tu Primer Día como Ingenier@' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Orientación Vocacional' })).toBeVisible();
   const startButton = page.getByRole('button', { name: 'Empezar' });
   await expect(startButton).toBeEnabled();
   await startButton.click();
@@ -26,7 +26,7 @@ test('flujo crítico: landing → escenarios → perfil → email → share', as
 
   // S7/S8 - Perfil generado (fallback determinístico sin OPENAI_API_KEY)
   await expect(page.getByText('Carreras recomendadas')).toBeVisible({ timeout: 20_000 });
-  await page.getByRole('button', { name: 'Recibí tu reporte completo' }).click();
+  await page.getByRole('button', { name: 'Recibe tu reporte completo' }).click();
 
   // S9 - Gate de email después del valor
   await page.getByPlaceholder('tu@email.com').fill('e2e-test@example.com');
@@ -48,7 +48,7 @@ test('el gate de email exige consentimiento explícito', async ({ page }) => {
   }
 
   await expect(page.getByText('Carreras recomendadas')).toBeVisible({ timeout: 20_000 });
-  await page.getByRole('button', { name: 'Recibí tu reporte completo' }).click();
+  await page.getByRole('button', { name: 'Recibe tu reporte completo' }).click();
 
   await page.getByPlaceholder('tu@email.com').fill('e2e-test@example.com');
   // Sin marcar el checkbox: el botón debe seguir deshabilitado

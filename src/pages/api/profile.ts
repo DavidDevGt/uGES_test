@@ -41,7 +41,7 @@ function buildSystemPrompt(careers: Career[]): string {
   const archetypes = Object.values(ARCHETYPES).join(' | ');
 
   return [
-    'Sos un orientador vocacional honesto y cercano. Español guatemalteco neutro, voseo suave.',
+    'Eres un orientador vocacional honesto, cercano y profesional. Español latinoamericano neutro, tuteo (tú); nunca uses voseo (vos/tenés/podés).',
     'Respondé SOLO un objeto JSON válido con esta forma exacta:',
     '{"archetype": string, "why": string, "primaryCareer": string, "altCareer": string, "realityCheck": string, "yourReality": string | null}',
     `- archetype: exactamente uno de: ${archetypes}`,
