@@ -25,14 +25,16 @@ const CAREER_SIGNALS: Record<string, CareerId> = {
   construcción: 'construccion',
   cronograma: 'construccion',
   red: 'telecom',
-  topología: 'telecom'
+  topología: 'telecom',
+  energético: 'sistemas_energeticos',
+  energía: 'sistemas_energeticos',
+  energia: 'sistemas_energeticos'
 };
 
-/* Fallback por vector de dimensiones cuando las decisiones no traen señal textual */
-const DIMENSION_CAREERS: Record<Dimension, [CareerId, CareerId]> = {
+const DIMENSION_CAREERS: Record<Dimension, CareerId[]> = {
   builder: ['mecatronica', 'sistemas'],
   debugger: ['sistemas', 'telecom'],
-  optimizer: ['industrial', 'administrativa'],
+  optimizer: ['industrial', 'administrativa', 'sistemas_energeticos'],
   designer: ['construccion', 'mecatronica'],
   leader: ['administrativa', 'industrial'],
   analyst: ['sistemas', 'industrial']

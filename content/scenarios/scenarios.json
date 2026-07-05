@@ -1,0 +1,226 @@
+[
+  {
+    "id": "sys-outage",
+    "title": "3:07 a.m. — El sistema del banco está caído",
+    "situation": "Ayer te agregaron al chat del equipo. Son las 3:07 a.m. y el core del banco no responde: nadie en el país puede pagar con tarjeta. El chat arde y Andrea, tu mentora, escribe: «¿Ideas? Todas valen.»",
+    "choices": [
+      {
+        "id": "isolate",
+        "label": "Propongo aislar el módulo que falla antes de reiniciar todo el sistema",
+        "weights": { "debugger": 3, "analyst": 1 },
+        "careers": { "sistemas": 3, "telecom": 2, "electronica": 1 },
+        "consequence": "El equipo encuentra el módulo culpable en 20 minutos. Reiniciar todo habría borrado la evidencia del error. Andrea te manda un 👏."
+      },
+      {
+        "id": "logs",
+        "label": "Reviso los logs en silencio y comparto un resumen de lo que encuentro",
+        "weights": { "analyst": 3, "debugger": 1 },
+        "careers": { "sistemas": 3, "administrativa": 1, "telecom": 1 },
+        "consequence": "Tu resumen ordena el caos: tres pistas falsas descartadas de un golpe. El líder del equipo pega tu mensaje al inicio del canal."
+      },
+      {
+        "id": "organize",
+        "label": "Organizo la llamada: quién revisa qué y cada cuánto reportamos",
+        "weights": { "leader": 3, "optimizer": 1 },
+        "careers": { "administrativa": 3, "industrial": 2 },
+        "consequence": "En 10 minutos el pánico se convierte en plan. Nadie duplica trabajo y el banco vuelve a operar antes de que abran las agencias."
+      }
+    ]
+  },
+  {
+    "id": "factory-waste",
+    "title": "9:00 a.m. — La planta desperdicia el 12%",
+    "situation": "La línea de producción pierde el 12% del material y la auditoría llega hoy en la tarde. Andrea te pasa el diagrama del proceso: «Vos venís con ojos frescos. Decime qué ves.»",
+    "choices": [
+      {
+        "id": "map-process",
+        "label": "Mapeo el proceso paso a paso para encontrar dónde se pierde material",
+        "weights": { "optimizer": 3, "analyst": 1 },
+        "careers": { "industrial": 3, "quimica": 2, "administrativa": 1 },
+        "consequence": "Descubrís que el 8% se pierde en un solo punto de corte. La auditoría lo anota como hallazgo del equipo — tu hallazgo."
+      },
+      {
+        "id": "redesign-station",
+        "label": "Propongo rediseñar la estación que genera más desperdicio",
+        "weights": { "designer": 2, "builder": 2 },
+        "careers": { "mecatronica": 3, "industrial": 2 },
+        "consequence": "Tu boceto de la estación rediseñada queda pegado en la pizarra. El jefe de planta pide cotizarlo esta misma semana."
+      },
+      {
+        "id": "cross-data",
+        "label": "Cruzo los datos de producción de los últimos meses buscando patrones",
+        "weights": { "analyst": 3 },
+        "careers": { "sistemas": 2, "industrial": 2, "administrativa": 1 },
+        "consequence": "El desperdicio sube los lunes: la máquina arranca fría y nadie lo había conectado. Un patrón invisible hasta que alguien miró los datos."
+      }
+    ]
+  },
+  {
+    "id": "robot-parts",
+    "title": "10:30 a.m. — Sensores o actuadores",
+    "situation": "El equipo de robótica que patrocina la empresa te busca: el presupuesto alcanza para sensores precisos o para más actuadores, no ambos. Compiten en tres semanas y te piden tu voto — con argumento.",
+    "choices": [
+      {
+        "id": "sensors",
+        "label": "Sensores: sin buena lectura del entorno, el robot decide a ciegas",
+        "weights": { "analyst": 2, "debugger": 2 },
+        "careers": { "electronica": 3, "mecatronica": 2, "telecom": 1 },
+        "consequence": "En las pruebas, el robot esquiva obstáculos que los rivales ni detectan. Precisión antes que fuerza: tu argumento ganó."
+      },
+      {
+        "id": "actuators",
+        "label": "Actuadores: prefiero un robot que haga más, aunque afine sobre la marcha",
+        "weights": { "builder": 3 },
+        "careers": { "mecatronica": 3, "electronica": 2 },
+        "consequence": "El robot levanta el doble de carga que el diseño original. Hay que calibrarlo a mano, pero en la cancha impone respeto."
+      },
+      {
+        "id": "matrix",
+        "label": "Armo una matriz de pros y contras y defiendo la opción ganadora ante el equipo",
+        "weights": { "leader": 2, "designer": 2 },
+        "careers": { "administrativa": 3, "industrial": 2 },
+        "consequence": "La discusión de una semana se resuelve en una tarde. El capitán del equipo te pide la plantilla «para todas las decisiones que vienen»."
+      }
+    ]
+  },
+  {
+    "id": "green-chem",
+    "title": "1:30 p.m. — Más limpio o más barato",
+    "situation": "Un insumo del proceso puede ser más limpio o más barato, no ambos. La decisión sube a comité en una hora y Andrea te sorprende: «Te toca abrir la discusión. ¿Qué proponés?»",
+    "choices": [
+      {
+        "id": "true-cost",
+        "label": "Calculo el costo real a 5 años, incluyendo multas y reputación",
+        "weights": { "analyst": 2, "optimizer": 2 },
+        "careers": { "administrativa": 3, "industrial": 2, "sistemas_energeticos": 1 },
+        "consequence": "Con multas y tratamiento de desechos, el insumo «barato» sale 30% más caro. El comité aprueba el limpio sin discusión: los números hablaron."
+      },
+      {
+        "id": "pilot",
+        "label": "Propongo un piloto pequeño con el insumo limpio para medir el impacto real",
+        "weights": { "designer": 2, "debugger": 1, "builder": 1 },
+        "careers": { "quimica": 3, "industrial": 2 },
+        "consequence": "El piloto revela un ajuste de temperatura que nadie había previsto. Cuando escale a toda la planta, ese error ya estará resuelto."
+      },
+      {
+        "id": "advocate",
+        "label": "Defiendo el insumo limpio ante el comité con argumentos de largo plazo",
+        "weights": { "leader": 3 },
+        "careers": { "sistemas_energeticos": 3, "quimica": 2, "administrativa": 1 },
+        "consequence": "Tu cierre — «el costo de limpiar después siempre es mayor» — queda en el acta. Dos gerentes te buscan al salir para seguir la conversación."
+      }
+    ]
+  },
+  {
+    "id": "site-budget",
+    "title": "3:00 p.m. — La obra perdió medio presupuesto",
+    "situation": "La nueva sede del grupo perdió la mitad del presupuesto y el plazo de entrega sigue intacto. El ingeniero residente extiende el cronograma sobre la mesa: «¿Por dónde empezamos?»",
+    "choices": [
+      {
+        "id": "replan",
+        "label": "Replanifico el cronograma: qué se recorta, qué es innegociable",
+        "weights": { "optimizer": 3, "leader": 1 },
+        "careers": { "construccion": 3, "industrial": 2 },
+        "consequence": "Tu cronograma en dos fases salva la fecha de entrega. La estructura completa primero; los acabados, cuando vuelva el presupuesto."
+      },
+      {
+        "id": "redesign-space",
+        "label": "Rediseño los espacios para poder construir en fases",
+        "weights": { "designer": 3 },
+        "careers": { "construccion": 3 },
+        "consequence": "Tu propuesta modular permite inaugurar el 60% del edificio a tiempo. El resto crece después sin demoler nada."
+      },
+      {
+        "id": "negotiate",
+        "label": "Negocio con proveedores y priorizo lo estructural",
+        "weights": { "leader": 2, "optimizer": 2 },
+        "careers": { "administrativa": 3, "construccion": 2, "industrial": 1 },
+        "consequence": "Conseguís 90 días de crédito con dos proveedores clave. La obra no se detiene ni un día — y el residente ya te trata de colega."
+      }
+    ]
+  },
+  {
+    "id": "net-down",
+    "title": "4:15 p.m. — Tres sedes, una red que se cae",
+    "situation": "Las tres sedes del grupo pierden conexión de forma intermitente y nadie encuentra el patrón. Te dan acceso a los diagramas de red: «A ver si vos ves lo que nosotros no.»",
+    "choices": [
+      {
+        "id": "reproduce",
+        "label": "Reproduzco la falla: registro hora, sede y condiciones hasta hallar el patrón",
+        "weights": { "debugger": 3, "analyst": 1 },
+        "careers": { "telecom": 3, "sistemas": 2 },
+        "consequence": "La caída coincide con el pico de las videollamadas de las 4:30. Un enlace saturado que nadie había medido: misterio resuelto."
+      },
+      {
+        "id": "redundancy",
+        "label": "Rediseño la topología con redundancia para que una caída no bote todo",
+        "weights": { "designer": 2, "builder": 2 },
+        "careers": { "telecom": 3, "electronica": 1 },
+        "consequence": "Tu diseño con doble enlace se aprueba esa semana. La próxima caída ocurre — y ningún usuario se entera."
+      },
+      {
+        "id": "monitor",
+        "label": "Monto un monitor simple que avise antes de que los usuarios lo noten",
+        "weights": { "builder": 2, "optimizer": 2 },
+        "careers": { "sistemas": 3, "telecom": 2, "electronica": 1 },
+        "consequence": "Tu tablero casero detecta la degradación 15 minutos antes del corte. TI ahora apaga incendios que todavía no empezaron."
+      }
+    ]
+  },
+  {
+    "id": "data-mystery",
+    "title": "5:00 p.m. — Las ventas caen y nadie sabe por qué",
+    "situation": "Gerencia está nerviosa: las ventas llevan tres meses cayendo. Hay una base de datos cruda que nadie ha mirado en serio. Andrea te la comparte: «Última misión del día. ¿Cómo lo atacás?»",
+    "choices": [
+      {
+        "id": "hypotheses",
+        "label": "Formulo tres hipótesis y las valido una por una contra los datos",
+        "weights": { "analyst": 3, "debugger": 1 },
+        "careers": { "administrativa": 2, "industrial": 2, "sistemas": 1 },
+        "consequence": "La segunda hipótesis da en el blanco: un competidor bajó precios solo en la zona norte. La caída tiene mapa, causa y respuesta posible."
+      },
+      {
+        "id": "dashboard",
+        "label": "Armo un tablero visual para que todos vean dónde se cae la venta",
+        "weights": { "designer": 2, "analyst": 2 },
+        "careers": { "sistemas": 3, "administrativa": 2 },
+        "consequence": "Tu tablero muestra la caída concentrada en dos sucursales. La reunión de gerencia pasa de discutir opiniones a discutir el gráfico."
+      },
+      {
+        "id": "interview",
+        "label": "Hablo con los vendedores antes de tocar los datos",
+        "weights": { "leader": 2, "analyst": 1, "debugger": 1 },
+        "careers": { "administrativa": 3, "industrial": 1 },
+        "consequence": "Tres vendedores repiten la misma queja que los datos no mostraban: el nuevo sistema de pedidos pierde clientes en el paso final."
+      }
+    ]
+  },
+  {
+    "id": "automation-call",
+    "title": "6:00 p.m. — Seis horas de trabajo manual",
+    "situation": "Antes de irte descubrís que un equipo pierde seis horas semanales copiando datos entre dos sistemas. Nadie lo cuestiona «porque siempre se hizo así». Tenés la noche por delante.",
+    "choices": [
+      {
+        "id": "script",
+        "label": "Escribo un script esa misma noche y lo muestro funcionando",
+        "weights": { "builder": 3, "debugger": 1 },
+        "careers": { "sistemas": 3, "telecom": 1 },
+        "consequence": "A las 8:00 a.m. el script corre frente al equipo: seis horas semanales convertidas en 40 segundos. Alguien pregunta si sos nuevo. Sí, de ayer."
+      },
+      {
+        "id": "measure-first",
+        "label": "Documento el proceso y calculo cuánto cuesta al año antes de proponer",
+        "weights": { "analyst": 2, "optimizer": 2 },
+        "careers": { "administrativa": 3, "industrial": 2 },
+        "consequence": "312 horas al año — casi dos meses de trabajo de una persona. Con ese número sobre la mesa, la automatización se aprueba sola."
+      },
+      {
+        "id": "rethink-flow",
+        "label": "Propongo rediseñar el flujo completo para que la copia no haga falta",
+        "weights": { "designer": 2, "optimizer": 2 },
+        "careers": { "industrial": 3, "sistemas": 2 },
+        "consequence": "Tu pregunta — «¿y si los sistemas hablaran directo?» — cambia la conversación. No automatizar el problema: eliminarlo."
+      }
+    ]
+  }
+]

@@ -1,0 +1,74 @@
+[
+  {
+    "id": "sistemas",
+    "name": "Ingeniería de Sistemas, Informática y Ciencias de la Computación",
+    "faculty": "Facultad de Ingeniería de Sistemas, Informática y Ciencias de la Computación (FISICC)",
+    "duration": "4 años",
+    "modalities": ["matutina", "nocturna"],
+    "url": "https://www.galileo.edu/fisicc/carrera/ingenieria-de-sistemas-informatica-y-ciencias-de-la-computacion/"
+  },
+  {
+    "id": "electronica",
+    "name": "Ingeniería en Electrónica",
+    "faculty": "Facultad de Ingeniería de Sistemas, Informática y Ciencias de la Computación (FISICC)",
+    "duration": "4 años",
+    "modalities": ["matutina", "nocturna"],
+    "url": "https://www.galileo.edu/fisicc/carrera/ingenieria-en-electronica/"
+  },
+  {
+    "id": "mecatronica",
+    "name": "Ingeniería en Mecatrónica",
+    "faculty": "Facultad de Ingeniería de Sistemas, Informática y Ciencias de la Computación (FISICC)",
+    "duration": "4 años",
+    "modalities": ["matutina", "nocturna"],
+    "url": "https://www.galileo.edu/fisicc/carrera/ingenieria-en-mecatronica/"
+  },
+  {
+    "id": "telecom",
+    "name": "Ingeniería en Telecomunicaciones y Redes Teleinformáticas",
+    "faculty": "Facultad de Ingeniería de Sistemas, Informática y Ciencias de la Computación (FISICC)",
+    "duration": "4 años",
+    "modalities": ["matutina", "nocturna"],
+    "url": "https://www.galileo.edu/fisicc/carrera/ingenieria-en-telecomunicaciones-y-redes-teleinformaticas/"
+  },
+  {
+    "id": "industrial",
+    "name": "Ingeniería Industrial",
+    "faculty": "Facultad de Ciencia, Tecnología e Industria (FACTI)",
+    "duration": "4 años",
+    "modalities": ["matutina", "nocturna", "sabatina"],
+    "url": "https://www.galileo.edu/facti/carrera/ingenieria-industrial/"
+  },
+  {
+    "id": "administrativa",
+    "name": "Ingeniería Administrativa",
+    "faculty": "Facultad de Ciencia, Tecnología e Industria (FACTI)",
+    "duration": "4 años",
+    "modalities": ["matutina", "nocturna", "sabatina", "virtual"],
+    "url": "https://www.galileo.edu/facti/carrera/ingenieria-administrativa/"
+  },
+  {
+    "id": "sistemas_energeticos",
+    "name": "Ingeniería en Sistemas Energéticos",
+    "faculty": "Instituto de Recursos Energéticos (IRE)",
+    "duration": "4 años",
+    "modalities": ["matutina", "nocturna"],
+    "url": "https://www.galileo.edu/ire/carrera/ingenieria-en-sistemas-energeticos/"
+  },
+  {
+    "id": "quimica",
+    "name": "Ingeniería Química",
+    "faculty": "Facultad de Biología, Química y Farmacia (FABIQ)",
+    "duration": "5 años",
+    "modalities": ["matutina"],
+    "url": "https://www.galileo.edu/fabiq/carrera/ingenieria-quimica/"
+  },
+  {
+    "id": "construccion",
+    "name": "Ingeniería de la Construcción",
+    "faculty": "Facultad de Ingeniería de la Construcción (FICON)",
+    "duration": "4 años",
+    "modalities": ["matutina", "nocturna"],
+    "url": "https://www.galileo.edu/ficon/carrera/ingenieria-de-la-construccion/"
+  }
+]

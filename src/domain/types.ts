@@ -24,6 +24,7 @@ export const CAREER_IDS = [
   'telecom',
   'industrial',
   'administrativa',
+  'sistemas_energeticos',
   'quimica',
   'construccion'
 ] as const;
