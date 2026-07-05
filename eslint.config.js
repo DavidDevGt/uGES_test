@@ -28,7 +28,7 @@ export default tseslint.config(
       'no-console': ['warn', { allow: ['error', 'warn'] }],
       complexity: ['error', 10],
       'max-lines-per-function': ['error', { max: 60, skipBlankLines: true, skipComments: true }],
-      'max-lines': ['error', 300]
+      'max-lines': ['error', { max: 300, skipBlankLines: true, skipComments: true }]
     }
   },
   {
@@ -36,6 +36,15 @@ export default tseslint.config(
     files: ['**/*.d.ts'],
     rules: {
       '@typescript-eslint/triple-slash-reference': 'off'
+    }
+  },
+  {
+    // Los bloques describe/it exceden por naturaleza los límites de tamaño de función productiva
+    files: ['tests/**/*.{ts,tsx}', '**/*.test.{ts,tsx}', '**/*.spec.{ts,tsx}'],
+    rules: {
+      'max-lines-per-function': 'off',
+      'max-lines': 'off',
+      complexity: 'off'
     }
   }
 );

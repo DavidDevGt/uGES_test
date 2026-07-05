@@ -18,20 +18,33 @@ interface EmailGateProps {
   onSubmit: (success: boolean) => void;
 }
 
-export function EmailGate({ profile, context, decisions, onSubmit }: EmailGateProps): JSX.Element {
-  const [name, setName] = useState('');
-  const [email, setEmail] = useState('');
+interface EmailGateForm {
+  name: string;
+  email: string;
+  consent: boolean;
+  loading: boolean;
+  error: string | null;
+  setName: (value: string) => void;
+  setEmail: (value: string) => void;
+  setConsent: (checked: boolean) => void;
+  handleSubmit: (e: FormEvent<HTMLFormElement>) => Promise<void>;
+  isSubmitDisabled: boolean;
+}
+
+function useEmailGateForm({ profile, context, decisions, onSubmit }: EmailGateProps): EmailGateForm {
+  const [name, setNameValue] = useState('');
+  const [email, setEmailValue] = useState('');
   const [consent, setConsent] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  const handleEmailChange = (value: string): void => {
-    setEmail(value);
+  const setName = (value: string): void => {
+    setNameValue(value);
     if (error) setError(null);
   };
 
-  const handleNameChange = (value: string): void => {
-    setName(value);
+  const setEmail = (value: string): void => {
+    setEmailValue(value);
     if (error) setError(null);
   };
 
@@ -40,23 +53,12 @@ export function EmailGate({ profile, context, decisions, onSubmit }: EmailGatePr
     setError(null);
 
     const trimmedName = name.trim();
-    if (!trimmedName) {
-      setError('Por favor ingresa tu nombre');
-      return;
-    }
-
     // Ley de Postel: el usuario puede escribir "  Ana@Mail.COM " y es válido
     const sanitized = sanitizeEmail(email);
 
-    if (!validateEmailFormat(sanitized)) {
-      setError('Formato de email inválido');
-      return;
-    }
-
-    if (!consent) {
-      setError('Debes aceptar los términos');
-      return;
-    }
+    if (!trimmedName) return setError('Por favor ingresa tu nombre');
+    if (!validateEmailFormat(sanitized)) return setError('Formato de email inválido');
+    if (!consent) return setError('Debes aceptar los términos');
 
     setLoading(true);
     try {
@@ -73,10 +75,7 @@ export function EmailGate({ profile, context, decisions, onSubmit }: EmailGatePr
         })
       });
 
-      if (!response.ok) {
-        throw new Error('Error al enviar el email');
-      }
-
+      if (!response.ok) throw new Error('Error al enviar el email');
       onSubmit(true);
     } catch {
       setError('No se pudo enviar el reporte. Intenta nuevamente.');
@@ -88,20 +87,29 @@ export function EmailGate({ profile, context, decisions, onSubmit }: EmailGatePr
 
   const isSubmitDisabled = loading || !name.trim() || !email || !consent;
 
+  return { name, email, consent, loading, error, setName, setEmail, setConsent, handleSubmit, isSubmitDisabled };
+}
+
+export function EmailGate(props: EmailGateProps): JSX.Element {
+  const form = useEmailGateForm(props);
+
   return (
     <section className="max-w-base mx-auto">
       <article className={`${CARD} animate-fade-in-up motion-reduce:animate-none`}>
         <EmailGateHeader />
 
-        <form onSubmit={handleSubmit} className="space-y-4" noValidate>
-          <NameInput value={name} onChange={handleNameChange} disabled={loading} />
-          <EmailInput value={email} onChange={handleEmailChange} disabled={loading} />
-          <ConsentCheckbox checked={consent} onChange={setConsent} disabled={loading} />
+        <form onSubmit={form.handleSubmit} className="space-y-4" noValidate>
+          <NameInput value={form.name} onChange={form.setName} disabled={form.loading} />
+          <EmailInput value={form.email} onChange={form.setEmail} disabled={form.loading} />
+          <ConsentCheckbox checked={form.consent} onChange={form.setConsent} disabled={form.loading} />
 
-          {error && <ErrorMessage message={error} />}
+          {form.error && <ErrorMessage message={form.error} />}
 
-          <SubmitButton disabled={isSubmitDisabled} loading={loading} />
-          <p className="text-xs text-ink-400 text-center">Solo tu correo. Ningún otro dato.</p>
+          <SubmitButton disabled={form.isSubmitDisabled} loading={form.loading} />
+          <p className="text-xs text-ink-400 text-center leading-relaxed">
+            Usamos tu nombre y correo solo para enviarte el reporte y orientación de la Universidad Galileo, y medimos
+            aperturas y clics para mejorarla. Tratamos tus datos según el Aviso de Privacidad.
+          </p>
         </form>
       </article>
     </section>
@@ -206,7 +214,10 @@ function ConsentCheckbox({ checked, onChange, disabled }: ConsentCheckboxProps):
         required
         className="mt-0.5 size-5 rounded accent-ink-900"
       />
-      <span className="select-none">Acepto recibir el reporte y ser contactado por la universidad</span>
+      <span className="select-none">
+        Soy mayor de edad o cuento con autorización de mi madre, padre o tutor, y acepto recibir mi reporte y ser
+        contactado por la Universidad Galileo.
+      </span>
     </label>
   );
 }

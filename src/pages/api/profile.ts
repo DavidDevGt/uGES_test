@@ -6,7 +6,7 @@
  */
 
 import type { APIRoute } from 'astro';
-import { OPENAI_API_KEY, OLLAMA_API_KEY, OLLAMA_MODEL, OLLAMA_BASE_URL, GROQ_API_KEY, GROQ_MODEL } from 'astro:env/server';
+import { OPENAI_API_KEY, OLLAMA_API_KEY, GROQ_API_KEY } from 'astro:env/server';
 import { z } from 'zod';
 import type { Career, Decision, UserContext, ProfileResponse } from '../../domain/types';
 import { ARCHETYPES, DIMENSIONS } from '../../domain/types';
@@ -14,18 +14,22 @@ import { ProfileRequestSchema, ProfileResponseSchema } from '../../lib/schemas';
 import { createRateLimiter } from '../../lib/rate-limit';
 import { extractJson } from '../../lib/validation';
 import { formatModalities } from '../../lib/modalities';
+import { callLlm, type ChatMessage, type LlmProvider } from '../../lib/llm-providers';
 import { ProfileGenerator } from '../../application/profile-generator';
 import { WeightCalculator } from '../../application/services';
 import { JsonFileCareerRepository } from '../../infrastructure/repositories';
 import { logger } from '../../infrastructure/logger';
 
-/* Presupuesto de tiempo: las functions de Netlify cortan a los 10s por defecto
- * en el plan gratuito (hasta 26s en planes pagos). Con Ollama Cloud tardando
- * más de lo esperado, subimos el presupuesto; si el despliegue corre en el
- * tier gratuito de Netlify, ajustar netlify.toml (functions.timeout) o bajar
- * estos valores para no exceder el corte de la plataforma. */
-const FIRST_ATTEMPT_TIMEOUT_MS = 15_000;
-const RETRY_TIMEOUT_MS = 8_000;
+/* Presupuesto de tiempo alineado al corte de Netlify (10s en el plan gratuito).
+ * REQUEST_DEADLINE_MS acota TODA la cadena de proveedores + retries; cada intento
+ * usa min(timeout configurado, presupuesto restante) para que siempre quede
+ * margen y el fallback determinístico responda antes de que la plataforma corte.
+ * Si se despliega en un plan con más tiempo, subir estos valores y functions.timeout
+ * en netlify.toml de forma coherente. */
+const REQUEST_DEADLINE_MS = 9_000;
+const FIRST_ATTEMPT_TIMEOUT_MS = 7_000;
+const RETRY_TIMEOUT_MS = 2_000;
+const MIN_ATTEMPT_MS = 500;
 
 const rateLimiter = createRateLimiter(10, 60 * 60 * 1000); // 10 req/h por IP (SPECS §5.2.5)
 const careerRepository = new JsonFileCareerRepository();
@@ -69,176 +73,36 @@ function buildUserPrompt(context: UserContext, decisions: Decision[]): string {
   ].join('\n');
 }
 
-interface ChatMessage {
-  role: 'system' | 'user' | 'assistant';
-  content: string;
+function formatIssues(error: z.ZodError): string {
+  return error.issues.map(i => `${i.path.join('.')}: ${i.message}`).join('; ');
 }
 
-type LlmProvider = 'openai' | 'ollama' | 'groq';
-
-async function callLlm(apiKey: string, messages: ChatMessage[], timeoutMs: number, provider: LlmProvider): Promise<string> {
-  if (provider === 'ollama') {
-    return callOllamaLlm(apiKey, messages, timeoutMs);
-  }
-  if (provider === 'groq') {
-    return callGroqLlm(apiKey, messages, timeoutMs);
-  }
-  return callOpenAiLlm(apiKey, messages, timeoutMs);
+/* Timeout efectivo: nunca más que el presupuesto restante hasta el deadline global */
+function timeoutFor(configuredMs: number, deadline: number): number {
+  return Math.min(configuredMs, deadline - Date.now());
 }
 
-async function callOpenAiLlm(apiKey: string, messages: ChatMessage[], timeoutMs: number): Promise<string> {
-  const response = await fetch('https://api.openai.com/v1/chat/completions', {
-    method: 'POST',
-    headers: {
-      Authorization: `Bearer ${apiKey}`,
-      'Content-Type': 'application/json'
-    },
-    body: JSON.stringify({
-      model: 'gpt-4o-mini',
-      messages,
-      response_format: { type: 'json_object' },
-      max_tokens: 500,
-      temperature: 0.7
-    }),
-    signal: AbortSignal.timeout(timeoutMs)
-  });
-
-  if (!response.ok) {
-    throw new Error(`OpenAI API responded ${response.status}`);
-  }
-
-  const data = await response.json();
-  const content = data.choices?.[0]?.message?.content;
-  if (typeof content !== 'string' || !content) {
-    throw new Error('OpenAI response has no content');
-  }
-  return content;
-}
-
-/* Groq: API compatible con el formato OpenAI chat completions. Fallback
- * secundario cuando Ollama Cloud falla/tarda, antes de caer al determinístico. */
-async function callGroqLlm(apiKey: string, messages: ChatMessage[], timeoutMs: number): Promise<string> {
-  const model = GROQ_MODEL || 'qwen/qwen3.6-27b';
-  const startTime = Date.now();
-
-  logger.info('Groq LLM call starting', { model, timeout: timeoutMs, messageCount: messages.length });
+/* Un intento contra el LLM con logging homogéneo; respeta el presupuesto restante */
+async function attempt(
+  apiKey: string,
+  messages: ChatMessage[],
+  configuredMs: number,
+  deadline: number,
+  provider: LlmProvider,
+  label: string
+): Promise<string> {
+  const timeout = timeoutFor(configuredMs, deadline);
+  if (timeout < MIN_ATTEMPT_MS) throw new Error('Time budget exhausted before LLM call');
 
   try {
-    const response = await fetch('https://api.groq.com/openai/v1/chat/completions', {
-      method: 'POST',
-      headers: {
-        Authorization: `Bearer ${apiKey}`,
-        'Content-Type': 'application/json'
-      },
-      body: JSON.stringify({
-        model,
-        messages,
-        response_format: { type: 'json_object' },
-        max_tokens: 500,
-        temperature: 0.7,
-        reasoning_effort: 'none'
-      }),
-      signal: AbortSignal.timeout(timeoutMs)
-    });
-
-    const elapsed = Date.now() - startTime;
-
-    if (!response.ok) {
-      const errorText = await response.text().catch(() => 'unknown');
-      logger.error('Groq API error', { status: response.status, elapsed, detail: errorText.slice(0, 200) });
-      throw new Error(`Groq API responded ${response.status}: ${errorText.slice(0, 200)}`);
-    }
-
-    const data = await response.json();
-    const content = data.choices?.[0]?.message?.content;
-    if (typeof content !== 'string' || !content) {
-      throw new Error('Groq response has no content');
-    }
-
-    logger.info('Groq LLM call succeeded', { elapsed, contentLength: content.length });
-    return content;
+    logger.info(`LLM: ${label} attempt starting`, { provider, timeout });
+    const raw = await callLlm(apiKey, messages, timeout, provider);
+    logger.info(`LLM: ${label} attempt succeeded`, { rawLength: raw.length });
+    return raw;
   } catch (err) {
-    const elapsed = Date.now() - startTime;
-    const errorMsg = err instanceof Error ? err.message : String(err);
-    logger.error('Groq LLM call failed', {
-      elapsed,
-      error: errorMsg.slice(0, 300),
-      isTimeout: errorMsg.includes('timeout') || errorMsg.includes('aborted')
+    logger.error(`LLM: ${label} attempt failed`, {
+      error: err instanceof Error ? err.message.slice(0, 200) : String(err).slice(0, 200)
     });
-    throw err;
-  }
-}
-
-async function callOllamaLlm(apiKey: string, messages: ChatMessage[], timeoutMs: number): Promise<string> {
-  const baseUrl = OLLAMA_BASE_URL || 'https://api.ollama.ai/api';
-  const model = OLLAMA_MODEL || 'gemma4:cloud';
-  const url = `${baseUrl}/chat`;
-  const startTime = Date.now();
-
-  logger.info('Ollama LLM call starting', {
-    url,
-    model,
-    timeout: timeoutMs,
-    messageCount: messages.length
-  });
-
-  let response;
-  try {
-    response = await fetch(url, {
-      method: 'POST',
-      headers: {
-        Authorization: `Bearer ${apiKey}`,
-        'Content-Type': 'application/json'
-      },
-      body: JSON.stringify({
-        model,
-        messages,
-        stream: false,
-        format: z.toJSONSchema(ProfileResponseSchema)
-      }),
-      signal: AbortSignal.timeout(timeoutMs)
-    });
-
-    const elapsed = Date.now() - startTime;
-    logger.info('Ollama response received', {
-      status: response.status,
-      elapsed,
-      contentType: response.headers.get('content-type')
-    });
-
-    if (!response.ok) {
-      const errorText = await response.text().catch(() => 'unknown');
-      throw new Error(`Ollama API responded ${response.status}: ${errorText.slice(0, 200)}`);
-    }
-
-    const data = await response.json();
-    const content = data.message?.content;
-
-    if (typeof content !== 'string' || !content) {
-      logger.warn('Ollama response malformed', {
-        hasMessage: !!data.message,
-        contentType: typeof content,
-        contentLength: content?.length ?? 0
-      });
-      throw new Error(`Ollama response has no content: ${JSON.stringify(data).slice(0, 200)}`);
-    }
-
-    logger.info('Ollama LLM call succeeded', {
-      elapsed: Date.now() - startTime,
-      contentLength: content.length
-    });
-
-    return content;
-  } catch (err) {
-    const elapsed = Date.now() - startTime;
-    const errorMsg = err instanceof Error ? err.message : String(err);
-
-    logger.error('Ollama LLM call failed', {
-      elapsed,
-      error: errorMsg.slice(0, 300),
-      isTimeout: errorMsg.includes('timeout') || errorMsg.includes('aborted')
-    });
-
     throw err;
   }
 }
@@ -249,72 +113,86 @@ async function generateWithLlm(
   context: UserContext,
   decisions: Decision[],
   careers: Career[],
-  provider: LlmProvider
+  provider: LlmProvider,
+  deadline: number
 ): Promise<ProfileResponse> {
   const messages: ChatMessage[] = [
     { role: 'system', content: buildSystemPrompt(careers) },
     { role: 'user', content: buildUserPrompt(context, decisions) }
   ];
 
-  let raw: string;
-  try {
-    logger.info('LLM: first attempt starting', { provider, timeout: FIRST_ATTEMPT_TIMEOUT_MS });
-    raw = await callLlm(apiKey, messages, FIRST_ATTEMPT_TIMEOUT_MS, provider);
-    logger.info('LLM: first attempt succeeded', { rawLength: raw.length });
-  } catch (err) {
-    logger.error('LLM: first attempt failed', {
-      error: err instanceof Error ? err.message.slice(0, 200) : String(err).slice(0, 200)
-    });
-    throw err;
-  }
-
-  let result = ProfileResponseSchema.safeParse(extractJson(raw));
-  if (result.success) {
-    logger.info('LLM: schema validation passed on first attempt');
-    return result.data;
-  }
+  const first = await attempt(apiKey, messages, FIRST_ATTEMPT_TIMEOUT_MS, deadline, provider, 'first');
+  const firstParsed = ProfileResponseSchema.safeParse(extractJson(first));
+  if (firstParsed.success) return firstParsed.data;
 
   logger.warn('LLM: schema validation failed, retrying', {
-    issueCount: result.error.issues.length,
-    issues: formatIssues(result.error).slice(0, 300)
+    issueCount: firstParsed.error.issues.length,
+    issues: formatIssues(firstParsed.error).slice(0, 300)
   });
 
   const retryMessages: ChatMessage[] = [
     ...messages,
-    { role: 'assistant', content: raw },
-    {
-      role: 'user',
-      content: `Tu respuesta no cumplió el schema: ${formatIssues(result.error)}. Respondé SOLO el JSON corregido.`
-    }
+    { role: 'assistant', content: first },
+    { role: 'user', content: `Tu respuesta no cumplió el schema: ${formatIssues(firstParsed.error)}. Respondé SOLO el JSON corregido.` }
   ];
 
-  let rawRetry: string;
-  try {
-    logger.info('LLM: retry attempt starting', { provider, timeout: RETRY_TIMEOUT_MS });
-    rawRetry = await callLlm(apiKey, retryMessages, RETRY_TIMEOUT_MS, provider);
-    logger.info('LLM: retry attempt succeeded', { rawLength: rawRetry.length });
-  } catch (err) {
-    logger.error('LLM: retry attempt failed', {
-      error: err instanceof Error ? err.message.slice(0, 200) : String(err).slice(0, 200)
-    });
-    throw err;
-  }
-
-  result = ProfileResponseSchema.safeParse(extractJson(rawRetry));
-  if (result.success) {
-    logger.info('LLM: schema validation passed on retry');
-    return result.data;
-  }
+  const retry = await attempt(apiKey, retryMessages, RETRY_TIMEOUT_MS, deadline, provider, 'retry');
+  const retryParsed = ProfileResponseSchema.safeParse(extractJson(retry));
+  if (retryParsed.success) return retryParsed.data;
 
   logger.error('LLM: schema validation failed on retry too', {
-    issueCount: result.error.issues.length,
-    issues: formatIssues(result.error).slice(0, 300)
+    issueCount: retryParsed.error.issues.length,
+    issues: formatIssues(retryParsed.error).slice(0, 300)
   });
   throw new Error('LLM output failed schema validation after retry');
 }
 
-function formatIssues(error: z.ZodError): string {
-  return error.issues.map(i => `${i.path.join('.')}: ${i.message}`).join('; ');
+/* Cadena de proveedores: Ollama (u OpenAI) primero, Groq como fallback secundario.
+ * Solo si TODOS fallan se recurre al perfil determinístico. */
+function resolveProviders(): { name: LlmProvider; apiKey: string }[] {
+  const providers: { name: LlmProvider; apiKey: string }[] = [];
+  if (OLLAMA_API_KEY) providers.push({ name: 'ollama', apiKey: OLLAMA_API_KEY });
+  else if (OPENAI_API_KEY) providers.push({ name: 'openai', apiKey: OPENAI_API_KEY });
+  if (GROQ_API_KEY) providers.push({ name: 'groq', apiKey: GROQ_API_KEY });
+  return providers;
+}
+
+async function runProviderChain(
+  providers: { name: LlmProvider; apiKey: string }[],
+  context: UserContext,
+  decisions: Decision[],
+  careers: Career[]
+): Promise<ProfileResponse | null> {
+  const startTime = Date.now();
+  const deadline = startTime + REQUEST_DEADLINE_MS;
+
+  for (const { name: provider, apiKey } of providers) {
+    try {
+      logger.info('Profile generation attempt starting', {
+        provider,
+        decisionCount: decisions.length,
+        context: { year: context.year, works: context.works, vibe: context.vibe }
+      });
+      const profile = await generateWithLlm(apiKey, context, decisions, careers, provider, deadline);
+      logger.info('Profile generated via LLM', {
+        decisionCount: decisions.length,
+        provider,
+        elapsed: Date.now() - startTime,
+        archetype: profile.archetype
+      });
+      return profile;
+    } catch (err) {
+      const errorMsg = err instanceof Error ? err.message : String(err);
+      logger.error('Provider failed, trying next in chain', {
+        provider,
+        elapsed: Date.now() - startTime,
+        error: errorMsg.slice(0, 300),
+        isTimeout: errorMsg.includes('timeout') || errorMsg.includes('aborted')
+      });
+    }
+  }
+
+  return null;
 }
 
 function getClientKey(request: Request, clientAddress: () => string): string {
@@ -334,9 +212,7 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
   }
 
   const body = await request.json().catch(() => null);
-  if (!body) {
-    return json({ error: 'Invalid JSON body' }, 400);
-  }
+  if (!body) return json({ error: 'Invalid JSON body' }, 400);
 
   const parsed = ProfileRequestSchema.safeParse(body);
   if (!parsed.success) {
@@ -346,18 +222,7 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
 
   const { context, decisions } = parsed.data;
   const careers = await careerRepository.getAll();
-
-  // Cadena de proveedores: Ollama (o OpenAI si no hay Ollama) primero,
-  // Groq como fallback secundario si el primero falla, y solo si ambos
-  // fallan se usa el perfil determinístico.
-  const hasOllamaKey = !!OLLAMA_API_KEY;
-  const hasOpenAIKey = !!OPENAI_API_KEY;
-  const hasGroqKey = !!GROQ_API_KEY;
-
-  const providers: { name: LlmProvider; apiKey: string }[] = [];
-  if (hasOllamaKey) providers.push({ name: 'ollama', apiKey: OLLAMA_API_KEY as string });
-  else if (hasOpenAIKey) providers.push({ name: 'openai', apiKey: OPENAI_API_KEY as string });
-  if (hasGroqKey) providers.push({ name: 'groq', apiKey: GROQ_API_KEY as string });
+  const providers = resolveProviders();
 
   if (providers.length === 0) {
     // Modo sin LLM es una configuración válida (demo/CI): fallback directo, sin error
@@ -365,39 +230,14 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
     return json({ profile: ProfileGenerator.generate(context, decisions, careers), source: 'fallback' });
   }
 
-  const startTime = Date.now();
-
-  for (const { name: provider, apiKey } of providers) {
-    try {
-      logger.info('Profile generation attempt starting', {
-        provider,
-        decisionCount: decisions.length,
-        context: { year: context.year, works: context.works, vibe: context.vibe }
-      });
-
-      const profile = await generateWithLlm(apiKey, context, decisions, careers, provider);
-      const elapsed = Date.now() - startTime;
-
-      logger.info('Profile generated via LLM', { decisionCount: decisions.length, provider, elapsed, archetype: profile.archetype });
-      return json({ profile, source: 'llm' });
-    } catch (err) {
-      const errorMsg = err instanceof Error ? err.message : String(err);
-      logger.error('Provider failed, trying next in chain', {
-        provider,
-        elapsed: Date.now() - startTime,
-        error: errorMsg.slice(0, 300),
-        isTimeout: errorMsg.includes('timeout') || errorMsg.includes('aborted')
-      });
-    }
-  }
+  const profile = await runProviderChain(providers, context, decisions, careers);
+  if (profile) return json({ profile, source: 'llm' });
 
   logger.error('All LLM providers failed, using deterministic fallback', {
-    elapsed: Date.now() - startTime,
     providersTried: providers.map(p => p.name),
     decisionCount: decisions.length
   });
-
-  const profile = ProfileGenerator.generate(context, decisions, careers);
-  logger.info('Deterministic fallback generated', { archetype: profile.archetype, elapsed: Date.now() - startTime });
-  return json({ profile, source: 'fallback' });
+  const fallback = ProfileGenerator.generate(context, decisions, careers);
+  logger.info('Deterministic fallback generated', { archetype: fallback.archetype });
+  return json({ profile: fallback, source: 'fallback' });
 };
