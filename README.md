@@ -63,14 +63,22 @@ nativos aprobados se declaran en `pnpm-workspace.yaml` (`allowBuilds`).
 ## Environment Variables
 
 ```bash
-OPENAI_API_KEY=     # Optional: perfil generado por LLM (sin clave → fallback determinístico)
-RESEND_API_KEY=     # Optional: envío del reporte por email
-EMAIL_FROM=         # Optional: remitente verificado en Resend (default: onboarding@resend.dev)
-PUBLIC_POSTHOG_KEY= # Optional: analítica de funnel (sin clave → tracking no-op)
+# LLM Profile Generation (choose one provider)
+OPENAI_API_KEY=         # Optional: usar OpenAI (gpt-4o-mini)
+OLLAMA_API_KEY=         # Optional: usar Ollama Cloud (prioridad sobre OpenAI si ambas están presentes)
+OLLAMA_MODEL=           # Optional: modelo Ollama (default: gemma4:cloud)
+OLLAMA_BASE_URL=        # Optional: base URL de Ollama Cloud (default: https://api.ollama.ai/api)
+
+# Email & Analytics (optional)
+RESEND_API_KEY=         # Optional: envío del reporte por email
+EMAIL_FROM=             # Optional: remitente verificado en Resend (default: onboarding@resend.dev)
+PUBLIC_POSTHOG_KEY=     # Optional: analítica de funnel (sin clave → tracking no-op)
 ```
 
-Todo es opcional: sin ninguna clave, la experiencia completa funciona con el
-fallback determinístico (así corre el E2E en CI).
+**Notas:**
+- Si configuras `OLLAMA_API_KEY`, se usa Ollama Cloud (tiene prioridad sobre OpenAI)
+- Sin ninguna LLM key, la experiencia completa funciona con fallback determinístico
+- El E2E en CI corre sin claves, validando el flujo con fallback
 
 ## Testing Strategy
 

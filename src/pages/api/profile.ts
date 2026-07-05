@@ -6,7 +6,7 @@
  */
 
 import type { APIRoute } from 'astro';
-import { OPENAI_API_KEY } from 'astro:env/server';
+import { OPENAI_API_KEY, OLLAMA_API_KEY, OLLAMA_MODEL, OLLAMA_BASE_URL } from 'astro:env/server';
 import type { z } from 'zod';
 import type { Career, Decision, UserContext, ProfileResponse } from '../../domain/types';
 import { ARCHETYPES, DIMENSIONS } from '../../domain/types';
@@ -69,7 +69,14 @@ interface ChatMessage {
   content: string;
 }
 
-async function callLlm(apiKey: string, messages: ChatMessage[], timeoutMs: number): Promise<string> {
+async function callLlm(apiKey: string, messages: ChatMessage[], timeoutMs: number, provider: 'openai' | 'ollama'): Promise<string> {
+  if (provider === 'ollama') {
+    return callOllamaLlm(apiKey, messages, timeoutMs);
+  }
+  return callOpenAiLlm(apiKey, messages, timeoutMs);
+}
+
+async function callOpenAiLlm(apiKey: string, messages: ChatMessage[], timeoutMs: number): Promise<string> {
   const response = await fetch('https://api.openai.com/v1/chat/completions', {
     method: 'POST',
     headers: {
@@ -87,13 +94,44 @@ async function callLlm(apiKey: string, messages: ChatMessage[], timeoutMs: numbe
   });
 
   if (!response.ok) {
-    throw new Error(`LLM API responded ${response.status}`);
+    throw new Error(`OpenAI API responded ${response.status}`);
   }
 
   const data = await response.json();
   const content = data.choices?.[0]?.message?.content;
   if (typeof content !== 'string' || !content) {
-    throw new Error('LLM response has no content');
+    throw new Error('OpenAI response has no content');
+  }
+  return content;
+}
+
+async function callOllamaLlm(apiKey: string, messages: ChatMessage[], timeoutMs: number): Promise<string> {
+  const baseUrl = OLLAMA_BASE_URL || 'https://api.ollama.ai/api';
+  const model = OLLAMA_MODEL || 'gemma4:cloud';
+
+  const response = await fetch(`${baseUrl}/chat`, {
+    method: 'POST',
+    headers: {
+      Authorization: `Bearer ${apiKey}`,
+      'Content-Type': 'application/json'
+    },
+    body: JSON.stringify({
+      model,
+      messages,
+      stream: false,
+      format: 'json'
+    }),
+    signal: AbortSignal.timeout(timeoutMs)
+  });
+
+  if (!response.ok) {
+    throw new Error(`Ollama API responded ${response.status}`);
+  }
+
+  const data = await response.json();
+  const content = data.message?.content;
+  if (typeof content !== 'string' || !content) {
+    throw new Error('Ollama response has no content');
   }
   return content;
 }
@@ -111,14 +149,15 @@ async function generateWithLlm(
   apiKey: string,
   context: UserContext,
   decisions: Decision[],
-  careers: Career[]
+  careers: Career[],
+  provider: 'openai' | 'ollama'
 ): Promise<ProfileResponse> {
   const messages: ChatMessage[] = [
     { role: 'system', content: buildSystemPrompt(careers) },
     { role: 'user', content: buildUserPrompt(context, decisions) }
   ];
 
-  const raw = await callLlm(apiKey, messages, FIRST_ATTEMPT_TIMEOUT_MS);
+  const raw = await callLlm(apiKey, messages, FIRST_ATTEMPT_TIMEOUT_MS, provider);
   let result = ProfileResponseSchema.safeParse(safeParseJson(raw));
   if (result.success) return result.data;
 
@@ -132,7 +171,7 @@ async function generateWithLlm(
     }
   ];
 
-  const rawRetry = await callLlm(apiKey, retryMessages, RETRY_TIMEOUT_MS);
+  const rawRetry = await callLlm(apiKey, retryMessages, RETRY_TIMEOUT_MS, provider);
   result = ProfileResponseSchema.safeParse(safeParseJson(rawRetry));
   if (result.success) return result.data;
 
@@ -173,15 +212,21 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
   const { context, decisions } = parsed.data;
   const careers = await careerRepository.getAll();
 
-  if (!OPENAI_API_KEY) {
+  // Detectar qué proveedor usar: Ollama primero, luego OpenAI
+  const hasOllamaKey = !!OLLAMA_API_KEY;
+  const hasOpenAIKey = !!OPENAI_API_KEY;
+
+  if (!hasOllamaKey && !hasOpenAIKey) {
     // Modo sin LLM es una configuración válida (demo/CI): fallback directo, sin error
-    logger.info('OPENAI_API_KEY not configured, using deterministic profile');
+    logger.info('No LLM API key configured, using deterministic profile');
     return json({ profile: ProfileGenerator.generate(context, decisions, careers), source: 'fallback' });
   }
 
   try {
-    const profile = await generateWithLlm(OPENAI_API_KEY, context, decisions, careers);
-    logger.info('Profile generated via LLM', { decisionCount: decisions.length });
+    const provider = hasOllamaKey ? 'ollama' : 'openai';
+    const apiKey = hasOllamaKey ? (OLLAMA_API_KEY as string) : (OPENAI_API_KEY as string);
+    const profile = await generateWithLlm(apiKey, context, decisions, careers, provider);
+    logger.info('Profile generated via LLM', { decisionCount: decisions.length, provider });
     return json({ profile, source: 'llm' });
   } catch (err) {
     logger.error('LLM generation failed, using deterministic fallback', err);
