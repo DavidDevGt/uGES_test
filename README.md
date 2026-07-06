@@ -7,6 +7,8 @@
 El aspirante vive 5 escenarios reales de ingeniería, sus decisiones alimentan un perfil generado por IA
 (con guardrails anti-alucinación), y recibe su reporte por correo. Todo el flujo funciona incluso sin IA.
 
+### 🚀 [Pruébalo en vivo → primer-dia-ing.netlify.app](https://primer-dia-ing.netlify.app/)
+
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 ![Node](https://img.shields.io/badge/node-%E2%89%A5%2022.13-339933?logo=node.js&logoColor=white)
 ![Astro](https://img.shields.io/badge/Astro-7-BC52EE?logo=astro&logoColor=white)
@@ -16,7 +18,7 @@ El aspirante vive 5 escenarios reales de ingeniería, sus decisiones alimentan u
 ![Tests](https://img.shields.io/badge/tests-78%20passing-success?logo=vitest&logoColor=white)
 ![Coverage](https://img.shields.io/badge/coverage-96%25-success)
 
-[Características](#-características) · [Quick start](#-quick-start) · [Arquitectura](#️-arquitectura) · [Testing](#-testing) · [Deploy](#-cicd--deploy)
+[Demo en vivo](https://primer-dia-ing.netlify.app/) · [Características](#-características) · [Quick start](#-quick-start) · [Arquitectura](#️-arquitectura) · [Testing](#-testing) · [Deploy](#-cicd--deploy)
 
 </div>
 
@@ -141,7 +143,7 @@ PUBLIC_POSTHOG_HOST=    # default: https://us.i.posthog.com
 - **quality** — `format:check` → `lint` → `typecheck` → `test:unit` → `build`
 - **e2e** — Playwright (Chromium) sobre el flujo crítico; sube el reporte como artefacto
 
-Deploy en **Netlify** (SSR vía `@astrojs/netlify`), config en [`netlify.toml`](netlify.toml). El timeout de la función es
+Deploy en **Netlify** (SSR vía `@astrojs/netlify`) — producción: [primer-dia-ing.netlify.app](https://primer-dia-ing.netlify.app/) — config en [`netlify.toml`](netlify.toml). El timeout de la función es
 fijo por plan (10s en el gratuito) y **no** se configura por toml; el presupuesto interno de 9s en `/api/profile`
 garantiza responder antes del corte.
 
@@ -149,7 +151,7 @@ garantiza responder antes del corte.
 
 - **Sin streaming del perfil** — la respuesta es JSON validado contra schema; validar un stream parcial rompe el guardrail anti-alucinación. Mitigación: timeouts cortos (7s + retry 2s) dentro de un presupuesto global de 9s.
 - **Rate limit en memoria** — best-effort por instancia serverless (protege del vector real: ráfagas). Productización → Redis/Upstash.
-- **URLs del catálogo de carreras** — placeholder; verificar contra el catálogo oficial vigente antes del deploy (SPECS §5.3).
+- **URLs del catálogo de carreras** — verificadas contra el catálogo oficial de galileo.edu (`url_verified` en [content/careers.json](content/careers.json)). Algunas modalidades quedan marcadas `modalities_verified: false` a la espera de confirmación oficial.
 
 Más contexto: fundamentación y specs en [`foundation/`](foundation/) · uso de IA en [`AI_USAGE.md`](AI_USAGE.md) · las 12 leyes de UX en [`foundation/UX_LAWS.md`](foundation/UX_LAWS.md).
 
