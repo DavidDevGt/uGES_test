@@ -8,7 +8,7 @@ El aspirante vive 5 escenarios reales de ingeniería, sus decisiones alimentan u
 (con guardrails anti-alucinación), y recibe su reporte por correo. Todo el flujo funciona incluso sin IA.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-![Node](https://img.shields.io/badge/node-%E2%89%A5%2022.12-339933?logo=node.js&logoColor=white)
+![Node](https://img.shields.io/badge/node-%E2%89%A5%2022.13-339933?logo=node.js&logoColor=white)
 ![Astro](https://img.shields.io/badge/Astro-7-BC52EE?logo=astro&logoColor=white)
 ![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind-4-06B6D4?logo=tailwindcss&logoColor=white)
@@ -35,12 +35,12 @@ El aspirante vive 5 escenarios reales de ingeniería, sus decisiones alimentan u
 
 ## 🧰 Stack
 
-**Astro 7** (SSR) · **React 19** (isla) · **Tailwind 4** (CSS-first) · **Zod 4** · **pnpm** · Deploy en **Netlify**. Requiere **Node ≥ 22.12**.
+**Astro 7** (SSR) · **React 19** (isla) · **Tailwind 4** (CSS-first) · **Zod 4** · **pnpm** · Deploy en **Netlify**. Requiere **Node ≥ 22.13**.
 
 ## 🚀 Quick Start
 
 ```bash
-# 1. Instalar dependencias (Node ≥ 22.12 — ver .nvmrc; pnpm vía corepack)
+# 1. Instalar dependencias (Node ≥ 22.13 — ver .nvmrc; pnpm vía corepack)
 pnpm install
 
 # 2. (Opcional) configurar claves — la app corre sin ellas en modo fallback
