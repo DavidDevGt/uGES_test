@@ -50,15 +50,15 @@ cp .env.example .env
 pnpm dev
 ```
 
-| Script                 | Qué hace                                             |
-| ---------------------- | --------------------------------------------------- |
-| `pnpm dev`             | Dev server (http://localhost:4321)                  |
-| `pnpm build`           | Build de producción (adapter Netlify)               |
-| `pnpm test:unit`       | Unit + contract tests (vitest)                      |
-| `pnpm test:e2e`        | E2E del flujo crítico (Playwright)                  |
-| `pnpm lint`            | ESLint (flat config, límites de complejidad/tamaño) |
-| `pnpm format` / `:check` | Prettier (escribe / verifica)                     |
-| `pnpm typecheck`       | `astro sync && tsc --noEmit`                        |
+| Script                   | Qué hace                                            |
+| ------------------------ | --------------------------------------------------- |
+| `pnpm dev`               | Dev server (http://localhost:4321)                  |
+| `pnpm build`             | Build de producción (adapter Netlify)               |
+| `pnpm test:unit`         | Unit + contract tests (vitest)                      |
+| `pnpm test:e2e`          | E2E del flujo crítico (Playwright)                  |
+| `pnpm lint`              | ESLint (flat config, límites de complejidad/tamaño) |
+| `pnpm format` / `:check` | Prettier (escribe / verifica)                       |
+| `pnpm typecheck`         | `astro sync && tsc --noEmit`                        |
 
 ## 🏗️ Arquitectura
 
@@ -76,13 +76,13 @@ src/
 └── pages/            # Landing (Astro) y API endpoints serverless
 ```
 
-| Capa               | Responsabilidad                                                                  |
-| ------------------ | -------------------------------------------------------------------------------- |
-| **Domain**         | Tipos puros + enums cerrados (carreras, dimensiones, arquetipos) — única verdad   |
-| **Application**    | Servicios con puertos, lógica determinística testeable                            |
-| **Infrastructure** | Implementaciones concretas (repositorios JSON, logger)                            |
-| **Lib**            | Contratos zod usados en la frontera de entrada **y** de salida del LLM            |
-| **UI**             | Componentes presentacionales; `Simulator` es el composition root                  |
+| Capa               | Responsabilidad                                                                 |
+| ------------------ | ------------------------------------------------------------------------------- |
+| **Domain**         | Tipos puros + enums cerrados (carreras, dimensiones, arquetipos) — única verdad |
+| **Application**    | Servicios con puertos, lógica determinística testeable                          |
+| **Infrastructure** | Implementaciones concretas (repositorios JSON, logger)                          |
+| **Lib**            | Contratos zod usados en la frontera de entrada **y** de salida del LLM          |
+| **UI**             | Componentes presentacionales; `Simulator` es el composition root                |
 
 ### 🔄 Flujo del perfil (SPECS §5)
 
