@@ -3,6 +3,14 @@
 > Formato comprometido en `foundation/PLAN.md` §7:
 > herramienta → actividad → qué se delegó → cómo se validó.
 
+## Herramientas y modelos
+
+| Herramienta / modelo                                                               | Rol                                                                                                                     |
+| ---------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| **Claude Code** con **Claude Fable 5**                                             | Modelo principal de desarrollo: scaffold, reparación, refactors, tests, revisión de production-readiness, documentación |
+| **Claude Sonnet 5** y **Claude Haiku 4.5** (vía Claude Code)                       | Tareas ligeras: búsquedas en el código, ediciones menores, verificaciones puntuales                                     |
+| **LLM en runtime** — gpt-4o-mini (OpenAI) · gemma vía Ollama Cloud · qwen vía Groq | Generación del perfil personalizado por sesión, dentro de la herramienta                                                |
+
 ## Tabla de uso
 
 | Herramienta                                           | Actividad                                                                      | Qué se delegó                                                                             | Cómo se validó                                                                                                                               |
@@ -29,7 +37,7 @@
 - **Código generado**: typecheck estricto, lint con límites de complejidad, revisión manual de cada capa contra SPECS.md.
 - **Flujo crítico**: test E2E Playwright (landing → 5 escenarios → perfil → email → share) que corre sin API keys usando el fallback.
 - **Salida del LLM**: validación zod contra enums cerrados en el servidor + contract tests con fixtures adversariales (carrera inexistente, arquetipo inventado, JSON malformado).
-- **Tono y copy**: pendiente de revisión con usuarios reales (F4 del plan).
+- **Tono y copy**: validados en la primera ronda con usuarios reales (n=6, 14–20 años, 5 de julio de 2026): 6/6 de acuerdo con su perfil y varios descubrieron algo de sí mismos que no sabían. Detalle en `foundation/PLAN.md` §5.
 
 ## Lección documentada 1 (ownership): el código de IA se valida con ejecución
 

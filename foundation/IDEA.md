@@ -16,7 +16,7 @@ Las universidades compiten por aspirantes que llegan a su primer contacto con **
 El costo del error es doble y medible:
 
 - **Para el estudiante:** elegir mal implica perder tiempo, dinero y motivación.
-- **Para la universidad:** la deserción de primer año en América Latina ronda el **21–33%** (Colombia 31%, Chile 21%, Perú 33%; Behr, 2020 vía Rev. Hacedor 2023). Entre sus causas principales: problemas financieros, bajo rendimiento y **percepción equivocada sobre la carrera** (Universidad Técnica Nacional, Yulök 2024). Cada aspirante mal alineado es costo de adquisición perdido + deserción futura.
+- **Para la universidad:** la deserción de primer año en América Latina ronda el **21–33%** (Colombia 31%, Chile 21%, Perú 33%; Behr, 2020 vía Rev. Hacedor 2023). Entre sus determinantes documentados: problemas financieros, bajo rendimiento y **elección equivocada de la carrera** — un estudio incluido en la revisión sistemática 2020–2024 reporta que el **51.2%** de los estudiantes desertores dijo haber elegido la profesión equivocada (Quincho Apumayta et al., 2024). Cada aspirante mal alineado es costo de adquisición perdido + deserción futura.
 
 **Oportunidad:** una herramienta que ataque la "percepción equivocada de la carrera" _antes_ de la inscripción no solo capta leads — capta leads **mejor calificados** y con menor riesgo de deserción. Es una herramienta de marketing y de retención al mismo tiempo.
 
@@ -26,13 +26,13 @@ El costo del error es doble y medible:
 
 **"El aspirante indeciso guatemalteco"** — 16 a 19 años, cursando 4to/5to bachillerato o diversificado (o recién graduado), primer acercamiento con la universidad.
 
-| Dimensión                                    | Evidencia                                                                                                                                                                                                                                                   |
-| -------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Decisión socioeconómica primero**          | Estudio con 180 estudiantes de primer ingreso en universidad privada de Guatemala: factores socioeconómicos son los más influyentes (34%), seguidos de tecnológicos (33%) y académicos (23%) (Coronado Murga, Ciencia Latina 2025).                         |
-| **Probablemente trabajará mientras estudia** | En Guatemala, un estudiante que trabaja tarda de forma realista 6–8 años en graduarse; las universidades ofrecen modalidades nocturna, sabatina y virtual precisamente por esto.                                                                            |
-| **Escéptico del marketing pulido**           | Solo 35% de la Gen Z inicia su búsqueda con una institución en mente; 85% cruza información en múltiples fuentes; 90% usa más de una plataforma para decidir (State of College Search 2025). Detectan lo falso: la honestidad convierte más que la promesa. |
-| **Mobile-first, formato corto**              | Descubre por TikTok/Instagram/Google desde el teléfono. Cualquier experiencia > 5 minutos o desktop-first pierde a la mayoría.                                                                                                                              |
-| **Responde a interactividad**                | El contenido interactivo genera decisiones de compra/inscripción con mucho más peso que el estático; las historias y experiencias reales resuenan más que campañas institucionales (E-Expectations 2025, Eduventures 2024).                                 |
+| Dimensión                                    | Evidencia                                                                                                                                                                                                                                                                                  |
+| -------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **Decisión socioeconómica primero**          | Estudio con 180 estudiantes de primer ingreso en universidad privada de Guatemala: factores socioeconómicos son los más influyentes (34%), seguidos de tecnológicos (33%) y académicos (23%) (Coronado Murga, Ciencia Latina 2025).                                                        |
+| **Probablemente trabajará mientras estudia** | La propia oferta universitaria guatemalteca lo confirma: existen modalidades vespertinas, virtuales, sabatinas y flexibles precisamente para quien trabaja (verificable en los catálogos oficiales; p. ej., las modalidades por carrera de Universidad Galileo en `content/careers.json`). |
+| **Escéptico del marketing pulido**           | Solo 35% de la Gen Z inicia su búsqueda con una institución en mente; 85% cruza información en múltiples fuentes; 90% usa más de una plataforma para decidir (State of College Search 2025). Detectan lo falso: la honestidad convierte más que la promesa.                                |
+| **Mobile-first, formato corto**              | Descubre por TikTok/Instagram/Google desde el teléfono. Cualquier experiencia > 5 minutos o desktop-first pierde a la mayoría.                                                                                                                                                             |
+| **Responde a interactividad**                | El contenido interactivo genera decisiones de compra/inscripción con mucho más peso que el estático; las historias y experiencias reales resuenan más que campañas institucionales (E-Expectations 2025, Eduventures 2024).                                                                |
 
 ---
 
@@ -59,9 +59,9 @@ Cada umbral tiene benchmark detrás (ver §5).
 ### Por qué el formato gana — evidencia de conversión
 
 - Conversión promedio inicio→lead de quizzes interactivos: **40.1%**; inicio→finalización: **65%** (Interact, base de 80M+ leads). La landing page mediana convierte al **6.6%** (Unbounce, 41,000 páginas). _Nota metodológica: los denominadores difieren — se detalla en las métricas para comparar con rigor._
-- Lead magnets interactivos convierten **2.4×** más que PDFs estáticos (benchmarks 2026) — la razón por la que el brief los excluye.
+- Lead magnets interactivos convierten **2.4×** más que PDFs estáticos (Digital Applied, benchmarks 2026; en línea con el clásico 2× de Demand Metric para contenido interactivo) — la razón por la que el brief los excluye.
 - Quizzes **adaptativos con IA** (preguntas que cambian según respuestas previas): conversión promedio **47.3%** (ScoreApp, 22,000 funnels). → Justifica que la IA opere en runtime.
-- Tácticas con efecto medido: barra de progreso (**+20%** finalización), una pregunta por pantalla, CTA personalizado según respuestas (**3×** vs. genérico), gate de email _después_ de mostrar un resumen del valor.
+- Tácticas con efecto medido: CTA personalizado según respuestas (**202%** mejor que el genérico; HubSpot, análisis de 330,000 CTAs), barra de progreso visible, una pregunta por pantalla, gate de email _después_ de mostrar un resumen del valor.
 
 ---
 
@@ -111,9 +111,11 @@ Ninguna opción es "correcta": cada una revela una inclinación, y su consecuenc
 
 1. Coronado Murga, O. R. (2025). _Factores que influyen en la elección de la carrera universitaria_. Ciencia Latina Revista Científica Multidisciplinar. (n=180, universidad privada, Guatemala)
 2. Escalante, Medina & Vásquez (2023). _La deserción universitaria: un problema no resuelto en el Perú_. Rev. Hacedor 7(1). (datos regionales de deserción, Behr 2020)
-3. Universidad Técnica Nacional (2024). _Deserción universitaria en la carrera de TI_. Yulök Revista de Innovación Académica. (percepción equivocada de la carrera como factor)
+3. Quincho Apumayta, R. et al. (2024). _University Dropout: A Systematic Review of the Main Determinant Factors (2020–2024)_. PMC11561383. (elección equivocada de la profesión: 51.2% de desertores; factores financieros y de rendimiento)
 4. Interact (2026). _Quiz Conversion Rate Report_. (40.1% inicio→lead; 65% inicio→fin; 80M+ leads)
 5. Unbounce (2024–2025). _Conversion Benchmark Report_. (landing page mediana: 6.6%)
 6. ScoreApp (2026). _Global quiz funnel benchmark_ (22,000 funnels; adaptativos IA: 47.3%)
 7. Manaferra (2025). _State of College Search — Gen Z_. (35% / 85% / 90%)
 8. Ruffalo Noel Levitz (2025). _E-Expectations Trend Report_; Eduventures (2024). _Student Sentiment Report_.
+9. Digital Applied (2026). _Lead Magnet Conversion Benchmarks_. (interactivo 2.4× vs. PDF estático); Demand Metric. _Interactive Content study_ (2× vs. contenido pasivo)
+10. HubSpot. _Análisis de 330,000 CTAs_. (CTA personalizado: 202% mejor que el genérico)

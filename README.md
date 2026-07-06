@@ -153,7 +153,7 @@ garantiza responder antes del corte.
 - **Rate limit en memoria** — best-effort por instancia serverless (protege del vector real: ráfagas). Productización → Redis/Upstash.
 - **URLs del catálogo de carreras** — verificadas contra el catálogo oficial de galileo.edu (`url_verified` en [content/careers.json](content/careers.json)). Algunas modalidades quedan marcadas `modalities_verified: false` a la espera de confirmación oficial.
 
-Más contexto: fundamentación y specs en [`foundation/`](foundation/) · uso de IA en [`AI_USAGE.md`](AI_USAGE.md) · las 12 leyes de UX en [`foundation/UX_LAWS.md`](foundation/UX_LAWS.md).
+Más contexto: investigación y fundamentación (resumen 1–2 págs) en [`foundation/INVESTIGACION-RESUMEN.md`](foundation/INVESTIGACION-RESUMEN.md) — detalle en [`foundation/IDEA.md`](foundation/IDEA.md) · uso de IA en [`AI_USAGE.md`](AI_USAGE.md) · las 12 leyes de UX en [`foundation/UX_LAWS.md`](foundation/UX_LAWS.md).
 
 ## 🤝 Contributing
 

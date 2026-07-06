@@ -36,3 +36,5 @@ playwright-report/
 # Spec AI (development artifacts)
 .specify
 .claude
+# Material de presentación (local, no versionado)
+presentation/

@@ -49,9 +49,9 @@
 ## 3. Entregables (checklist del brief)
 
 - [ ] **Herramienta desplegada** — URL pública, utilizable end-to-end sin registro previo.
-- [x] **Documento de investigación y fundamentación (1–2 págs)** — `IDEA.md` (perfil, hallazgos, hipótesis, alternativas, justificación).
+- [x] **Documento de investigación y fundamentación (1–2 págs)** — `INVESTIGACION-RESUMEN.md` (formato del entregable); detalle completo en `IDEA.md`.
 - [ ] **Definición de métricas** — §4 de este documento + eventos en `SPECS.md` §7.
-- [ ] **Plan de validación** — §5 de este documento, ejecutado con resultados reales.
+- [x] **Plan de validación** — §5 de este documento, ejecutado: primera ronda con 6 usuarios reales (resultados en §5).
 - [ ] **Documentación del uso de IA** — `AI_USAGE.md` (formato en §7).
 - [ ] **Presentación ejecutiva 10–15 min** — audiencia no técnica (guion en §6).
 
@@ -110,6 +110,21 @@ landing_view → sim_start → scenario_completed(n) → sim_complete
 | Todo falla                         | Hipótesis de formato equivocada         | Pivot documentado a la alternativa #2 (calculadora ROI) con lo aprendido |
 
 **Compromiso de evidencia:** documentar ≥ 1 iteración real derivada de la validación (antes/después + efecto observado). Llegar a la presentación con "lo probé con N estudiantes, esto falló, esto cambié" es la demostración de ownership más fuerte posible.
+
+### Resultados — primera ronda ejecutada (5 de julio de 2026, n=6)
+
+Sesiones informales con 6 personas de 14–20 años (muestra por conveniencia: amistades), cada una completando el flujo en producción desde su teléfono.
+
+**Hallazgos:**
+
+1. **La adaptatividad discrimina de verdad:** los perfiles resultantes fueron distintos entre usuarios — salieron _Analista de Datos_, _Depurador de Problemas_ y _Optimizador de Procesos_, entre otros. La herramienta no le dice lo mismo a todos.
+2. **Percepción de acierto: 6 de 6.** Todos los participantes estuvieron de acuerdo con el perfil que recibieron ("esto es sobre mí", el criterio #3 del protocolo).
+3. **Valor genuino más allá del acierto:** varios participantes descubrieron algo de sí mismos que no sabían — el resultado no solo confirmó, reveló. Es la señal más fuerte de que el valor inmediato existe.
+4. No se observaron bloqueos de uso ni abandonos durante las sesiones.
+
+**Limitaciones honestas de esta ronda:** muestra por conveniencia (amistades → posible sesgo de cortesía), rango etario más amplio que el objetivo (14–20 vs. 16–19), y no mide conversión a lead en frío (llegaron por invitación, no por descubrimiento orgánico). Ninguna señal activó los criterios de replanteo, por lo que no hubo iteración derivada aún.
+
+**Siguiente ronda:** repetir el protocolo con 5–8 estudiantes de 4to/5to bachillerato **desconocidos** (reclutados vía centros educativos o redes), aplicar la pregunta clave («¿se lo mandarías a un amigo?») de forma sistemática y contrastar contra el funnel real de PostHog.
 
 ---
 
